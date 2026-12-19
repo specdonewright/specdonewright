@@ -1,0 +1,30 @@
+# Review notes
+
+## Open questions
+
+1. (Product, proposal) Who owns the knowledge role? Recommend the Architect, who already owns architecture and works
+   with the engineers; Product reviews. Triage: assumed.
+2. (Product, proposal) What is the default page limit? Recommend 150 lines in the core, which a profile may change.
+   Triage: assumed.
+3. (Product, proposal) Leave "labelled by the variant it applies to" (from the issue's fix) out of the core, as
+   project-specific? Recommend yes; the profile can add it. Triage: assumed.
+4. (Product, proposal) Does this repo's own profile add a knowledge row now? Recommend a row saying "not used yet",
+   as it has no knowledge pages. Triage: assumed.
+
+## Lead notes
+
+- Started 2026-12-19 at the owner's word ("Please start on #18 now"), in the session that ran the meeting-run change
+  and the v0.1.5 release, not a fresh one, and with the main session on Opus, not Sonnet: two deviations from the
+  profile's "Main session" rule, taken because the owner asked to start at once. The retro notes the extra main-session
+  cost.
+- Delivers R39 (issue #18). R40 (session-end capture) is out of scope: `blocked by R39`.
+- Small change (one capability). Rated **not complex** from the proposal: it adds a doc role and two rules to the
+  planning layer's README and a template line; it does not change what the installer writes, the schema, handoffs or
+  both layers. Architect on Sonnet.
+- Product has no shell: the lead committed its proposal and notes as written.
+
+## Owner decisions
+
+None yet.
+
+Rounds: 0
