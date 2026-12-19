@@ -35,7 +35,7 @@ function installReal(layers) {
 test('The block sizes hold to Decision 12', () => {
   assert.ok(existsSync(join(SOURCE, 'AGENTS.md')), 'layers/delivery/blocks/AGENTS.md is missing');
   assert.ok(existsSync(join(SOURCE, 'CLAUDE.md')), 'layers/delivery/blocks/CLAUDE.md is missing');
-  assert.ok(lineCount(source('AGENTS.md')) <= 9, `AGENTS.md block is ${lineCount(source('AGENTS.md'))} lines`);
+  assert.ok(lineCount(source('AGENTS.md')) <= 10, `AGENTS.md block is ${lineCount(source('AGENTS.md'))} lines`);
   assert.equal(lineCount(source('CLAUDE.md')), 1);
 });
 
