@@ -22,6 +22,8 @@
 
 ## Owner decisions
 
-None yet.
+1. (2026-12-19, Q1) Yes: the change may add one line to the `AGENTS.md` block the installer writes.
+2. (2026-12-19, Q2) The capture prompt shows when a piece of work wraps up or the user says they are done, and only
+   when something passes the Knowledge pages test; no session-end hook.
 
 Rounds: 0
