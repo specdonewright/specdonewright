@@ -52,6 +52,18 @@
 - Task 2.5 (`[manual: owner]`, check M1 after the next reinstall) is a plain line, not a box: the gate fails a group
   or an archive with an open box. It goes to the owner queue at archive, as meeting-run's tasks 2.1-2.2 did.
 
+- Skipped roles: Security (the block is text the installer writes, not production code the profile lists; the group
+  review checked it tells no agent to send content outside the project). Phase flow step 8: nothing to promote, no
+  living test plan. The pre-archive review had no Knowledge to promote items to write.
+- PR #24 (planning artifacts) and PR #25 (groups 1-2) merged after CI `checks` passed. The lead wrapped two test lines
+  over 120 characters (item 12) on PR #25.
+- Archive: no `../` links in the change folder, so none repointed and none left unresolved. R40 row removed, ready list
+  renumbered; the archive pull request closes #18, with R39 and R40 both built.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give Product 47k (Sonnet), Architect 67k (Opus, first review and design) and 64k (Sonnet), SQE 20k,
+Engineer 50k (builder and reviewer), about 247k in all; cost not captured.
+
 ## Owner decisions
 
 1. (2026-12-19, Q1) Yes: the change may add one line to the `AGENTS.md` block the installer writes.
@@ -85,4 +97,30 @@
     `npm run team:check` passes (it does not see `layers/` edits, as task 2.4 says). Test checks match the test plan.
     Triage: **non-issue**.
 
-Rounds: 5
+## Round 6 (Architect, pre-archive review)
+
+14. (Architect, round 6) Checked against the doc map (vision, roadmap, principles, README, profile, trials), the root
+    README, changelog, owner queue and the change's artifacts. The change fits S8, S5 and S6; no principle or
+    architecture statement is contradicted. The README (root) does not state the block's line count, so no edit. The
+    profile's `knowledge` row stays "Not used yet": the first capture here starts a page and its row (design
+    Decision 5 / item 9). Triage: **non-issue**.
+15. (Architect, round 6) Fixed (docs only): added R40's entry to CHANGELOG.md "## Unreleased" (reinstall gives the
+    block line, block now 10 lines, profile change none); added task 2.5 (check M1) to
+    `docs/process/owner-queue.md` under "Manual steps waiting". Knowledge to promote: none in this change's notes.
+    Triage: **non-issue**.
+16. (Architect, round 6, for the lead) Roadmap proposals, not edited: remove the R40 row (done) from the Unscheduled
+    table; ready list becomes 1. R16, 2. R36, 3. R30, 4. R29, 5. R31, 6. R12 (the R40 entry removed, the rest
+    renumbered; R29's "after R30" note unchanged); #18 can be closed, since R39 and R40 are both done: move its row
+    out of "Findings placed" per the roadmap's own convention (or mark both done) and close the issue. Triage:
+    **assumed**.
+
+17. (Architect, final check, round 7) Read CHANGELOG.md "Unreleased" (R39 and R40 entries true; block 10 lines matches
+    the tasks), ROADMAP.md (R40 row gone, ready list 1 to 6 consecutive, #18 "Findings placed" row kept as a record),
+    `docs/process/owner-queue.md` (check M1 listed under "Manual steps waiting", wording matches the test plan), the
+    archived change folder (complete, tasks ticked except the unboxed 2.5) and the two specs, which agree: both put
+    the rule in the planning README, and knowledge-capture's pages and doc-map row match knowledge-home's role.
+    Fixed (docs only): replaced the TBD Purpose in `openspec/specs/knowledge-capture/spec.md`. No other doc
+    contradicts another and no decision is needed. Left for the lead, not an error: #18 can be closed on GitHub
+    (R39 and R40 are both done). Knowledge to promote: none. Triage: **non-issue**.
+
+Rounds: 7
