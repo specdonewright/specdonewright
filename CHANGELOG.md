@@ -3,6 +3,17 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
+## Unreleased
+
+- **Knowledge pages:** the core README has a `knowledge` doc role (lasting facts about how the product works, each
+  linked to its source; owner the Architect, Product reviews) and a "Knowledge pages" paragraph beside "One home per
+  fact". A page holds a fact only if it is lasting, a future session needs it, and no code, spec or evidence record
+  holds it. Soft limit of about 250 lines a page (a profile may set another number); before adding a line, check it is
+  worth the tokens, belongs here and not in architecture, and that nothing stale can go; a page over the limit may not
+  grow. No automated check. The profile template's doc map says to add a knowledge row (issue #18).
+- **Profile change needed:** none. To use it, add `| knowledge | [<path>](<path>) |` to the doc map, one row per page,
+  or `| knowledge | Not used |`. A profile with no row keeps working.
+
 ## v0.1.5
 
 - **Meeting run:** the planning lead has a fourth run, for planning with the team in the room. It calls no agents

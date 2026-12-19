@@ -34,8 +34,7 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R33 | M4 release (a release needs the owner); waits for the M3 exit run | S4, S5 | owner | `blocked by R16` |
 | **Unscheduled (outside the milestones)** | | | | |
 | R36 | Copilot users run the roles: a translated copy of the agents under `.github/agents` (Copilot tool names and models) from the same source as `.claude/agents`, and a check that Copilot's coding agent and CLI load the `AGENTS.md` block | S1, S4 | team | `next` |
-| R39 | Domain knowledge has a home: a knowledge doc role with an owner, an admission test (a lasting fact a future session needs, not already in code, a spec or an evidence record, linked to its source) and a soft size limit per page (shorten before adding; a page over the limit may not grow), in the core README beside "one home per fact" | S8, S4, S6 | team | `next` |
-| R40 | Knowledge learned in a session is captured: a capture step at the end of a session, shown only when something lasting was learned; inside a change it goes into the change and is promoted at archive, outside one it becomes a docs chore; one "yes" applies it | S8, S5, S6 | team | `blocked by R39` |
+| R40 | Knowledge learned in a session is captured: a capture step at the end of a session, shown only when something lasting was learned; inside a change it goes into the change and is promoted at archive, outside one it becomes a docs chore; one "yes" applies it | S8, S5, S6 | team | `next` |
 | R37 | The gate fits a project whose Markdown is source and a release that edits code: a profile-set list of source Markdown paths the gate treats as code, a release that may edit comments, and this repository's CI running the gate (production code: Security reviews it) | S1, S5 | team | `later` |
 | R32 | The core says when a profile may waive the spike brief's approval: only when the brief has an owner manual step that nothing risky or over budget can run before; otherwise approval | S2 | team | `later` |
 | R34 | An optional weekly planning meeting in the planning layer, started by the owner: a due-check, a standing agenda | S2, S6 | owner | `later` |
@@ -59,7 +58,7 @@ A holding place for ideas with no place yet; each line links to a doc under `doc
 
 1. R16 (M3 exit run, owner).
 2. R36 (team): Copilot users run the roles.
-3. R39 (team): domain knowledge has a home.
+3. R40 (team): knowledge learned in a session is captured.
 4. R30 (team): agents stay out of the human's environment.
 5. R29 (team): a dead environment is not counted as results; after R30, as both likely edit the same section.
 6. R31 (team): an early look at a new screen.
