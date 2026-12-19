@@ -47,6 +47,8 @@
 
 - Item 5: raising `scripts/block.test.mjs`'s cap from 9 to 10 lines is taken as part of owner decision 1 (one
   block line); the owner was told.
+- Task 2.5 (`[manual: owner]`, check M1 after the next reinstall) is a plain line, not a box: the gate fails a group
+  or an archive with an open box. It goes to the owner queue at archive, as meeting-run's tasks 2.1-2.2 did.
 
 ## Owner decisions
 
@@ -62,4 +64,10 @@
     hook). The two "session asks" behaviours are manual checks, as design Decision 7 says. No wording changed.
     Triage: **non-issue**; no blocker, tasks written.
 
-Rounds: 3
+## Round 4 (SQE, test plan and tasks review)
+
+11. (SQE, tasks, round 4) Every spec scenario maps to a key-phrase bullet in task 2.1 and to a row in
+    `test-plan.md`; no blocker. Added task 2.5 as the `[manual: owner]` check (M1), which waits for the owner's next
+    reinstall and does not block archive. Triage: **non-issue**.
+
+Rounds: 4

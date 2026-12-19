@@ -22,3 +22,4 @@ Text only: the block is what the installer writes, not production code, so no Se
 - [ ] 2.2 After group 1, run `node --test scripts/knowledge-capture.test.mjs`; it passes.
 - [ ] 2.3 Run `npm test`; it passes, including `block.test.mjs`, `installed-tree.test.mjs`, `doc-roles.test.mjs` and `knowledge-home.test.mjs`.
 - [ ] 2.4 Run `npm run team:check`; it passes. Note: team:check compares the installed `.claude/` copy, which this change does not touch (it edits `layers/` only), so it does not see these edits; the tests in 2.3 are the check on them.
+- 2.5 (no box: goes to the owner queue at archive, as the gate needs every box ticked) [manual: owner] After the next reinstall, run check M1 in `test-plan.md` (offer at wrap-up, silence when nothing passes, no offer at a bare session end) and report pass or fail for each. Does not block archive; the lead lists it in `docs/process/owner-queue.md` and the retro.
