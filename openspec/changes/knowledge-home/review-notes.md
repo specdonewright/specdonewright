@@ -5,9 +5,12 @@
 1. (Product, proposal) Who owns the knowledge role? Recommend the Architect, who already owns architecture and works
    with the engineers; Product reviews. Triage: assumed.
    Architect: agree, and the owner's to confirm (a role's owner is the owner's call). The design uses it.
+   **Closed** by owner decision 1.
 2. (Product, proposal) What is the default page limit? Recommend 150 lines in the core, which a profile may change.
    Triage: assumed.
-   Architect: 150 lines is the recommendation; the number is the owner's. The design uses 150, as a default.
+   Architect: 150 lines is the recommendation; the number is the owner's.
+   **Closed** by owner decision 2: about 250 lines, with three checks before adding a line. The core-and-skills net is
+   +10, at the limit, so no owner yes is needed for size.
 3. (Product, proposal) Leave "labelled by the variant it applies to" (from the issue's fix) out of the core, as
    project-specific? Recommend yes; the profile can add it. Triage: assumed.
    Architect: settled, yes. The core says nothing of variants; the profile may add it.
@@ -40,4 +43,4 @@
    point to architecture or an openspec change for detail), must review doc and determine if there is anything that
    should be removed if you want to add a line".
 
-Rounds: 1
+Rounds: 2
