@@ -23,7 +23,7 @@ const paragraph = () => {
   return flat(p);
 };
 
-test('The planning README Doc roles table has a knowledge row: lasting facts, linked, Architect owns, Product reviews', () => {
+test('Doc roles table has a knowledge row: lasting facts, linked, Architect owns, Product reviews', () => {
   const row = docRolesRow(read(README_PATH), 'knowledge');
   assert.ok(row, 'no knowledge row in the planning README');
   assert.match(row, /lasting facts/i);

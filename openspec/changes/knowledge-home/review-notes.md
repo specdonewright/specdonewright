@@ -37,6 +37,7 @@
    Checked: README Edit 1, Edit 2 and template Edit 3 match design wording exactly (+9 README, +1 template); tasks
    1-2 ticked; Node ESM, node:test, no dependencies; `npm test` 279 pass, 0 fail, 2 skipped; `npm run team:check`
    passes. With README and template reverted to main the new test fails (6 of 6), so it is real.
+   Closed (lead, small fix): the title shortened to 98 characters; no other change.
    Non-blocking: the second test (planning layer file) repeats the first one's lookup and adds nothing; fine for
    mapping to task 2.3. Task-line ticks in tasks.md exceed 120 only because the lines were already long.
    Triage: fix the title length.
