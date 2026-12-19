@@ -42,6 +42,30 @@
    mapping to task 2.3. Task-line ticks in tasks.md exceed 120 only because the lines were already long.
    Triage: fix the title length.
 
+9. (Architect, pre-archive review, round 6) Read every doc in the profile's doc map, README.md, CHANGELOG.md and
+   `delivery.md`. No contradiction and no repeat of the new role or paragraph.
+   - VISION S8 and PRINCIPLES 4 ("one home per fact"): consistent, and they link to the core README rather than repeat
+     it; no edit. Root README.md says nothing on doc roles; no edit.
+   - `delivery.md` "Doc roles" adds only security, test-plan, device-testing and help; `knowledge` is a planning role
+     and belongs in the core table. No edit.
+   - `templates/team-profile.md`: the hint matches the README. Its example row reads `| knowledge | Not used |`, and
+     this repo's row (task 3.1) says "Not used yet: no knowledge pages"; both fine.
+   - **Fixed (docs-only):** CHANGELOG.md had no entry. Added `## Unreleased` in the v0.1.5 style, with "Profile change
+     needed: none" and how to add the row.
+   - Open for the lead: task 3.1 (this repo's doc map row) is still unticked and `docs/process/team-profile.md` has no
+     knowledge row yet. Do it at archive as planned.
+   - Roadmap proposals for the lead (ROADMAP.md not edited): R39 state `next` to `done` (or remove per the roadmap's
+     convention for done rows); R40 `blocked by R39` to `next`; ready list: drop item 3 (R39), renumber, and add R40
+     (team) after R36 or where the owner orders it; the finding #18 row stays (R39 done, R40 next).
+   - No scope question needing code.
+   Triage: fixed; proposals to the lead.
+
+10. (Architect, final check, round 7) Read CHANGELOG.md Unreleased, ROADMAP.md (R39 row gone, R40 `next`, ready list
+    item 3 is R40, finding #18 row still names R39, R40, true), the profile's knowledge row ("Not used yet", matches
+    the template guidance), the core README's role row and "Knowledge pages" paragraph, the archived folder (tasks all
+    ticked) and the new spec. No contradictions between them. Fixed: the new spec's Purpose was the TBD placeholder;
+    now two plain sentences. Nothing needing a decision. Triage: fixed.
+
 ## Lead notes
 
 - Started 2026-12-19 at the owner's word ("Please start on #18 now"), in the session that ran the meeting-run change
@@ -53,6 +77,17 @@
   planning layer's README and a template line; it does not change what the installer writes, the schema, handoffs or
   both layers. Architect on Sonnet.
 - Product has no shell: the lead committed its proposal and notes as written.
+- Skipped roles: Security (docs, core text and a test only; no production code). Data and Backend are not used here.
+  Phase flow step 8 (SQE promotes to the living test plan): skipped, as the profile has no living test plan; the new
+  test stays in the suite, as the test plan says.
+- PR #21 (planning artifacts) and PR #22 (groups 1-2) merged after CI `checks` passed. The lead shortened one test
+  title over 120 characters (item 8) on PR #22.
+- R40 placed third on the ready list, in R39's old slot, for the owner to confirm.
+- Archive: no `../` links in the change folder, so none repointed and none left unresolved.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give Product 48k, Architect 96k, SQE 15k, Engineer 40k (builder and reviewer), all Sonnet, about
+200k in all; cost not captured.
 
 ## Owner decisions
 
@@ -62,4 +97,4 @@
    point to architecture or an openspec change for detail), must review doc and determine if there is anything that
    should be removed if you want to add a line".
 
-Rounds: 5
+Rounds: 7

@@ -14,4 +14,4 @@
 
 ## 3. Archive [agent: team-lead]
 
-- [ ] 3.1 At archive, add `| knowledge | Not used yet: no knowledge pages |` after the `trials` row in `docs/process/team-profile.md` (design Edit 4).
+- [x] 3.1 At archive, add `| knowledge | Not used yet: no knowledge pages |` after the `trials` row in `docs/process/team-profile.md` (design Edit 4).
