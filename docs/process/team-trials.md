@@ -49,3 +49,26 @@ proposal 1, design 2, specs 1, tasks 1, group 1, pre-archive 1, final check 1. S
 code). Owner questions: 2 decisions in 1 ask; manual steps: none. Lesson: the owner sharpened the size limit into
 checks before adding, which the issue's input did not have; asking "what should a writer check before adding a line"
 at the proposal would have saved the design round.
+
+## 2026-12-19 knowledge-capture
+
+R40 (issue #18): a "Capturing knowledge" rule in the planning README (offered when work wraps up, only when something
+passes the Knowledge pages test; one yes applies the list; inside a change it waits for the pre-archive review, outside
+one it is a docs chore), one line in the `AGENTS.md` block pointing to it, and two lines in `delivery.md`.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; `npm test` and the gate pass; real use waits on check M1 after the owner's next reinstall |
+| Matches the intent *(owner)* | |
+| Rework | 2: every artifact passed its first review; the group review found two long test lines |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: tokens about 47k Product, 67k Architect on Opus (complex: first review and design) and 64k on Sonnet, 20k SQE,
+50k Engineer (builder and reviewer); main session (Opus, same long session as knowledge-home) and cost not captured.
+Rounds: proposal 1, design 1, specs 1, tasks 1, group 1, pre-archive 1, final check 1. Skipped roles: Security (block
+text, not production code). Owner questions: 2 decisions in 1 ask (the block line, an escalation trigger; the trigger);
+manual steps: 1 (check M1, in the owner queue). Lesson: the block's 9-line cap was found only by reading the tests, and
+its reason only in the old repository's history; a cap that a test enforces should name its reason beside the test.
+

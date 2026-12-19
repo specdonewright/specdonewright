@@ -13,6 +13,14 @@ The supported range is the `openspec` field in `package.json`.
   grow. No automated check. The profile template's doc map says to add a knowledge row (issue #18).
 - **Profile change needed:** none. To use it, add `| knowledge | [<path>](<path>) |` to the doc map, one row per page,
   or `| knowledge | Not used |`. A profile with no row keeps working.
+- **Capturing knowledge:** the core README has a "Capturing knowledge" paragraph. When a piece of work wraps up or the
+  user says they are done, and something learned passes the knowledge-pages test, the session lists each item in one
+  line (its page and source) and asks once; one yes applies the list. If nothing passes, it says nothing. Inside a
+  change, items go under "Knowledge to promote" in the notes file and the pre-archive review writes them to the pages;
+  outside one, they are a docs edit in its own pull request, built by the session and read by the Architect. There is
+  no session-end hook (issue #18).
+- **Reinstall to get it:** projects get the new `AGENTS.md` block line on reinstall, so a plain session is covered; the
+  block is now 10 lines (was 9). **Profile change needed:** none.
 
 ## v0.1.5
 
