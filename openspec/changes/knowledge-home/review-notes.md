@@ -4,12 +4,21 @@
 
 1. (Product, proposal) Who owns the knowledge role? Recommend the Architect, who already owns architecture and works
    with the engineers; Product reviews. Triage: assumed.
+   Architect: agree, and the owner's to confirm (a role's owner is the owner's call). The design uses it.
 2. (Product, proposal) What is the default page limit? Recommend 150 lines in the core, which a profile may change.
    Triage: assumed.
+   Architect: 150 lines is the recommendation; the number is the owner's. The design uses 150, as a default.
 3. (Product, proposal) Leave "labelled by the variant it applies to" (from the issue's fix) out of the core, as
    project-specific? Recommend yes; the profile can add it. Triage: assumed.
+   Architect: settled, yes. The core says nothing of variants; the profile may add it.
 4. (Product, proposal) Does this repo's own profile add a knowledge row now? Recommend a row saying "not used yet",
    as it has no knowledge pages. Triage: assumed.
+   Architect: settled, yes: `| knowledge | Not used yet: no knowledge pages |`, added at archive (this repo's doc map is
+   a profile edit, not a core one).
+5. (Architect, proposal) No blocker. `openspec/specs/` has no spec on the doc roles' content (`planning-layer` has a
+   `trials` role requirement only), so `knowledge-home` is a new capability, as the proposal says. Triage: non-issue.
+6. (Architect, design) The tests read the `## Doc roles` table's first cells, so a `knowledge` row is a planning role and
+   breaks no test. Triage: non-issue.
 
 ## Lead notes
 
@@ -27,4 +36,4 @@
 
 None yet.
 
-Rounds: 0
+Rounds: 1
