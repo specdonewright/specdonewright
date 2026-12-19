@@ -7,7 +7,7 @@
 
 ## 2. Test [agent: team-engineer]
 
-- [ ] 2.1 Add `scripts/knowledge-home.test.mjs` (node:test, reading files from `REAL_ROOT` as `scripts/doc-roles.test.mjs` does): the planning README's `## Doc roles` table has a `knowledge` row naming Architect as owner and Product as reviewer (reuse `rolesOf` from `doc-roles.test.mjs` only if importing it does not rerun its tests; else read the table directly); the README holds the admission test, the "about 250 lines" limit, "a profile may set another number", the three checks and "may not grow"; and it does not require an automated size check.
+- [ ] 2.1 Add `scripts/knowledge-home.test.mjs` (node:test, reading files from `REAL_ROOT` as `scripts/doc-roles.test.mjs` does): the planning README's `## Doc roles` table has a `knowledge` row naming Architect as owner and Product as reviewer (reuse `rolesOf` from `doc-roles.test.mjs` only if importing it does not rerun its tests; else read the table directly); the README holds the admission test, the "about 250 lines" limit, "a profile may set another number", the three checks and "may not grow"; that method, run narrative, dated logs, commands and one change's reasoning stay in the change, linked, with nothing dropped silently; and it does not require an automated size check. Write the test first and see it fail before tasks 1.1-1.2.
 - [ ] 2.2 In the same test, check `templates/team-profile.md` doc map hint tells the project to add a knowledge row or write it as not used.
 - [ ] 2.3 In the same test, check the `knowledge` row is in the planning-only README (the planning layer's own file, not delivery.md), so a planning-only install names it.
 - [ ] 2.4 Run `npm test` and `npm run team:check`; both pass (the doc-role test must still pass with the new row).
