@@ -25,6 +25,12 @@
 7. (Product, specs) Should the spec say what a role does when a page is already over the limit and a fact must be
    added (shorten first, as the scenario says), or leave it to the Architect's read? Recommend the spec stays as
    written: "may not grow" plus "shorten before adding" is enough. Triage: assumed.
+   Architect: settled, spec stays. One wording fix made in spec.md: the scenario said the README makes the role
+   "shorten it before adding", but design Edit 2 carries that in check (c) ("remove or shorten what is stale"), not as
+   a separate sentence. The scenario now says that, so it matches the text the test will read. Other findings: each
+   requirement is testable by reading the README or template text; none names a solution (no script, no check); the
+   spec matches design Edits 1-3 and owner decisions 1 and 2 (Architect owner, about 250, three checks, no automated
+   check). No blocker.
 
 ## Lead notes
 
@@ -46,4 +52,4 @@
    point to architecture or an openspec change for detail), must review doc and determine if there is anything that
    should be removed if you want to add a line".
 
-Rounds: 2
+Rounds: 3

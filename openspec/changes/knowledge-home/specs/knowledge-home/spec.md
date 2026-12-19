@@ -34,7 +34,7 @@ The core README SHALL state a soft limit of about 250 lines a page, SHALL say a 
 #### Scenario: A page over the limit
 - **WHEN** a knowledge page is over the limit
 - **THEN** the README says it may not grow
-- **AND** the role must shorten it before adding
+- **AND** the README's third check has the role remove or shorten stale text before adding
 
 #### Scenario: A profile changes the limit
 - **WHEN** a project's profile sets a different page limit
