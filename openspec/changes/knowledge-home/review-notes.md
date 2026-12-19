@@ -34,6 +34,10 @@
 
 ## Owner decisions
 
-None yet.
+1. (2026-12-19, Q1) The knowledge role's owner is the Architect; Product reviews.
+2. (2026-12-19, Q2) The default page limit is about 250 lines, with strict rules before adding any line. In the owner's
+   words: "is it valuable, does it belong in domain or does it belong in architecture (it can always add a note to
+   point to architecture or an openspec change for detail), must review doc and determine if there is anything that
+   should be removed if you want to add a line".
 
 Rounds: 1
