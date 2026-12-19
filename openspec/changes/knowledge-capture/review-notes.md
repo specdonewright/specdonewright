@@ -41,7 +41,8 @@
 - Started 2026-12-19 at the owner's word ("please continue with R40"), in the same long session as R39, with the main
   session on Opus: the same two deviations from the profile's "Main session" rule as knowledge-home.
 - Delivers R40 (issue #18, with R39 done in knowledge-home). Rated **complex** from the proposal: it edits both
-  layers and the `AGENTS.md` block the installer writes. Architect on Opus for the first review and design; tasks on Sonnet.
+  layers and the `AGENTS.md` block the installer writes. Architect on Opus for the first review and design;
+  tasks on Sonnet.
 - Product has no shell: the lead committed its proposal and notes as written.
 
 - Item 5: raising `scripts/block.test.mjs`'s cap from 9 to 10 lines is taken as part of owner decision 1 (one
@@ -53,4 +54,4 @@
 2. (2026-12-19, Q2) The capture prompt shows when a piece of work wraps up or the user says they are done, and only
    when something passes the Knowledge pages test; no session-end hook.
 
-Rounds: 1
+Rounds: 2
