@@ -36,6 +36,8 @@
    line allows it), and a plain session here is covered only after that reinstall. Triage: **non-issue** (stated in
    the design's migration plan).
 
+   Item 12 closed (lead, small fix): the assert wrapped onto two lines and the title shortened; no other change.
+
 ## Lead notes
 
 - Started 2026-12-19 at the owner's word ("please continue with R40"), in the same long session as R39, with the main
@@ -70,4 +72,17 @@
     `test-plan.md`; no blocker. Added task 2.5 as the `[manual: owner]` check (M1), which waits for the owner's next
     reinstall and does not block archive. Triage: **non-issue**.
 
-Rounds: 4
+## Round 5 (Engineer review, group 1 and 2 pull request)
+
+12. (Engineer, `scripts/knowledge-capture.test.mjs`, round 5) **Blocker:** two lines are over 120 characters: the
+    `assert.match(... Inside a change ...)` line (123) and the `test('Outside a change: ...` title line (122). Wrap
+    them. Triage: **blocks this change** (small).
+13. (Engineer, round 5) No other finding. Checked: the README paragraph, block line, step 7 line and Chores line match
+    design Decisions 1 to 4 word for word; every new text line in `layers/` is <= 120 characters; the block is 10
+    lines and points to the README without restating the rule, with no send/post/address wording. With main's copies
+    of `layers/` and `scripts/block.test.mjs` checked out, the new test fails 9 of 10 (only the `CLAUDE.md` check
+    passes, as it should); restored, the worktree is clean. `npm test` passes (289 pass, 2 skipped, 0 fail);
+    `npm run team:check` passes (it does not see `layers/` edits, as task 2.4 says). Test checks match the test plan.
+    Triage: **non-issue**.
+
+Rounds: 5

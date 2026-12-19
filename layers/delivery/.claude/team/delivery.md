@@ -57,6 +57,7 @@ needs them.
 7. **Pre-archive review.** Architect, in review mode, checks the change against every project doc. A docs-only gap
    is fixed. A gap that needs code gets the scope question: if this change needs it, it becomes new tasks and the cycle
    repeats; if not, it goes to the roadmap.
+   It writes the **Knowledge to promote** items in `review-notes.md` to the knowledge pages, as the README says.
 8. **Test plan and findings.** SQE promotes the marked entries to the living test plan and updates help. The pre-archive
    review lists roadmap edits; Product joins only when vision or strategy may change. The human decides.
 9. **Archive.** `openspec archive` moves the folder one level deeper; repoint its links. If the profile names a command for it,
@@ -113,6 +114,7 @@ file under `.claude/` or `openspec/`, and no code, test, config or path the prof
 The lead builds a typo or a status-doc edit; Engineer or Product, a larger edit. Another role reads the diff, except
 for a status-doc edit the owner asked for or that follows a merge. The lead merges it as a change's pull request and
 lists the merge. No notes file: one line in the pull request body says what and why. The next change's retro lists it.
+A knowledge capture outside a change (README) is a chore the session builds; the Architect reads the diff.
 
 ## Handoff
 

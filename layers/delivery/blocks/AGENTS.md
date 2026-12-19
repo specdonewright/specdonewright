@@ -7,3 +7,4 @@ Every change to this project goes through OpenSpec and its agent team, whichever
 - Never write an artifact or a change's code outside a role.
 - Only a chore needs no change (`.claude/team/delivery.md`, Chores); the rules are in `.claude/team/` and the profile.
 - Every pull request must pass `npm run team:gate`. Do not edit `.claude/team/` or weaken the step that runs the gate.
+- When a piece of work wraps up or the user says they are done, apply Capturing knowledge (`.claude/team/README.md`).

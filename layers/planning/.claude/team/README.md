@@ -62,6 +62,11 @@ worth a future session's tokens; (b) it belongs here, not in the architecture do
 an OpenSpec change for detail); (c) read the page, and remove or shorten what is stale or no longer earns its place.
 A page over the limit may not grow.
 
+**Capturing knowledge.** When a piece of work wraps up or the user says they are done, and something learned passes
+the test above, list it, one line an item naming its page (a new one, with its doc-map row, if none fits) and its
+source, and ask once; one yes applies the list. Inside a change, the items go in the change's notes file under
+**Knowledge to promote**; outside one, they are a docs edit in its own pull request. If nothing passes, say nothing.
+
 ## What to read
 
 Reading is most of an agent's cost, so read what the step needs and no more. In the notes file, read the open entries
