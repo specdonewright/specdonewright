@@ -29,6 +29,7 @@ least vision and roadmap before calling Product or the Architect. Link paths are
 | roadmap | [<path>](<path>) |
 Add planning-notes only if planning runs' notes go somewhere other than docs/planning/:
 | planning-notes | [<path>/](<path>/) |
+Add a knowledge row for each page of lasting product facts, or write it as not used: | knowledge | Not used |
 -->
 
 ## Roles

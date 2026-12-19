@@ -32,6 +32,16 @@
    spec matches design Edits 1-3 and owner decisions 1 and 2 (Architect owner, about 250, three checks, no automated
    check). No blocker.
 
+8. (Engineer review, PR #22 g1, round 1) **Blocker (minor):** `scripts/knowledge-home.test.mjs` line 26, the first
+   `test(...)` title, is 128 characters; the limit is 120. Wrap or shorten the title. Everything else below is clean.
+   Checked: README Edit 1, Edit 2 and template Edit 3 match design wording exactly (+9 README, +1 template); tasks
+   1-2 ticked; Node ESM, node:test, no dependencies; `npm test` 279 pass, 0 fail, 2 skipped; `npm run team:check`
+   passes. With README and template reverted to main the new test fails (6 of 6), so it is real.
+   Closed (lead, small fix): the title shortened to 98 characters; no other change.
+   Non-blocking: the second test (planning layer file) repeats the first one's lookup and adds nothing; fine for
+   mapping to task 2.3. Task-line ticks in tasks.md exceed 120 only because the lines were already long.
+   Triage: fix the title length.
+
 ## Lead notes
 
 - Started 2026-12-19 at the owner's word ("Please start on #18 now"), in the session that ran the meeting-run change
@@ -52,4 +62,4 @@
    point to architecture or an openspec change for detail), must review doc and determine if there is anything that
    should be removed if you want to add a line".
 
-Rounds: 4
+Rounds: 5
