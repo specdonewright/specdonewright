@@ -54,4 +54,12 @@
 2. (2026-12-19, Q2) The capture prompt shows when a piece of work wraps up or the user says they are done, and only
    when something passes the Knowledge pages test; no session-end hook.
 
-Rounds: 2
+## Round 3 (Architect, specs review)
+
+10. (Architect, specs, round 3) The six requirements are testable by key-phrase read of the shipped files (README
+    paragraph, block last line, `CLAUDE.md` equal to `@AGENTS.md`, step 7 line, Chores line) and state behaviour, not
+    layout. They match design Decisions 1 to 5 and owner decisions 1 and 2 (trigger, silence when nothing passes, no
+    hook). The two "session asks" behaviours are manual checks, as design Decision 7 says. No wording changed.
+    Triage: **non-issue**; no blocker, tasks written.
+
+Rounds: 3
