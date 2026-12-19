@@ -22,6 +22,9 @@
    `trials` role requirement only), so `knowledge-home` is a new capability, as the proposal says. Triage: non-issue.
 6. (Architect, design) The tests read the `## Doc roles` table's first cells, so a `knowledge` row is a planning role and
    breaks no test. Triage: non-issue.
+7. (Product, specs) Should the spec say what a role does when a page is already over the limit and a fact must be
+   added (shorten first, as the scenario says), or leave it to the Architect's read? Recommend the spec stays as
+   written: "may not grow" plus "shorten before adding" is enough. Triage: assumed.
 
 ## Lead notes
 
