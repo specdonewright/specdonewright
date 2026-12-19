@@ -46,7 +46,8 @@ test('Items: one line an item, page and source, new page with doc-map row, ask o
 });
 
 test('Inside a change the items go under Knowledge to promote', () => {
-  assert.match(paragraph(), /Inside a change, the items go in the change's notes file under \*\*Knowledge to promote\*\*/);
+  assert.match(paragraph(),
+    /Inside a change, the items go in the change's notes file under \*\*Knowledge to promote\*\*/);
 });
 
 test('delivery.md step 7: the pre-archive review writes the items to the knowledge pages', () => {
@@ -56,7 +57,7 @@ test('delivery.md step 7: the pre-archive review writes the items to the knowled
   assert.ok(t.indexOf('Knowledge to promote') < t.indexOf('8. **Test plan and findings.**'));
 });
 
-test('Outside a change: a docs edit in its own pull request; the session builds it, the Architect reads the diff', () => {
+test('Outside a change: a docs edit in its own PR; the session builds it, the Architect reads the diff', () => {
   assert.match(paragraph(), /a docs edit in its own pull request/);
   assert.match(
     flat(read(DELIVERY_PATH)),

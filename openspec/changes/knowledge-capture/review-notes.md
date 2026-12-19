@@ -36,6 +36,8 @@
    line allows it), and a plain session here is covered only after that reinstall. Triage: **non-issue** (stated in
    the design's migration plan).
 
+   Item 12 closed (lead, small fix): the assert wrapped onto two lines and the title shortened; no other change.
+
 ## Lead notes
 
 - Started 2026-12-19 at the owner's word ("please continue with R40"), in the same long session as R39, with the main
