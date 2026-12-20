@@ -97,3 +97,16 @@ About 150k (the profile's spike figure), mostly for reading docs and writing fin
 ## Findings
 
 (Written after the owner's report: the four answers, a table for Q3, and what R36 and the issue #9 plan should change. Product proposes roadmap edits; the owner decides.)
+
+### Results so far (owner report, 2026-12-20; C, D, E and the CLI half of F still to run)
+
+- **Versions.** VS Code 1.145.2; Copilot CLI 1.0.128. Copilot Chat extension version not yet read from the Extensions
+  view (a cached `github.copilot-chat-0.48.1` package exists, which is not proof of what is installed).
+- **Q1, confirmed: `.github` wins.** The picker shows `spike-dup` once, with no label: VS Code merges the two files into
+  one entry. Run, it replied FROM-GITHUB, so the `.claude/agents` copy is hidden without a warning. This is a defined
+  single winner, so it counts as yes for R36, with the caveat that the hiding is silent.
+- **`team-product` in VS Code.** A chat started and replied to "Say hi" with no "Model 'sonnet' is not available"
+  error, though its file says `model: sonnet`. Not yet confirmed that the agent selected was `team-product`; to check
+  in the picker.
+- **Q4, VS Code Chat (not one of the two tools Q4 names).** Replies ended with PINEAPPLE, so VS Code Chat loads the
+  root `AGENTS.md`, including a line after the `specdonewright:end` marker. The CLI half of F is still to run.
