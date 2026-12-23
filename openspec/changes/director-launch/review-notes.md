@@ -299,6 +299,10 @@ Design rework after slice run 1, round 10 (Architect):
     lead-status behaviours, the end at archive by SIGTERM, `--max-budget-usd` counting subagents (no agent was
     called), cost against `usage.mjs`.
   - Scope question (lead): this change needs it, so it becomes new tasks and the cycle repeats from design.
+- Fix experiment (design "Fix after slice run 1"), run by the lead 2026-12-23 on Haiku, about $0.01 in all: **E1**
+  (`<root>/.director/status/`) written, `permission_denials` `[]`; **E2** (a file inside the worktree) written, `[]`;
+  **E3** (`.claude/director/status/` with the path-scoped `Write(...)` rule) refused. The cause is the protected
+  `.claude/` path; the `.director/` fix is confirmed. Group 5 may start.
 
 ## Owner decisions
 
