@@ -17,6 +17,17 @@ The supported range is the `openspec` field in `package.json`.
 - **Profile change needed:** none. A project that needs system-specific steps for detaching or finding a free port
   adds them to its device-testing doc.
 
+- **Honest results rule:** `delivery.md` has an "Honest results" section (six lines), and the `team-lead` and `team-sqe`
+  skills point to it with one line each. When a run's checks fail, the agent first asks whether what they ran against is
+  still up; if not, the run is reported unfinished with no pass or fail counts, and says what stopped. Any run, an
+  agent's or the lead's, may retry a crash once; a second crash of the same kind (same class and cause) ends it,
+  unfinished, the kind named. Before the lead calls a run passed or clean it checks something the count or exit code does
+  not come from (the output, the refusal list, `permission_denials` in a headless session, whether the environment is
+  up); exit 0 or 0 failures is never enough. A report says what was and was not checked. How to check an environment is
+  left to the project's device-testing doc. It is guidance, not enforcement (R42 adds tooling). The staged owner check
+  (stop the environment mid-run; cause two like crashes) is unverified until run (roadmap R29).
+- **Profile change needed:** none.
+
 ## v0.1.6
 
 - **Knowledge pages:** the core README has a `knowledge` doc role (lasting facts about how the product works, each
