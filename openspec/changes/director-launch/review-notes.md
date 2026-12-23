@@ -160,6 +160,25 @@ Architect, specs review, round 3. Blockers and high only.
     `claude`; the stand-in tests assert the arguments (allow-list, `dontAsk`), and the behaviour is shown only by the
     slice. The tasks say so; the SQE confirms.
 
+SQE, test plan, round 4. Blockers and high only.
+
+33. **[high; triaged: Engineer, task 1.2 wording, applied]** Two ways a test could touch the real machine. (a) Fixture
+    "first on `PATH`": if it lost its exec bit, `spawn('claude')` falls through to a real `claude` on the developer's
+    machine. Tests must set `PATH` to the fixture folder and node's folder only, and assert `claude` resolves to the
+    fixture. (b) The script finds `<root>` three folders up from itself: run from `layers/director/`, its runtime data
+    would land inside the shipped layer. Tests must copy the script into a temp root's `.claude/team/` and run that
+    copy. Task 1.2 now says both.
+34. **[high; open: Architect and Security to settle, not the owner]** "A machine with no process table" cannot be shown
+    on Linux unless the check can be pointed at a missing `/proc`. A flag or environment variable would be a new input
+    to a security-reviewed script. Suggest: `director.mjs` exports its check as a function with the proc folder as a
+    parameter (a default of `/proc`, never read from the command line or the environment), run only when the file is
+    the entry point, and the test imports it. Without this the scenario is unverified here. Task 1.7 is waiting on it.
+35. **[high; triaged: Engineer, task 1.7 and 2.2 wording, applied]** Task 1.7 covers three kill cases; "nothing is ended
+    unless the cmdline holds the recorded session" also needs: another live stand-in with a different session id (so
+    the uuid is compared, not the program), the uuid present but not after `--session-id`, and an unrecorded stand-in
+    left alive when another is ended (no name or pattern). Task 2.2's reinstall must run with and without `director`
+    (spec "A reinstall"). Both added as wording; the test plan lists them.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -188,4 +207,4 @@ Architect, specs review, round 3. Blockers and high only.
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 3
+Rounds: 4
