@@ -12,15 +12,17 @@ archive, after its own check. What a lead writes is its report, never the owner'
 
 **Launch:** run `git worktree add .claude/worktrees/<change> -b change/<change>` from the project root, then
 `node .claude/team/director.mjs launch <change> <tier>`, the model as the tier (`haiku`, `sonnet`, `opus`). It refuses
-a bad name, a missing worktree or a change already running, and starts nothing then. The lead gets the launcher's fixed
-allow-list, and the project's own Claude Code settings still apply on top. Tell the owner so; add no rule of your own.
+a bad name or tier, a missing worktree, or a change already running or that it cannot check, and starts nothing
+then. The lead gets the launcher's fixed allow-list, and the project's own Claude Code settings still apply on top.
+Tell the owner so; add no rule of your own.
 
 **Watch:** run `node .claude/team/director.mjs status`, one row per change. Tell the owner what each row means:
-- **running:** working; **last moved** is its last status write. **stalled:** alive, silent over an hour.
+- **running:** working; **last moved** is its last status write, or the launch. **stalled:** alive, silent too long.
 - **waiting:** stopped on an escalation or checkpoint in the change's notes; the owner answers.
-- **unfinished: spend cap:** hit its $15 cap; nothing is lost, the notes hold the state.
-- **unfinished: <reason>**, **environment dead:** it stopped; give the reason, or say none was given.
-- **archived, ended:** done. **refusals: N:** N commands were denied, so the run was not clean.
+- **unfinished: spend cap:** hit the launcher's cap; nothing is lost, the notes hold the state.
+- **unfinished: <reason>**, **unfinished, environment dead:** it stopped; give the reason, or say none was given.
+- **archived, ended** or **already ended:** done. **archived, not checked:** done, but its process could not be
+  checked here, so it was left alone. **refusals: N:** N commands were denied, so the run was not clean.
 - **cost:** the sum over the change's sessions.
 
 **Relaunch:** only on the owner's word, after they answer a wait or decide on a stop: run `launch` again; the new
