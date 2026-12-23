@@ -1,7 +1,7 @@
 # director-layer Specification
 
 ## Purpose
-TBD - created by archiving change director-launch. Update Purpose after archive.
+How the opt-in `director` layer is installed: it requires delivery, ships two files and only when asked for, is covered by the team check, and a reinstall without it removes the files but leaves `.director/` data.
 ## Requirements
 ### Requirement: The installer offers a `director` layer that requires delivery
 The installer SHALL accept `director` as a layer name. It SHALL refuse a request for `director` unless `delivery` is also asked for, and say why. A refused install SHALL write nothing. Its usage text and its "Next" line SHALL name the layer.

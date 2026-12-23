@@ -136,7 +136,7 @@ owner's exception to the hard stop. A seven-run slice took a scratch change from
 
 Recorded: tokens about 1.45M across agents (Architect 276k on Opus, the rest Sonnet; Engineer 678k building and
 reviewing), plus about $2.57 of launched sessions and experiments; main session (Opus, same long session) and agent
-cost not captured. Rounds: 18. Owner questions: 10 decisions, most asked mid-run as the slice found gaps; manual steps:
+cost not captured. Rounds: 19. Owner questions: 10 decisions, most asked mid-run as the slice found gaps; manual steps:
 the slice runs (the owner approved each relaunch). Lessons: a slice against the real tool found four defects no test
 could (a protected path, a missing command, an unblockable push form, a fixture fault); cheap one-command experiments
 (cents) settled each before a build; the lead missed task 7.4's timing and ran it at archive.

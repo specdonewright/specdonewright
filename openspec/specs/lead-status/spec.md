@@ -1,7 +1,7 @@
 # lead-status Specification
 
 ## Purpose
-TBD - created by archiving change director-launch. Update Purpose after archive.
+The status file a launched lead writes for its change: its fields and four states, how "last moved" is read, and the launch prompt that carries the rule, so the Director (or another tool) can show where each change stands.
 ## Requirements
 ### Requirement: A launched lead writes a status file
 A lead started by the launcher SHALL rewrite one status file for its change, as plain JSON with the fields `change`, `step`, `waiting_on`, `state` and `reason`, at each phase-flow step, each task group and each stop. The file SHALL hold nothing specific to `claude`, so another tool's lead can write the same file. The rule SHALL live in the launcher's fixed prompt, and `layers/delivery` SHALL NOT change; a lead started by hand writes no status file.

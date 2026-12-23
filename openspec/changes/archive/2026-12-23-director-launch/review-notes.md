@@ -467,6 +467,13 @@ two design reworks) and 176 on Sonnet plus the knowledge page; SQE 64; Engineer 
 and 248 reviewing; Security 146; about 1.45M in all. Launched sessions in the slice cost about $2.52 over seven runs,
 and the experiments about $0.05, from their result JSON. Cost of the agents not captured. No cost budget is set.
 
+- Final check: round 19, Architect; no blockers. Three spec Purposes written; the trials entry's rounds set to 19.
+- Final check: the M5 exit test asks for a deliberately stalled change flagged (R42), but the stall state was not seen
+  in any run, and R48 (outside the milestone) is where it is checked. Before M5 is called done, either move the stall
+  check into R43 or R45's slice, or let the owner say R48's stall check counts toward the exit test. Needs the owner.
+- Final check: the trials entry says "eight groups after the first four" while the Engineer's note says nine groups;
+  the count was left as written (not a doc contradiction, a counting convention).
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
@@ -502,4 +509,4 @@ and the experiments about $0.05, from their result JSON. Cost of the agents not 
     included, and does not stop a determined way round `DENY`; the skill says so. Slice run 6 runs with the real `gh`
     unauthenticated.
 
-Rounds: 18
+Rounds: 19
