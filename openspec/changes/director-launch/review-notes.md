@@ -290,6 +290,14 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
     the asking mode, and an interactive `claude` takes the prompt as its first positional argument. Also unverified:
     whether gnome-terminal passes `PATH` to the new tab so `claude` resolves. Run 6 uses `allow-all`, so `manual` stays
     unverified until the owner opens one.
+56. **[Group 8 reviews, round 17, PR #46; the lead records them]** Security: no critical or high findings (the mode
+    only picks constants and is checked before any write or start; both spawns have no shell and fixed vectors;
+    `findSession` is uid-checked, needs the exact session id after `--session-id` and exactly one match; nothing is
+    ended without `checkPid`; the profile line matches the code). `--permission-mode manual` is a valid choice
+    (`claude --help`). Engineer: no blockers or high; tests 77 of 77; stand-in processes 0 before and after both runs.
+    Low: the skill's description said "with no window" (the lead fixed it); a `manual` record whose pid matches two
+    processes does not block a relaunch (as designed: nothing guessed). The lead also ended 33 stand-in processes left
+    by the group 5 test runs (by pid; the current suite leaks none).
 
 ## Lead notes
 
@@ -435,4 +443,4 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
     included, and does not stop a determined way round `DENY`; the skill says so. Slice run 6 runs with the real `gh`
     unauthenticated.
 
-Rounds: 16
+Rounds: 17

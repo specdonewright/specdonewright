@@ -1,6 +1,6 @@
 ---
 name: team-director
-description: "Launches team-lead on a change with no window, shows where each launched change stands, relaunches on the owner's word. Use when the owner asks to launch, check or continue a change."
+description: "Launches team-lead on a change (headless, or in a window for manual), shows where each launched change stands, relaunches on the owner's word. Use when the owner asks to launch, check or continue a change."
 ---
 
 # Team director
