@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Installs layers of the specdonewright core into an OpenSpec project, pinned to one version. No dependencies.
 //
-//   npx github:<owner>/specdonewright#v0.5.0 install --layers planning[,delivery]       (from the project's folder)
+//   npx github:<owner>/specdonewright#v0.5.0 install --layers planning[,delivery[,director]]
+//                                                                  (from the project's folder)
 //   node <clone>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.5.0 [--force]
 //
 // The developer form (--ref) reads every file from that tag of the clone with git ls-tree and git show, so later or
@@ -18,7 +19,7 @@ import { parseVersion, satisfies } from './semver.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = '.claude/team/manifest.json';
-const LAYER_ORDER = ['planning', 'delivery'];
+const LAYER_ORDER = ['planning', 'delivery', 'director'];
 const OPENSPEC_PACKAGE = '@fission-ai/openspec';
 const DEFAULT_PROFILE = 'docs/team-profile.md';
 
@@ -37,7 +38,8 @@ function git(cwd, args, options = {}) {
 
 // ---- arguments ----
 
-const USAGE = `Usage: specdonewright install --layers planning[,delivery] [--target <project>] [--ref <tag>] [--force]
+const USAGE = `Usage: specdonewright install --layers planning[,delivery[,director]] [--target <project>]
+                           [--ref <tag>] [--force]
   --ref    developer form: read the files from that tag of the specdonewright clone this script is in
   --force  continue even when installed core files were edited`;
 
@@ -64,6 +66,10 @@ export function parseArgs(argv) {
     if (!LAYER_ORDER.includes(l)) throw new Stop(`Unknown layer "${l}". The layers are: ${LAYER_ORDER.join(', ')}.`);
   }
   args.layers = LAYER_ORDER.filter((l) => args.layers.includes(l));
+  if (args.layers.includes('director') && !args.layers.includes('delivery')) {
+    throw new Stop('The director layer requires the delivery layer. ' +
+      'Install them together: --layers planning,delivery,director');
+  }
   if (args.layers.includes('delivery') && !args.layers.includes('planning')) {
     throw new Stop('The delivery layer requires the planning layer. Install both: --layers planning,delivery');
   }
@@ -498,6 +504,7 @@ export function run(argv) {
   say('  2. Restart Claude Code in this folder (agent definitions load when a session starts).');
   if (layers.includes('delivery')) {
     say('  3. Run /team-lead.');
+    if (layers.includes('director')) say('  4. To run a change with a launched lead, run /team-director.');
   } else {
     say(`  3. Fill the doc map in ${profilePath}: at least the vision and roadmap rows, then run /team-planning-lead`);
     say('     for the first run. See "Using planning alone" in the specdonewright README.');

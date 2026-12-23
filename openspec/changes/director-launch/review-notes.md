@@ -206,6 +206,10 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
     `launchRefusal` unchanged in substance). Engineer: findings 1 to 4 and the fixture line confirmed fixed; the lead
     re-ran the containment mutation on a copy and test 13 now fails (49 of 50). Two new test titles over 120
     characters: the lead shortened them (small fix).
+43. **[Group 2 reviews, round 8, PR #39; the lead records them]** Security: no critical or high findings (the refusal
+    runs in `parseArgs` before any write; a reinstall removes only old-manifest paths, and the empty-folder prune
+    never reaches `.claude/director/`; no new subprocess). Engineer: no blockers or high findings; every director-layer
+    scenario has a test; the placeholder skill is 3 lines; no `check.mjs` or manifest-format change.
 
 ## Lead notes
 
@@ -235,4 +239,4 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 7
+Rounds: 8
