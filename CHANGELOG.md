@@ -3,6 +3,20 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
+## Unreleased
+
+- **Shared machine rule:** `delivery.md` has a "Shared machine" section (five lines), and the `team-engineer` and
+  `team-lead` skills point to it with one line each. An agent starting a server, an emulator or a test that writes data
+  takes a port, device and data folder nothing else uses, never the human's real data; if the one it wants is held it
+  uses another, and if none is free it stops and reports. It records the pid at launch and stops a process only by that
+  pid, never by name or pattern, and never one it did not start. A server or emulator left running between commands, or
+  a run over Slow checks' long-run limit, starts detached with a log file and a recorded pid, so the lead resumes from
+  them if its shell is interrupted. How to detach or find a free port is left to the project's device-testing doc. It is
+  guidance, not enforcement (R42 adds allow-lists). The staged owner check (hold a port; interrupt the lead's shell) is
+  unverified until run (roadmap R30).
+- **Profile change needed:** none. A project that needs system-specific steps for detaching or finding a free port
+  adds them to its device-testing doc.
+
 ## v0.1.6
 
 - **Knowledge pages:** the core README has a `knowledge` doc role (lasting facts about how the product works, each
