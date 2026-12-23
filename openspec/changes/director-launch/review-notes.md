@@ -210,6 +210,11 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
     runs in `parseArgs` before any write; a reinstall removes only old-manifest paths, and the empty-folder prune
     never reaches `.claude/director/`; no new subprocess). Engineer: no blockers or high findings; every director-layer
     scenario has a test; the placeholder skill is 3 lines; no `check.mjs` or manifest-format change.
+44. **[Group 3 review, round 9, PR #40; Engineer; no blockers or high]** Medium: the skill left out two states `status`
+    shows (`archived, already ended`, `archived, not checked`) and copied the cap and stall numbers from the code;
+    low: two refusals (bad tier, cannot check) and "last moved" before the first write. The lead fixed all four in
+    the skill as a small fix (now 29 lines; with the prompt, 39 of the owner's 40). The description line's length
+    follows the other skills: non-issue.
 
 ## Lead notes
 
@@ -239,4 +244,4 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 8
+Rounds: 9

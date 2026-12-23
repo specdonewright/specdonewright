@@ -5,12 +5,14 @@
 A small team of Claude Code roles for OpenSpec projects. It is a separate repository. A project installs a pinned copy
 of it, so a change to the team reaches a project only when that project upgrades.
 
-The team comes in two layers:
+The team comes in two layers, and an optional third:
 
 - **planning:** Product and the Architect, the planning lead (`/team-planning-lead`), the process README, `planning.md`
   and the drift check. They help the owner shape a vision and a roadmap.
 - **delivery:** `team-lead`, the Engineer, Data, Backend, SQE and Security roles, the `team-usage` skill, the `gate.mjs` pull request gate, and the `team-driven` OpenSpec schema.
   They run a change from proposal to archive. It requires the planning layer.
+- **director (optional):** the `team-director` skill and `director.mjs`, which starts a `team-lead` for a change with no
+  window and shows where each change stands. It requires delivery.
 
 Each layer is a folder under `layers/`, laid out at the paths it is installed to. The current version is in
 `package.json`, and `CHANGELOG.md` says what each version holds.
@@ -93,6 +95,13 @@ experimental, version 0.
    file, and writes what the room says.) You approve, and you order the roadmap. The two roles propose edits in the notes
    file; neither edits the vision or the roadmap. At your word, the planning lead writes the approved text
    into `VISION.md` and `ROADMAP.md`.
+
+## Adding the director layer
+
+Opt in with all three layers: `install --layers planning,delivery,director` (it is refused without delivery). It adds
+`.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.claude/director/`, which a
+reinstall leaves alone. The launcher runs no shell, from fixed arguments and a fixed allow-list, with a spend cap
+per launch, and ends a lead only by its recorded pid after checking it. Run `/team-director` to use it.
 
 ## Adding the delivery layer
 
