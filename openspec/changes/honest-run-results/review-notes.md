@@ -17,6 +17,8 @@
   run, as R30's is.
 - Architect, review round 1 (blockers and high only): **none**. The proposal is clear, in scope, and needs no script, schema or installer change. Medium points noted in the design: pin "same kind" (done, Decision 1); the lead-only check does not cover an agent's own report (Risks).
 - Architect: does the 10-net-line limit fit? **resolved** - design Decision 3: +8, +1, +1 = +10, not over.
+- Product, specs draft: does `sqe-run-policy` conflict? **non-issue** - no conflict. Its failure protocol (rerun once, alone; second failure a finding; stop on the same failure in two parts) is a different trigger from a crash cap; the SQE pointer adds a reference, not a requirement change. No MODIFIED requirement.
+- Product, specs draft: does the "report says what was and was not checked" requirement go beyond the design? **non-issue** - it is the design's own sentence, kept for agents as well as the lead (Decision 1).
 
 ## Lead notes
 
