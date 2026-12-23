@@ -20,8 +20,10 @@ const NAME = /^[a-z0-9][a-z0-9-]{0,62}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const ALLOW = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Skill', 'Agent', 'Bash(git status:*)', 'Bash(git diff:*)',
   'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(git switch:*)',
-  'Bash(git branch:*)', 'Bash(git merge:*)', 'Bash(git push:*)', 'Bash(git worktree:*)', 'Bash(git rev-parse:*)',
-  'Bash(gh pr create:*)', 'Bash(gh pr view:*)', 'Bash(gh pr checks:*)', 'Bash(npm test:*)',
+  'Bash(git branch:*)', 'Bash(git merge:*)', 'Bash(git push:*)', 'Bash(git worktree:*)',
+  'Bash(git rev-parse:*)', 'Bash(git checkout -b:*)', 'Bash(git fetch:*)', 'Bash(git pull --ff-only:*)',
+  'Bash(git mv:*)', 'Bash(git rm:*)', 'Bash(gh pr create:*)', 'Bash(gh pr view:*)', 'Bash(gh pr checks:*)',
+  'Bash(npm test:*)',
   'Bash(npm run team:check:*)', 'Bash(npm run team:gate:*)', 'Bash(openspec:*)',
   'Bash(node .claude/skills/team-usage/usage.mjs:*)'].join(' ');
 const USAGE = 'node .claude/skills/team-usage/usage.mjs';
@@ -30,7 +32,8 @@ const prompt = (change, session, statusFile) => [
   `You are team-lead for the change \`${change}\`, started with no window: no one answers prompts.`,
   'Run the change from where its notes stand.',
   `Your session id is ${session}; use it for the usage record at archive.`,
-  'Run one shell command per call, never chained (no &&, ;, |).',
+  'Run one shell command per call, never chained (no &&, ;, |). '
+    + 'A refused command is not a ban on Bash; use Glob or Read to list files.',
   `Rewrite ${statusFile} as plain JSON {change, step, waiting_on, state, reason} at each phase-flow step, each task`,
   'group and each stop. state is one of:',
   'running; waiting (an escalation or checkpoint: write the notes as the process says, then this file, then end);',

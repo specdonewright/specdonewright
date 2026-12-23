@@ -71,8 +71,9 @@ kill support (see decision 5).
    - **One allow-list per launched session, not per role** (entry 22). Only `team-lead` is launched, and every agent it
      calls is bound by the same session rules. `ALLOW` is a constant floor: `Read Edit Write Glob Grep Skill Agent` plus
      single commands `Bash(git status:*)`, `git diff`, `git log`, `git show`, `git add`, `git commit`, `git switch`,
-     `git branch`, `git merge`, `git push`, `git worktree`, `git rev-parse`, `gh pr create`, `gh pr view`,
-     `gh pr checks`, `npm test`, `npm run team:check`, `npm run team:gate`, `openspec`, and
+     `git branch`, `git merge`, `git push`, `git worktree`, `git rev-parse`, `git checkout -b`, `git fetch`,
+     `git pull --ff-only`, `git mv`, `git rm`, `gh pr create`, `gh pr view`, `gh pr checks`, `npm test`,
+     `npm run team:check`, `npm run team:gate`, `openspec`, and
      `node .claude/skills/team-usage/usage.mjs`. The project's own Claude Code settings still apply in `dontAsk`, so a
      project that lets its lead merge (this repository allows `gh pr merge` in `settings.local.json`) keeps that
      choice. The launcher carries no project policy. *Rejected:* a broad `Bash` rule, because one-command rules are what
@@ -293,6 +294,31 @@ ls -l $X/proj/.director/status/e1.json $X/proj/.claude/worktrees/wt/e2.txt $X/pr
   given under *Rejected*.
 - The user-level `~/.claude/settings.json` applies to these runs as it does to a launched lead. If it allows `Write`
   rules of its own, say so with the result.
+
+## Fix after slice run 3
+
+**What was seen** (review notes, Slice runs 2 and 3): the lead ran `git checkout -b` to start a task group's branch.
+It is not in `ALLOW`, so it and its Engineer were refused and the build could not start. In run 2 one refused `ls` was
+read as "all Bash is denied".
+
+**Fix: five prefix rules and one clause.** A rule matches a prefix, so each is the longest prefix that keeps the
+discarding forms out.
+- **Added:** `git checkout -b` (starts a branch; the bare `git checkout` also discards work, `git checkout .` and
+  `-- <path>`, so only the `-b` prefix is added), `git fetch` (reads the remote, changes no branch), `git pull --ff-only`
+  (brings main forward; refuses rather than merges or rewrites), `git mv` and `git rm` (a change renames and deletes
+  tracked files, and `Edit` and `Write` cannot; both only stage a change that `git commit` records, and the worktree is
+  disposable).
+- **Left out:** bare `git checkout` and `git restore` (discard uncommitted work); `git rebase` (rewrites history, and
+  `git merge` already brings main in); `git stash` (hides work a headless lead may not come back to); `git reset`,
+  `git clean` (destroy work; no prefix keeps `--hard` out); `gh pr merge` (the project's settings decide it, as above).
+- **Prompt:** the one-command line gains a sentence, "A refused command is not a ban on Bash; use Glob or Read to list
+  files." The prompt stays 10 lines; the skill is unchanged.
+- **Known, not fixed here:** the existing `git push`, `git branch` and `git merge` rules also admit `--force`, `-D` and
+  `--abort`-style forms, because a prefix rule cannot exclude a flag. A deny rule would be a new argument, so it is for
+  Security to weigh in review, not added here. Inputs, mode and cap are unchanged, and no permission is skipped.
+
+*Rejected:* a broad `Bash(git:*)` (admits every destructive form); telling the lead to use `git switch -c` in the
+prompt (relies on the model; the rule is cheaper than another failed run).
 
 ## Open Questions
 
