@@ -202,6 +202,10 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
     Architect names the refusal and the worktree-name rule (`basename(real) === change`) in the design at pre-archive.
 41. **[Engineer, low]** The fixture's line 13 is 124 characters. Applied in the fix round. Other low notes (the
     detached test leans on the source check; a live lead whose file says `unfinished` shows `running`) are non-issues.
+42. **[Round 7 confirmations]** Security: no critical or high findings in 3d4da53 (`oneLine` only cleans printed text;
+    `launchRefusal` unchanged in substance). Engineer: findings 1 to 4 and the fixture line confirmed fixed; the lead
+    re-ran the containment mutation on a copy and test 13 now fails (49 of 50). Two new test titles over 120
+    characters: the lead shortened them (small fix).
 
 ## Lead notes
 
@@ -231,4 +235,4 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 6
+Rounds: 7

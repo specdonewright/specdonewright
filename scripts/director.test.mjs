@@ -337,7 +337,7 @@ test('status: stalled after more than 60 minutes, running at 59', { skip: !PROC 
   assert.doesNotMatch(rowOf(status(w), 'x'), /stalled/);
 });
 
-test('status: last moved is the status file mtime, and the launch time before the first write', { skip: !PROC }, async () => {
+test('status: last moved is the file mtime, or the launch time before a write', { skip: !PROC }, async () => {
   const w = world();
   const s = await launched(w, 'x');
   assert.ok(status(w).includes(s.started), 'launch time before any status write');
@@ -537,7 +537,7 @@ test('status: control characters and escape sequences in lead-written text are s
   assert.doesNotMatch(out, /second line|more|next/);
 });
 
-test('launch refuses when a session is recorded and the pid check cannot be made, and says how to clear it', async () => {
+test('launch refuses a recorded session it cannot check, and says how to clear it', async () => {
   const w = world();
   const mod = await import(pathToFileURL(w.script).href);
   setRec(w, 'x', [await goneSession()]);
