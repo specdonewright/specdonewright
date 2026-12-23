@@ -105,5 +105,86 @@ going over stops nothing.
 
 ## Findings
 
-(Written after the owner's report: the four answers with evidence; the narrowest permission setting that worked; what
-R42 and the idea doc should change. Product proposes roadmap edits; the owner decides.)
+Run 2026-12-22 by the Architect, on Claude Code 2.1.353, Ubuntu. The scratch project was a `git init` folder under the
+session scratchpad, with `openspec/config.yaml` and a `package.json` naming `@fission-ai/openspec` written by hand (no
+network install), then `node scripts/install.mjs install --layers planning,delivery --target <scratch> --ref HEAD`
+(worked; 32 files). A stand-in `gh` on the scratch `PATH` logged its arguments; no real `gh`, login or remote was used.
+Every session ran with `--model sonnet --session-id <uuid> --max-budget-usd 1 --output-format json`, started in the
+background by the script with `$!` recorded. The scratch folder is deleted and this repository's `git status` shows only
+the untracked `.claude/worktrees/`. The run launched the sessions itself, as the owner decided.
+
+**Q1. Headless launch: yes.**
+- `claude -p "<prompt>" --model sonnet --session-id <uuid> ... --output-format json` with cwd the scratch project: exit
+  0 in 5 s; the lead read `docs/team-profile.md` and the `team-lead` skill, appended a line and committed
+  (`git log -1`: `999151a r41 step`). `modelUsage` names `claude-sonnet-5-5` (the profile sets no model, so Sonnet).
+- End by pid: `long` session (pid 1128824) was visible with `ps` as `Sl`, then `kill 1128824` (SIGTERM, recorded pid
+  only) left it gone within 2 s; `git status --short` in the scratch project was clean; stdout was empty (no result
+  JSON on a kill), but the transcript on disk stayed readable.
+- Handle: `--session-id <uuid>` plus `$!` is best. The launcher knows both before the first token, the transcript is
+  named by the id, and the id is also in the JSON result. `--bg` with `claude logs` / `claude stop` is in the help but was
+  not tried (plain `-p` met every test, and the brief did not ask for both). `--output-format json` gives one parseable
+  object: `result`, `session_id`, `total_cost_usd`, `usage`, `modelUsage`, `permission_denials`, `terminal_reason`,
+  `is_error`.
+- Finding for R42: a lead given a one-line task read only the profile and skill; whether a real lead can drive a whole
+  step this way is not shown by one tiny task.
+
+**Q2. Permissions without prompts: yes, with limits.**
+- Narrowest setting that worked: `--permission-mode dontAsk` plus `--allowedTools "Read Edit Bash(git add:*)
+  Bash(git commit:*) Bash(git status:*) Bash(gh pr create:*)"`. The step edited, committed (`c0fde0d perm1`) and the stub
+  `gh` logged `pr create --title t --body b`, cost $0.08, exit via `terminal_reason: completed`. (`acceptEdits` with a
+  Bash allow-list also worked for the Q1 step.)
+- A command outside the list is refused, not hung: `curl -s https://example.com | head -3` came back in
+  `permission_denials` as `{'command': 'curl -s https://example.com | head -3'}`, the session finished normally,
+  and its result said "denied ... don't-ask mode". Refusal is recorded, but the process still exits normally, so a
+  launcher must read `permission_denials`, not the exit code.
+- With no allow-list and the default mode, the headless run also did not hang: `Edit` came back "Claude requested
+  permissions to write to .../scratch.txt, but you haven't granted it yet", recorded in `permission_denials`, and
+  nothing was written (so `--permission-prompts host`, the default, behaves as deny when no host answers).
+  `--permission-prompts none` was not tried.
+- Allow-list rules match each command in a chain: a first try where the lead chained `echo >> f && git add && git
+  commit` was refused whole because `echo` was not listed. R42 prompts must say one command per call, or the list must
+  name every part.
+- The comparison run with `--dangerously-skip-permissions` could not be confirmed: this machine's
+  `/etc/claude-code/managed-settings.json` sets `"disableBypassPermissionsMode": "disable"`, the transcript shows
+  `permissionMode: default` and the same Edit refusal. It was not worked around. It also means skipping all checks is
+  not even available here, so R42 need not decide it for this machine.
+
+**Q3. Per-session usage record: yes.**
+- With `--session-id` the launcher knows the id at start. The transcript is
+  `~/.claude/projects/<cwd with / and . turned into ->/<session-id>.jsonl`, one file per session, so two sessions in
+  the same folder show apart by file name (five sessions in the one scratch folder gave five files). Assistant lines carry
+  `message.model` and `message.usage` (`input_tokens`, `output_tokens`, `cache_read_input_tokens`,
+  `cache_creation_input_tokens`) and every line carries `sessionId`. The killed `long` session's transcript had 21
+  assistant lines, all `claude-sonnet-5-5`.
+- A finished run's JSON gives the same totals plus `total_cost_usd` (Q1 step: 6 input, 453 output, 71,094 cache-read and
+  19,941 cache-creation tokens, $0.0914). The transcript's per-line output tokens were not checked against the JSON
+  total, so a script that sums transcript lines may over-count streamed lines; trust the JSON where it exists, and use
+  the transcript only for a killed session.
+- Tying to a change: the id is the key, so the launcher must write `change <-> session-id` itself (nothing in the
+  record names the change).
+
+**Q4. Looking in on a running session: yes, read-only.** `tail` of the transcript file from a second shell while the `long`
+session ran showed 81 lines after 15 s, growing, with no effect on the session (it kept running until killed by pid).
+`claude logs` was not tried (no `--bg`). The last lines of a transcript can be metadata records (`session-owner`,
+`api-request-route`), so a peek should filter on `type` of `assistant` / `user`. Messaging was not tried, as the brief says.
+
+**Cost.** Launched sessions shown in JSON totalled about $0.59 across eight finished runs (two reruns after the
+chained-command refusal included); the killed `long` run shows no cost, as a kill leaves no result JSON. Each run was
+far under the $1 cap. The run's own work was within the 150k budget.
+
+**Proposals (Product and the owner decide).**
+- R42: build the Director's launch as `claude -p --model <profile tier> --session-id <uuid> --max-budget-usd <n>
+  --output-format json --permission-mode dontAsk --allowedTools <list>`, record `$!` and the uuid in a launcher-owned
+  log keyed by change, and read `permission_denials`, `is_error` and `terminal_reason` from the JSON rather than the exit
+  code. Stop by `kill <recorded pid>`.
+- R42: write the allow-list per role as single commands (`git add`, `git commit`, `gh pr create`), and tell the lead to
+  issue one command per call.
+- R42 or the idea doc: usage is per session id, so `team-usage` needs a small reader that totals transcripts by
+  the launcher's change-to-id log; the lead's own usage record is not the Director's source.
+- Idea doc: note that all-permissions-skipped may be disabled by managed policy on the owner's machine, so the
+  Director cannot rely on it; and that one tiny task does not show a full lead step, so the first R42 build should run a
+  real small change in a scratch project before anything else is wired.
+- Not tested, left for a later spike: `--bg` / `claude logs` / `claude stop`, `--permission-prompts none`, messaging a
+  running lead, a lead running a whole delivery step.
+- The scratch project's transcripts remain under `~/.claude/projects/` (outside the scratch folder, written by Claude
+  Code itself); the owner may delete that folder.
