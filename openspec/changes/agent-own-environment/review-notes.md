@@ -14,6 +14,7 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | 7 | Architect | proposal | Review round 1, blockers and high only: none found. The proposal is one change, needs no script, schema or installer change (verified in design), and its staged check is already covered by Slow checks and Manual steps. | non-issue | No blocker or high finding; design written. |
 | 8 | Architect | specs | Review round 2, blockers and high only: none found. Specs are testable, describe behaviour, and match design decisions 1 to 4 (one Shared machine section, pointers in engineer and lead skills, staged check after merge). | non-issue | No blocker or high finding; tasks written. |
 | 9 | SQE | tasks | Round 3, medium: design decision 3 merges "Never take over..." into the first sentence to fit 5 body lines, which may drop the phrases `data folder` and `real data` that task 1.2 asserts for scenario "A test that writes data". Engineer must keep one of each in the final wording or the test is adjusted to the merged phrase. | assumed | Test plan notes it; no task change. Not a blocker. |
+| 10 | Engineer | groups 1-3 (PR 32) | Round 4, blockers and high only: none found. Wording matches design decisions 1 to 3 and each spec scenario; the test fails without the section and passes with it; layer net lines +10 (delivery.md +8, two skills +1 each); added lines at most 120 characters; no rule restated; nothing sends content outside the project. `npm test` 297 pass, 0 fail, 2 skipped; `team:check` passed. | non-issue | No blocker or high finding. |
 
 ## Lead notes
 
@@ -32,4 +33,4 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 (None yet.)
 
-Rounds: 3
+Rounds: 4
