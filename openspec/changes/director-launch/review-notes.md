@@ -42,6 +42,52 @@ Product, proposal, round 0.
    needs more allowed commands than `git` and `gh`: this is what the first slice proves, so it is the test, not a
    question to settle before drafting.
 
+Architect, proposal review, round 1.
+
+10. **[blocks this change; owner escalation trigger] Architect on Q1: agree with (c), on two conditions.** Risks:
+    (a) the installer, manifest and `check.mjs` change to ship a role no project has tried, and a trial that changes its
+    shape means rework in shipped code; (b) every installed team carries a role and lines most never use (principle 9,
+    S4); (c) adopters get nothing until a later `director` layer change. (c) does not conflict with "the installed copy
+    is never edited" or `team:check` if no Director file sits where the check walks: `check.mjs` fails on any unlisted
+    file in `.claude/team/`, `.claude/skills/team-*/`, `.claude/agents/team-*.md` and `openspec/schemas/team-driven/`, and
+    the installer removes only files its old manifest lists, so a reinstall leaves other files alone. Conditions: (i) the
+    files are named outside those paths (a skill at `.claude/skills/director/`, not `team-director`; scripts under
+    `scripts/director/`, not `.claude/team/`); (ii) the lead's status-file rule goes in the launcher's fixed prompt, not
+    in `layers/delivery`: nothing shipped changes, principle 9 counts no core lines, no adopter's lead writes a file
+    nothing reads, and this repository's own leads can use it with no release or reinstall. The rule moves into the
+    layer with the later `director` layer change. **The owner's yes must cover:** "a skill at `.claude/skills/director/`
+    and scripts under `scripts/director/` in this repository, in no manifest or layer and shipped by no install; the
+    lead's status rule in the launch prompt only; ROADMAP's 'Before R42' line closes, and a new row (team, `later`) is
+    added for the `director` layer" (the new row is itself an owner trigger, so the same yes covers it).
+11. **[blocks this change; owner escalation trigger] Architect on Q2: agree with (a).** Risks: (a) a new script starts
+    processes on the owner's machine and its checks are the only guard, so a loose pattern or path check lets an agent
+    start `claude` in any folder; (b) the Director agent may run `claude` with any arguments (another allow-list, no
+    budget cap) and nothing checks them. Scope: the hard stop's text names no scope, but it sits under the Security
+    scope, whose production list and principle 7's reason ("run inside other people's projects") leave a repository-only
+    script outside it. Read narrowly, (a) under Q1 (c) needs no exception; read as written, it does. A reading should not
+    settle a hard stop, so the owner says which. **The owner's yes must cover:** "`scripts/director/` is outside the
+    profile's production list; its launcher may start `claude` with Node's spawn and no shell, from a fixed argument list
+    whose only inputs are a change name matching a fixed pattern and naming an existing worktree under one known root, a
+    tier from the profile's model list, and a generated UUID; the prompt, per-role allow-list, `--permission-mode
+    dontAsk` and the spend cap are constants; it ends a process only by its recorded pid, after checking that pid is
+    still the session it started; Security reads it before merge; and the profile's Security scope gets one line
+    recording this exception for this folder only."
+12. **[assumed; high]** Pid reuse: a `claude -p` lead usually exits by itself, so at archive its recorded pid may be gone
+    or reused, and a plain `kill <pid>` could end an unrelated process. The design checks, before any kill, that the
+    pid's command line (`/proc/<pid>/cmdline`) carries the recorded session id, and otherwise reports "already ended" and
+    kills nothing. Security checks it.
+13. **[assumed; high]** No test starts a real `claude`: tests use a stand-in on `PATH`, as the spike did, so `npm test`
+    and CI stay offline and need no login. The slice's real run is an owner-approved manual step in a scratch project,
+    recorded at merge as planned and unverified (honest-run-results).
+14. **[assumed]** The spend cap is set per launch by the design, above the spike's $1 (a whole step costs more); a lead
+    stopped by the cap shows as unfinished in the status view, not as stalled.
+15. **[assumed]** Modified capabilities: none under Q1 (c) with condition (ii) (`session-usage` is untouched while the
+    reader lives in the Director's script). If the owner puts the status rule in the delivery layer instead,
+    `lead-run-rules` is modified and the design counts its lines under principle 9.
+16. **[non-issue]** One change: yes. Product's split leaves part (1) with no end to end (a status file nothing launches
+    or reads), against the thin-slice-first rule; the slice needs all five pieces and each is small. Split only if the
+    tasks pass the profile's build-group budget.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -54,4 +100,4 @@ Product, proposal, round 0.
 
 ## Owner decisions
 
-Rounds: 0
+Rounds: 1
