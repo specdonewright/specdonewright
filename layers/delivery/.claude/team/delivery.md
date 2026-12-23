@@ -111,6 +111,15 @@ stop only by that pid, never by name or pattern (`pkill`); never stop one you di
 running between commands, or a run over Slow checks' long-run limit, starts detached with a log file and a recorded pid,
 so the lead resumes from the pid and log if its shell is interrupted. Specifics: the project's device-testing doc.
 
+## Honest results
+
+When a run's checks fail, first ask whether what they ran against is still up. If not, report the run unfinished with
+no pass or fail counts, and say what stopped. Any run, an agent's or the lead's, may retry a crash once, alone; a
+second crash of the same kind (same class and cause) ends it, unfinished, the kind named. Before the lead calls a run
+passed or clean, it checks something the count or exit code does not come from: the output, the refusal list
+(`permission_denials` in a headless session), whether the environment is up. Exit 0 or 0 failures is never enough. A
+report says what was and was not checked; unfinished is never a pass. Method: the project's device-testing doc.
+
 ## Spikes
 
 In a spike's run (`planning.md`), Security reads only code that could reach a hard stop, and raises only that.
