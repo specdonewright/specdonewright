@@ -408,6 +408,23 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
   leads learn the allow-list only by refusals. Owner, asked how to move faster: three permission presets (owner
   decisions 8 and 9).
 
+- Slice run 6 (08:48, `allow-all`, session `0d72b97d...`, $0.30, no refusals; the real `gh` unauthenticated: its config
+  folder empty, no token variable, the stand-in first on `PATH`): the lead synced its worktree, ran the Architect's
+  pre-archive review (no blockers) and stopped before the archive on a real escalation (two ready items once S1 is
+  done). `status` showed **waiting**, mode `allow-all`, cost summed over five sessions. Owner: accept two.
+- Slice run 7 (08:51, `allow-all`, session `f03cb799...`, $0.39): the lead ticked S1, recorded usage, ran
+  `openspec archive`, the final-check agent, and opened and merged the archive pull request, verified on the remote;
+  status file `archived`. The lead exited by itself, so `status` showed **archived, already ended** and ended
+  nothing (the SIGTERM path at archive was not needed; the R41 spike showed a recorded-pid kill on a real `claude`).
+  The result JSON's `total_cost_usd` ($0.39) equals `usage.mjs`'s recorded cost for the session, which includes the
+  final-check agent: the session's cost counts its agents' spend.
+- **Run sheet read back:** seen: fixed arguments accepted; lead outlives launcher; status file at every step; the
+  states running, waiting, unfinished (with reason) and archived; refusals counted; cost summed over sessions; a whole
+  change headless (planning, build, push, pull request, merge, archive); `gh pr merge` under the project's settings;
+  JSON fields as read; cost agrees with the usage reader. Not seen: a stall (no run went silent an hour); the
+  `unfinished: spend cap` state (no run neared $15); SIGTERM at archive (leads exit by themselves); `manual` mode
+  (never launched). Slice total: about $2.52 over seven runs (run 1, $0.17, outside the summed record).
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
