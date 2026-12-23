@@ -430,4 +430,9 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
    A new launcher input from a fixed list; `allow-all` widens what a lead may run. The profile's exception gains it.
 9. (2026-12-23) Build the presets, then finish the slice with `allow-all` (run 6).
 
+10. (2026-12-23, entries 53 and 54) Accepted: `manual` has no spend cap (the cap works only with `-p`; the owner
+    watches the window), and `allow-all` trusts the lead with every shell command, the owner's real `gh` token
+    included, and does not stop a determined way round `DENY`; the skill says so. Slice run 6 runs with the real `gh`
+    unauthenticated.
+
 Rounds: 16
