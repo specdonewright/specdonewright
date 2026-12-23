@@ -57,7 +57,7 @@ range does. `openspec init` asks which tools to set up. The install does not run
 from the project's folder:
 
 ```
-npx github:specdonewright/specdonewright#v0.1.5 install --layers planning
+npx github:specdonewright/specdonewright#v0.1.6 install --layers planning
 ```
 
 The install copies the files, writes `.claude/team/manifest.json`, creates `docs/team-profile.md` if there is none,
@@ -99,7 +99,7 @@ experimental, version 0.
 Run the same install again with both layers:
 
 ```
-npx github:specdonewright/specdonewright#v0.1.5 install --layers planning,delivery
+npx github:specdonewright/specdonewright#v0.1.6 install --layers planning,delivery
 ```
 
 It adds `delivery.md`, `team-lead`, the other roles and the schema. It does not change the schema itself, because that
@@ -149,7 +149,7 @@ a pull request.
 To install the exact tag from a local clone, without `npx`:
 
 ```
-node <specdonewright>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.1.5
+node <specdonewright>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.1.6
 ```
 
 It reads each file from that tag with `git show`, so uncommitted and later work in the clone is not installed. In a

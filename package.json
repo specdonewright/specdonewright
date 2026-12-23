@@ -1,6 +1,6 @@
 {
   "name": "specdonewright",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "license": "MIT",
   "description": "A small team of Claude Code roles for OpenSpec projects, installed per project as pinned layers.",
   "private": true,
