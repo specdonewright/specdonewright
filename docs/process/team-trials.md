@@ -129,7 +129,7 @@ owner's exception to the hard stop. A seven-run slice took a scratch change from
 |------|-------|
 | Works | 2: validates; tests and the gate pass; the slice archived a real change headless; manual mode, a stall and the spend cap are not yet seen |
 | Matches the intent *(owner)* | |
-| Rework | 1: eight groups after the first four, each from the slice or a review: the status folder, the allow-list, the deny list, the modes |
+| Rework | 1: four more groups after the first four, each from the slice or a review: the status folder, the allow-list, the deny list, the modes |
 | Reviews found real problems *(owner)* | |
 | Escalations and manual prompts *(owner)* | |
 | Worth the cost *(owner)* | |
