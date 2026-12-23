@@ -116,7 +116,8 @@ Triage tags in brackets. Idea docs are not items; nothing here edits ROADMAP.md.
   rather than spending a review round on them.
 - The Architect's new `director` layer changes what the installer writes (escalation trigger): it is for the owner
   before R42, not now.
-- Usage: Product, Sonnet, 32.5k tokens, 59 s; Architect, Sonnet, 20.4k tokens, 28 s. Main session not captured (it
+- Usage: Product, Sonnet, 32.5k tokens, 59 s; Architect, Sonnet, 20.4k tokens, 28 s; Product round 1 review, Sonnet,
+  19.8k tokens, 14 s. Total about 73k. Main session not captured (it
   runs in another project's session folder).
 
 ## Owner decisions
