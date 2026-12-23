@@ -363,6 +363,16 @@ Design rework after slice run 1, round 10 (Architect):
   were **allowed** (the push ran and failed only on a missing local branch): `--force-with-lease`,
   `--force-if-includes`, `-fu`, `-uf`. Plain `-u` pushes stayed allowed. No rule set tried covers every force form.
 
+- Slice run 4 (08:01, after groups 6 and 7; session `3004f058...`, $0.42): the lead built task group 1 headless: an
+  Engineer and an SQE agent ran, the lead created a branch, pushed, opened a pull request, saw checks pass and merged
+  (`gh pr merge` ran under `dontAsk` through the project's own settings). It stopped because the `gh` stand-in merged
+  into `main`, not the pull request's base (a fixture fault), and it could not verify the target (`git ls-remote` not
+  allowed; it did not try the allowed `git fetch`). The lead fixed the stand-in and repaired the scratch remote.
+- Slice run 5 (08:25, session `0a962ff1...`, $0.17): the lead verified the merge with `git fetch`, then stopped: its
+  `git checkout change/contributing-line` was refused, and it did not know `git switch` is allowed. Finding: launched
+  leads learn the allow-list only by refusals. Owner, asked how to move faster: three permission presets (owner
+  decisions 8 and 9).
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
@@ -386,5 +396,11 @@ Design rework after slice run 1, round 10 (Architect):
 
 7. (2026-12-23, entry 50) Keep the deny list as a partial guard; before launching, the owner confirms the remote
    protects all branches from forced and delete pushes; the skill says so.
+
+8. (2026-12-23, after slice run 5) The launcher takes a permission preset from a fixed list: `default` (today's
+   allow-list and deny list), `allow-all` (a broad Bash allow plus the deny list, under `dontAsk`; no permission skip),
+   and `manual` (the lead opens in a visible terminal as an ordinary interactive session; the owner approves prompts).
+   A new launcher input from a fixed list; `allow-all` widens what a lead may run. The profile's exception gains it.
+9. (2026-12-23) Build the presets, then finish the slice with `allow-all` (run 6).
 
 Rounds: 15
