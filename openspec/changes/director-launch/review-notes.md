@@ -110,6 +110,30 @@ Product, proposal revise, round 1.
     until it merges the launcher is not on the list, and Security is called on that pull request by its own touch of
     `install.mjs` or the new layer files (owner: team, Architect to word it).
 
+Architect, proposal review round 2 and design. Blockers and high only.
+
+22. **[high; resolved in design]** "Allowed commands per role" cannot hold: the Director launches only `team-lead`, and
+    every agent it calls is bound by that session's rules. Design decision 3 sets one constant allow-list per launched
+    session as a floor, and the project's own settings add to it (for example `gh pr merge` here). The proposal's
+    wording is left as it is; the specs should say "per launched session".
+23. **[high; resolved in design]** The slice runs a whole step "never with a real remote", but the delivery flow
+    creates, checks and merges pull requests. Design decision 10 uses a local bare `origin` and a throwaway `gh`
+    stand-in in the scratch folder, never shipped. The owner approves the manual run.
+24. **[high; resolved in design]** "Last moved" cannot be written by the lead: a headless lead has no clock in its
+    allow-list. Design decision 4 takes it from the status file's modification time.
+25. **[blocks the skill's task group; owner's yes, principle 9]** The new layer adds at most +40 net lines of skill and
+    prompt text: `team-director/SKILL.md` at most 30, and the launch prompt at most 10. The shared layers' core files
+    get 0. This is the principle's own yes path (as meeting-run's Q8 was), so it is not an escalation, and design,
+    specs, tasks and the `director.mjs` and installer groups can go ahead. The question for the owner: "Yes to up to 40
+    net lines in the opt-in `director` layer's skill and launch prompt (0 in planning and delivery)?" To the owner
+    queue.
+26. **[non-issue; decided] Split: one change.** The installer work is about 6 lines in `install.mjs`. `check.mjs` and the
+    manifest need no change, because the layer's files sit in folders the check already walks and the manifest records
+    any layer list. Product's fallback applies (entry 19). Proposal edited to match: "Size" now says one change;
+    `director-layer` is a capability of this change, not a change; the Impact entries for the installer and the roadmap
+    no longer name a `director-layer` change; "skill and agent" is now "skill", because the design ships no agent file
+    (decision 2). Entry 20 lapses. No roadmap edit.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -131,4 +155,4 @@ Product, proposal revise, round 1.
 3. (2026-12-23, on 1 and 2 together) The exception covers the shipped launcher in `layers/director/`: it joins the
    profile's production-code list and Security reviews every change to it.
 
-Rounds: 1
+Rounds: 2
