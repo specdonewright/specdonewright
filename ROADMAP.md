@@ -42,9 +42,9 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R31 | A new screen is built as a thin slice first; Product reviews it and the human tries it (a manual step) before the rest, neither ever pending. A profile may waive the try where Product reviews screenshots instead | S5 | team | `next` |
 | R33 | M4 release (a release needs the owner); waits for the M3 exit run | S4, S5 | owner | `blocked by R16` |
 | **M5** | | | | |
-| R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? | S9 | team (Architect briefs, owner approves) | `next` |
-| R42 | First Director build: one Director starts a team-lead session per change in its worktree, each lead writes a status file (change, step, waiting on, last moved), a stalled one is flagged, usage is kept per change, and a session ends at archive | S9 | team | `blocked by R41, R30, R29` |
-| R43 | The Director's owner queue: every escalation, checkpoint, manual step and pull request ready to merge in one list, relayed word for word with the lead's options, the owner's answer recorded in the change as theirs; a start-of-day briefing | S9 | team | `blocked by R42` |
+| R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? ([findings](docs/planning/2026-12-22-spike-director-launch.md#findings)) | S9 | team (Architect briefs, owner approves) | `done` |
+| R42 | First Director build, first slice a real small change in a scratch project: the Director launches a lead per change (known session id, recorded pid) with per-role allow-lists of single commands; each lead writes a status file; a stall is flagged; usage read per session id; ends at archive | S9 | team | `blocked by R30, R29` |
+| R43 | The Director's owner queue: every escalation, checkpoint, manual step and pull request ready to merge in one list, relayed word for word with the lead's options, the owner's answer recorded in the change as theirs; a start-of-day briefing; starts with a short spike on messaging a running lead | S9 | team | `blocked by R42` |
 | R44 | Provisional answers and calibration: a lead goes on with a provisional answer carrying a confidence and whether it can be undone; the record of kept or overturned answers raises the bar one kind of question at a time | S9 | team | `blocked by R43` |
 | R45 | Cost across changes: usage per change kept beside the retro scores and the budget, outliers flagged with what drove them, and a fall in cost with rising rework shown as a warning | S9 | team | `blocked by R42` |
 | **Unscheduled (outside the milestones)** | | | | |
@@ -74,17 +74,16 @@ None now; the Director is M5 (R41 to R45) and the Visionary is R46 and R47, each
 
 ## Ready list
 
-1. R41 (team): the Director spike, launching team-lead sessions ([idea](docs/ideas/director-role.md)).
-2. R16 (M3 exit run, owner).
-3. R36 (team): Copilot users run the roles.
-4. R30 (team): agents stay out of the human's environment.
-5. R29 (team): a dead environment is not counted as results; after R30, as both likely edit the same section.
+1. R30 (team): agents stay out of the human's environment; on the path to R42.
+2. R29 (team): a dead environment is not counted as results; after R30, as both likely edit the same section.
+3. R42 (team): the first Director build, once R30 and R29 are done ([spike](docs/planning/2026-12-22-spike-director-launch.md)).
+4. R16 (M3 exit run, owner).
+5. R36 (team): Copilot users run the roles.
 6. R31 (team): an early look at a new screen.
 7. R12 (team drafts, owner approves): define the research track.
 
 ## Open for the owner
 
-- **Before R42:** the Director as a new `director` layer changes what the installer writes (an escalation trigger), and
-  whether a launched lead may run with a permission mode that skips prompts, if R41 finds it needs one
+- **Before R42:** the Director as a new `director` layer changes what the installer writes (an escalation trigger)
   ([notes](docs/planning/2026-12-22-place-director-visionary.md)).
 - **Before R46:** the Visionary's open items in its [idea doc](docs/ideas/visionary-role.md#open-for-the-owner).
