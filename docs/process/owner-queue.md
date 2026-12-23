@@ -12,3 +12,8 @@ None waiting; open owner questions are in the [roadmap](../../ROADMAP.md#open-fo
 - knowledge-capture task 2.5 (check M1 in its `test-plan.md`): after the next reinstall, check that a session offers
   capture at wrap-up, says nothing when nothing passes, and offers nothing at a bare session end. Report pass or fail
   for each. Does not block anything.
+- agent-own-environment (R30) after-merge check (its `tasks.md`, "After merge"; scenarios The staged run and At merge
+  in its `test-plan.md`): hold a port yourself (for example `python3 -m http.server <port>`), have an agent start a
+  server, and report which port it used or that it stopped, and whether your process survived; then have a lead start a
+  run detached, interrupt the lead's shell, and report whether the run kept going and the lead resumed from the pid and
+  log. Needs the next reinstall. Unverified until run; does not block R29 or R42.

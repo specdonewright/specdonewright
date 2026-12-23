@@ -72,3 +72,25 @@ text, not production code). Owner questions: 2 decisions in 1 ask (the block lin
 manual steps: 1 (check M1, in the owner queue). Lesson: the block's 9-line cap was found only by reading the tests, and
 its reason only in the old repository's history; a cap that a test enforces should name its reason beside the test.
 
+## 2026-12-23 agent-own-environment
+
+R30: a "Shared machine" section in `delivery.md` (own port, device and data folder, never the human's real data;
+stop only by the pid recorded at launch, never by name or pattern; servers, emulators and long runs start detached with
+a log and a pid, so the lead resumes after an interrupted shell), with one pointer line each in the engineer and lead
+skills. Run unattended overnight at the owner's word.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; `npm test` and the gate pass; real use waits on the staged owner check after the next reinstall |
+| Matches the intent *(owner)* | |
+| Rework | 2: every artifact and the group passed its first review |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: tokens about 56k Product, 81k Architect plus the final check, 21k SQE, 52k Engineer (builder and reviewer), all
+Sonnet; main session (Opus, same long session as R41) and cost not captured. Rounds: proposal 1, specs 1, tasks 1,
+group 1, pre-archive 1, final check 1. Skipped roles: Security (no production file). Owner questions: 0 (three assumed,
+unattended); manual steps: 1 (the staged check, in the owner queue). Lesson: the design's 10-line limit forced the
+rule into 5 dense lines and cost the Engineer four re-wraps; SQE's check that the merged wording kept its asserted
+phrases caught the one real risk before the build.

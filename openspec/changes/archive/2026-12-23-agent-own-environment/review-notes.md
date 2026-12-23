@@ -10,7 +10,7 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | 3 | Product | proposal | What counts as a "long" job to detach? | assumed | Reuse Slow checks: the profile's long-run limit, else 30 minutes; a server or emulator left running between commands is always detached. No new number. |
 | 4 | Product | proposal | How is the exit test (owner holds a port; run outlives an interrupted shell) verified at merge? | non-issue | The roadmap's M4 exit test already names the staged run, and Slow checks and Manual steps already say how it is run and marked (`[manual: owner]`, after merge, unverified at merge). SQE plans it. |
 | 5 | Product | proposal | Should the rule be enforced (hook, sandbox, allow-list), not only guidance? | defer to roadmap | Owner: R42 (per-role allow-lists of single commands). Out of scope here. |
-| 6 | Product | proposal | Does the Director's launcher in R42 need more than "kill by recorded pid only"? | non-issue | The spike ([2026-12-22-spike-director-launch.md](../../../docs/planning/2026-12-22-spike-director-launch.md)) already uses recorded pid and `claude stop`; this rule matches it. |
+| 6 | Product | proposal | Does the Director's launcher in R42 need more than "kill by recorded pid only"? | non-issue | The spike ([2026-12-22-spike-director-launch.md](../../../../docs/planning/2026-12-22-spike-director-launch.md)) already uses recorded pid and `claude stop`; this rule matches it. |
 | 7 | Architect | proposal | Review round 1, blockers and high only: none found. The proposal is one change, needs no script, schema or installer change (verified in design), and its staged check is already covered by Slow checks and Manual steps. | non-issue | No blocker or high finding; design written. |
 | 8 | Architect | specs | Review round 2, blockers and high only: none found. Specs are testable, describe behaviour, and match design decisions 1 to 4 (one Shared machine section, pointers in engineer and lead skills, staged check after merge). | non-issue | No blocker or high finding; tasks written. |
 | 9 | SQE | tasks | Round 3, medium: design decision 3 merges "Never take over..." into the first sentence to fit 5 body lines, which may drop the phrases `data folder` and `real data` that task 1.2 asserts for scenario "A test that writes data". Engineer must keep one of each in the final wording or the test is adjusted to the merged phrase. | assumed | Test plan notes it; no task change. Not a blocker. |
@@ -29,6 +29,18 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
   production file changes.
 - Nothing escalated. The owner asked for the run to go on unattended: questions 1 to 3 would have gone to the owner, and
   are assumed with the recommendation above. None decides the order of work or a proof step.
+- Skipped roles: Security (no production file changed); phase flow step 8 (no living test plan, no help, no knowledge
+  pages, nothing to promote).
+- PR #31 (planning artifacts) and PR #32 (groups 1-3) merged after CI `checks` passed; every review passed first time.
+- The staged owner check ("After merge" in `tasks.md`) is a plain line, not a box; it goes to the owner queue at archive.
+- Archive: one link repointed, `../../../docs/planning/2026-12-22-spike-director-launch.md` to
+  `../../../../docs/planning/2026-12-22-spike-director-launch.md`; none left unresolved.
+- Roadmap: R30 `done` (kept as a row, since M4's exit test names it), R42 now `blocked by R29`, ready list renumbered.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give Product 56k (proposal, specs), Architect 81k (review and design, specs review and tasks,
+pre-archive) plus the final check, SQE 21k, Engineer 52k (builder and reviewer), all Sonnet, about 210k before the
+final check; cost not captured.
 
 ## Owner decisions
 
