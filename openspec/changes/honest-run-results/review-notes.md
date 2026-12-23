@@ -1,0 +1,30 @@
+# Review notes
+
+## Open questions
+
+- Product, proposal r0: do "two crashes of one kind" apply to every run or only agent runs? **assumed** - every run an
+  agent or the lead starts; the proposal says so.
+- What counts as "one kind"? **assumed** - the same failure class (the SQE failure protocol's flow, machine, app) with
+  the same cause; the design pins the wording.
+- Does a first crash get one retry? **assumed** - yes, once, alone, as the failure protocol already reruns once.
+- How does the lead check a count? **assumed** - against a source the count does not come from (the output, a refusal
+  list, environment liveness); the design picks the wording, no new tooling.
+- Should R42's status file carry an "unfinished, environment dead" state? **defer to roadmap** - R42, owner: team; note
+  it on the row at archive.
+- Does the 10-net-line limit fit three files? **assumed** - yes, if one section holds the rule and the two skills only
+  point to it; the Architect's design checks it, and asks the owner if not.
+- Is the staged owner check a blocker for merge? **non-issue** - it is `[manual: owner]` after merge, unverified until
+  run, as R30's is.
+
+## Lead notes
+
+- Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
+  bed"), in the same long session as R41 and R30, with the main session on Opus: two deviations from the profile's
+  "Main session" rule. Provisional decisions go to `docs/process/owner-queue.md`.
+- Complexity (from the drafted proposal): not Complex. Delivery layer only; no installer, schema or handoff change;
+  the open questions are assumed or deferred. Architect on Sonnet; re-rate if design adds a script. Security only if a
+  production file changes. Product has no shell: the lead committed its proposal and notes as written.
+
+## Owner decisions
+
+Rounds: 0
