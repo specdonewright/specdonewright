@@ -19,6 +19,7 @@
 - Architect: does the 10-net-line limit fit? **resolved** - design Decision 3: +8, +1, +1 = +10, not over.
 - Product, specs draft: does `sqe-run-policy` conflict? **non-issue** - no conflict. Its failure protocol (rerun once, alone; second failure a finding; stop on the same failure in two parts) is a different trigger from a crash cap; the SQE pointer adds a reference, not a requirement change. No MODIFIED requirement.
 - Product, specs draft: does the "report says what was and was not checked" requirement go beyond the design? **non-issue** - it is the design's own sentence, kept for agents as well as the lead (Decision 1).
+- Architect, specs round 2 (blockers and high only): **none**. Every requirement is testable and states behaviour, not the solution; the scenarios match design Decisions 1-4 (wording, pointers, test phrases, staged check). Medium, noted: the "still up" scenario leans on the SQE failure protocol for how failures are counted, which `sqe-run-policy` already holds.
 
 ## Lead notes
 
@@ -31,4 +32,4 @@
 
 ## Owner decisions
 
-Rounds: 1
+Rounds: 2
