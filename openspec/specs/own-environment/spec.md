@@ -1,7 +1,7 @@
 # own-environment Specification
 
 ## Purpose
-TBD - created by archiving change agent-own-environment. Update Purpose after archive.
+Keeps agents out of the human's environment on a shared machine: they use their own port, device and data, stop only processes they started and recorded by pid, and start servers and long runs detached so an interrupted lead shell does not end them. The rule is guidance in the delivery layer, checked by a staged owner run after merge.
 ## Requirements
 ### Requirement: Agents use their own port, device and data
 Before an agent starts a server, an emulator or a test that writes data, it SHALL take a port, device and data folder that nothing else uses. If the one it wants is held, it SHALL use another. If none is free, it SHALL stop and report. It SHALL NOT take over what the human is using, and SHALL NOT use the human's real data in a test.

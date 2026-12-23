@@ -36,6 +36,7 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 - Archive: one link repointed, `../../../docs/planning/2026-12-22-spike-director-launch.md` to
   `../../../../docs/planning/2026-12-22-spike-director-launch.md`; none left unresolved.
 - Roadmap: R30 `done` (kept as a row, since M4's exit test names it), R42 now `blocked by R29`, ready list renumbered.
+- Final check: docs read as a whole (ROADMAP, CHANGELOG, owner queue, team-trials, delivery.md, new spec); no contradiction, links resolve, roadmap state and ready list match. Spec Purpose written (was TBD). Nothing for a decision.
 
 Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
 completion notices give Product 56k (proposal, specs), Architect 81k (review and design, specs review and tasks,
@@ -46,4 +47,4 @@ final check; cost not captured.
 
 (None yet.)
 
-Rounds: 5
+Rounds: 6
