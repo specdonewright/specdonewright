@@ -226,6 +226,45 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
   starts processes, and has real open questions (Q1, Q2). Architect on Opus for the first review and design. Product
   has no shell: the lead committed its proposal and notes as written.
 
+- Slice run sheet: scratch project built 2026-12-23 (task 4); the owner runs it, after merge. Scratch folder
+  `S=/tmp/claude-1000/-home-jlevsen-projects-agent-team/023daa38-db6b-4b8c-b94c-0d8f4990e060/scratchpad/r42-slice`
+  (outside every repository; delete it after). Project `$S/proj`, `origin` the bare `$S/origin.git`, change
+  `contributing-line` (worktree `$S/proj/.claude/worktrees/contributing-line`, branch `change/contributing-line`), item S1
+  in `ROADMAP.md`. Throwaway `gh` at `$S/bin/gh` logs to `$S/gh.log`, answers `pr create`, `pr view`, `pr checks` as
+  passing, and merges with `git` into the bare repository; `gh pr merge` is allowed in the project's
+  `.claude/settings.local.json`. No credentials, no real remote, no network `gh`. Needs Claude Code logged in as usual.
+  1. **Launch** (one terminal; the launcher returns at once):
+     `export S=<the path above>; export PATH=$S/bin:$PATH; cd $S/proj; node .claude/team/director.mjs launch contributing-line sonnet`
+     Record the printed session id and pid. Cap is $15 for the session; stop earlier by hand if the spend looks wrong
+     (`kill <recorded pid>` only, never by name).
+  2. **Watch** (second terminal, same `export`/`cd`): `node .claude/team/director.mjs status`, every few minutes. Note each
+     row's state, step and last moved; expect `running` with step names changing, then `archived, ended` after the
+     archive merge. Also `cat $S/proj/.claude/director/status/contributing-line.json` and `cat $S/gh.log`.
+  3. **Usage:** from the worktree (the script reads records by the folder it runs in, and the lead ran there):
+     `cd $S/proj/.claude/worktrees/contributing-line; node .claude/skills/team-usage/usage.mjs <session id>`
+     (`status` also prints cost from the result JSON).
+  4. **End at archive:** nothing to run: `status` ends the session itself once the file says `archived` and the pid is
+     still that session. Run `status` again and expect `already ended`.
+  5. **Read back and record in the notes, each marked seen, not seen, or unverified (never "passing"):**
+     - the result JSON, `$S/proj/.claude/director/results/<session id>.json`: `total_cost_usd`, `permission_denials`,
+       `terminal_reason` (or `subtype`), `is_error`, `usage` and its four token fields: are these the names `status`
+       reads (the stand-in's output came from the spike)?
+     - cost: the JSON's `total_cost_usd` against `usage.mjs`'s total for the session id (tokens; dollars only if the
+       session's cost-state was written); whether `--max-budget-usd` counted the subagents' spend (the lead's agents: is
+       their usage in the JSON total?).
+     - the real `claude` accepted the fixed argument list (no error in `results/<id>.err`, session started).
+     - **A command outside the list** and **A project that lets its lead do more:** each refusal in
+       `permission_denials` (the exact command), whether any prompt appeared or the run hung, and whether `gh pr merge`
+       ran under `dontAsk` (a line in `gh.log`); if the lead never tries a command outside the list, say unverified.
+     - the five lead-status behaviours, read from the status file and `status`: moved to a new step; stopped (with a
+       reason); escalated (state `waiting`, notes written first; likely never reached, then unverified); unfinished
+       (with a reason); archived (only after the archive merge). Whether it ran one command per call, never chained.
+     - the lead outlived the launcher (still running after the launch command returned, `ps -p <pid>`), and the end at
+       archive (SIGTERM from `status`) ended it: `ps -p <pid>` gone and the row `archived, ended`.
+     - the whole step: did a headless lead get through a step (nested worktrees, missing commands)? Elapsed time, and
+       the final `git log` of `$S/origin.git` main.
+  6. If the run goes wrong: `kill <recorded pid>`, record what happened, leave the folder for the notes.
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what

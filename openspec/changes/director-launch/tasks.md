@@ -37,9 +37,9 @@ Within the owner's yes (decision 4): at most 40 net lines in the layer's skill a
 
 Everything here is in a scratch folder outside this repository, never committed or shipped.
 
-- [ ] 4.1 Create a scratch git project outside this repository with a local bare repository as `origin`, install the team into it with `--layers planning,delivery,director` from this branch, and make one small real change's worktree under `.claude/worktrees/`.
-- [ ] 4.2 Write the throwaway `gh` stand-in on the scratch `PATH`: logs its arguments, answers `pr create`, `pr view` and `pr checks` as passing, and does `pr merge` with `git` against the bare repository; allow `gh pr merge` in the scratch project's settings (design 10).
-- [ ] 4.3 Write a one-page run sheet in the change's notes: the commands to launch, watch `status`, read usage and end at archive, and the JSON fields to record (cost, `permission_denials`, `terminal_reason`), and the comparison of the result's cost with `usage.mjs`'s totals.
+- [x] 4.1 Create a scratch git project outside this repository with a local bare repository as `origin`, install the team into it with `--layers planning,delivery,director` from this branch, and make one small real change's worktree under `.claude/worktrees/`.
+- [x] 4.2 Write the throwaway `gh` stand-in on the scratch `PATH`: logs its arguments, answers `pr create`, `pr view` and `pr checks` as passing, and does `pr merge` with `git` against the bare repository; allow `gh pr merge` in the scratch project's settings (design 10).
+- [x] 4.3 Write a one-page run sheet in the change's notes: the commands to launch, watch `status`, read usage and end at archive, and the JSON fields to record (cost, `permission_denials`, `terminal_reason`), and the comparison of the result's cost with `usage.mjs`'s totals.
 
 ## After merge (not a group; a plain line so the gate does not count it as an open box)
 
