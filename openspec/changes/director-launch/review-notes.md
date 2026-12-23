@@ -310,6 +310,18 @@ Design rework after slice run 1, round 10 (Architect):
   **E3** (`.claude/director/status/` with the path-scoped `Write(...)` rule) refused. The cause is the protected
   `.claude/` path; the `.director/` fix is confirmed. Group 5 may start.
 
+- Slice run 2 (07:12, after group 5; session `63b33e40...`): the lead wrote its status file at each step (the
+  `.director/` fix works); it stopped before the proposal on a real escalation (the scratch roadmap had one ready item;
+  the core asks for three) and `status` showed **waiting** with the question; $0.18. It also took one refused `ls`
+  (not in `ALLOW`) to mean all Bash was denied. Owner: fix the scratch roadmap and relaunch.
+- Slice run 3 (07:20, session `740ff25b...`, 9 min, $0.89): the lead cleared the escalation from the notes and ran the
+  whole planning flow headless: five agent runs (Product 2, Architect 2, SQE 1), six artifacts committed, two review
+  rounds, a status write at every step; `status` summed two sessions ($1.08). It stopped at apply: `git checkout -b`
+  is not in `ALLOW`, and the Engineer agent was refused too (agents are bound by the session's list, as designed). The
+  lead marked it unfinished and said what it needed; refusals 4 (also a chained `cd ... && cat`). Not yet shown: push,
+  `gh pr merge` under the project's settings, archive and the end of the session, `--max-budget-usd` and agents.
+  Owner: "Fix the list, run 4".
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
