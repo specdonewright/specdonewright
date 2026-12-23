@@ -88,6 +88,28 @@ Architect, proposal review, round 1.
     or reads), against the thin-slice-first rule; the slice needs all five pieces and each is small. Split only if the
     tasks pass the profile's build-group budget.
 
+Product, proposal revise, round 1.
+
+17. **[non-issue]** Q1 resolved by owner decision 1 (shipped `director` layer, option (a)); Q2 resolved by decisions 2 and
+    3 (option (a), exception for the shipped launcher). Architect entries 10 and 11 assumed Q1 (c) and a
+    repository-only script; their conditions (files outside the layer paths, no manifest, "outside the production list")
+    no longer apply, and their risks are met by the decisions and by entries 12 to 14, now in the proposal's scope.
+    Q5 and Q6 follow: the usage reader lives in the layer's script, not `usage.mjs`, and the new layer's text is counted
+    under principle 9 in the design. Entry 15 stands: with the status rule in the launch prompt, no modified capability.
+18. **[assumed]** The status-file rule stays in the launcher's fixed prompt, not `layers/delivery` (the Architect's
+    proposal, still sound with a shipped layer; reasons in the proposal). A wrong guess moves one rule into delivery text
+    later, and the design then counts the lines.
+19. **[blocks this change; Architect to confirm at design, not the owner]** Split into `director-layer` (installer,
+    manifest, check, empty layer; first) and `director-launch` (launcher, skill, status, usage, kill, slice; second).
+    Entry 16's "one change" was for the repository-only option; the installer change now has its own end to end and its
+    own Security review. Fallback: one change with the installer as its first task group, if the Architect finds it tiny.
+    Owner not needed (the roadmap row is the same R42).
+20. **[assumed]** The `director-layer` change's placeholder is one file, so the check has something to list; its content
+    is the layer's README line only.
+21. **[defer to roadmap]** The profile's production-code list and exception line change in `director-launch`, not before;
+    until it merges the launcher is not on the list, and Security is called on that pull request by its own touch of
+    `install.mjs` or the new layer files (owner: team, Architect to word it).
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
