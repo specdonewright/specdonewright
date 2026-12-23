@@ -44,6 +44,7 @@
 - The staged owner check ("After merge" in `tasks.md`) is a plain line, not a box; it goes to the owner queue at archive.
 - Archive: no `../` links in the change folder, so none repointed and none left unresolved.
 - Roadmap: R29 `done`; R42 `next`, with the deferred status-file note on its row; ready list renumbered, R42 first.
+- Final check: ROADMAP, CHANGELOG, owner queue, trials log, `delivery.md` and both skill pointers agree; R29 `done`, R42 `next` and the ready list match; links resolve; the spec's TBD Purpose is written. No blockers.
 
 Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
 completion notices give Product 51k (proposal, specs), Architect 74k (review and design, specs review and tasks,
@@ -52,4 +53,4 @@ check; cost not captured.
 
 ## Owner decisions
 
-Rounds: 5
+Rounds: 6

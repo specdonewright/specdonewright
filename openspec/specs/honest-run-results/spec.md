@@ -1,7 +1,7 @@
 # honest-run-results Specification
 
 ## Purpose
-TBD - created by archiving change honest-run-results. Update Purpose after archive.
+What the shipped delivery layer tells a team about reporting a run honestly: a dead environment is reported unfinished, not counted as results; any run stops after two crashes of one kind; the lead checks a source other than the count or exit code before calling a run passed; and a report says what was and was not checked. It says what the "Honest results" section states, not how an agent behaves at run time; the staged owner check is unverified until run.
 ## Requirements
 ### Requirement: A dead environment is not counted as results
 When a run's checks fail, the agent SHALL first ask whether what the checks ran against is still up. If it is not, the agent SHALL report the run unfinished, with no pass or fail counts, and SHALL say what stopped. A dead environment SHALL NOT be reported as test results.
