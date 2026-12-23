@@ -64,7 +64,8 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 
 A holding place for ideas with no place yet; each line links to a doc under `docs/ideas/`. Not items, not ordered.
 
-None now; the Director is M5 (R41 to R45) and the Visionary is R46 and R47, each with its idea doc.
+- [Director voice app](docs/ideas/director-voice-app.md): talk with the Director as on a call; to be one of the first
+  changes a Director runs, as a feature and as a trial of the Director (owner).
 
 ## Findings placed
 
