@@ -15,6 +15,7 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | 8 | Architect | specs | Review round 2, blockers and high only: none found. Specs are testable, describe behaviour, and match design decisions 1 to 4 (one Shared machine section, pointers in engineer and lead skills, staged check after merge). | non-issue | No blocker or high finding; tasks written. |
 | 9 | SQE | tasks | Round 3, medium: design decision 3 merges "Never take over..." into the first sentence to fit 5 body lines, which may drop the phrases `data folder` and `real data` that task 1.2 asserts for scenario "A test that writes data". Engineer must keep one of each in the final wording or the test is adjusted to the merged phrase. | assumed | Test plan notes it; no task change. Not a blocker. |
 | 10 | Engineer | groups 1-3 (PR 32) | Round 4, blockers and high only: none found. Wording matches design decisions 1 to 3 and each spec scenario; the test fails without the section and passes with it; layer net lines +10 (delivery.md +8, two skills +1 each); added lines at most 120 characters; no rule restated; nothing sends content outside the project. `npm test` 297 pass, 0 fail, 2 skipped; `team:check` passed. | non-issue | No blocker or high finding. |
+| 11 | Architect | pre-archive review (round 5) | Blockers and high only: none found. Checked the shipped text against the specs, every doc in the doc map (README architecture, PRINCIPLES 9 and 6, VISION S5, ROADMAP M4 exit test, R30, R29, R42), and the profile. The section is 5 body lines, the net added is +10 (principle 9), no rule is restated in the skills, no script, schema or installer change. Knowledge to promote: none (no knowledge pages). Docs-only: CHANGELOG `## Unreleased` entry added. Roadmap edits for the lead: R30 to `done`; R42 `blocked by R30, R29` to `blocked by R29`; ready list drops item 1 (R30), R29 becomes first, and R29's "after R30" note is dropped. | non-issue | No blocker or high finding. |
 
 ## Lead notes
 
@@ -33,4 +34,4 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 (None yet.)
 
-Rounds: 4
+Rounds: 5
