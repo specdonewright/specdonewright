@@ -1,6 +1,6 @@
 ## Context
 
-R41's [findings](../../../docs/planning/2026-12-22-spike-director-launch.md#findings) showed that `claude -p` started
+R41's [findings](../../../../docs/planning/2026-12-22-spike-director-launch.md#findings) showed that `claude -p` started
 by a script, with `--session-id`, `--permission-mode dontAsk`, an allow-list and `--max-budget-usd`, runs a lead with no
 window. Its pid can be ended. A refusal shows in the result's `permission_denials`, not in the exit code. Usage is
 keyed by session id. The owner decided (review notes, Owner decisions 1 to 3): a `director` layer that the installer

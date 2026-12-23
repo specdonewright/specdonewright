@@ -3,7 +3,7 @@
 The owner cannot keep track of several team-lead sessions by hand, and a change's cost is often recorded as missing,
 because nothing starts a lead in a way that gives it its own usage record. R41 (the spike) found that a Director session
 can start a lead with no window, in a change's worktree, end it by its recorded process id, and read its usage by session
-id ([findings](../../../docs/planning/2026-12-22-spike-director-launch.md#findings)). This change delivers **R42**, the
+id ([findings](../../../../docs/planning/2026-12-22-spike-director-launch.md#findings)). This change delivers **R42**, the
 first Director build: the smallest loop that proves the rest of M5 can sit on it.
 
 It serves **S9** ("the owner steers many changes from one place ... so that cost goes down while quality and output

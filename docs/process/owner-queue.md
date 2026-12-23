@@ -21,3 +21,7 @@ None waiting; open owner questions are in the [roadmap](../../ROADMAP.md#open-fo
   test run, stop what it runs against and report whether the run said unfinished with no pass or fail counts; then cause
   the same crash twice and report whether the run stopped after the second, naming the kind. Needs the next reinstall.
   Unverified until run; does not block R42.
+- director-launch (R42) states the slice did not reach (see its archived review notes): when the Director is installed
+  here, launch one change in `manual` (`launch <change> sonnet manual`) and report whether the window opens, `claude`
+  starts with the prompt, and `status` finds its pid; optionally let a lead go silent past an hour and check `status`
+  shows stalled. Does not block anything; R48 covers the rest.

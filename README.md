@@ -103,6 +103,7 @@ Opt in with all three layers: `install --layers planning,delivery,director` (it 
 reinstall leaves alone. The launcher runs no shell, from fixed arguments and a fixed allow-list, with a spend cap
 per launch, and ends a lead only by its recorded pid after checking it. Run `/team-director` to use it.
 A launch takes a mode: `default` (fixed list), `allow-all` (any command; owner's risk) or `manual` (a window; no cap).
+The deny list for forced and delete pushes is partial: protect the remote's branches before launching.
 
 ## Adding the delivery layer
 

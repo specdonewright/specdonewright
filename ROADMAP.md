@@ -43,11 +43,12 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R33 | M4 release (a release needs the owner); waits for the M3 exit run | S4, S5 | owner | `blocked by R16` |
 | **M5** | | | | |
 | R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? ([findings](docs/planning/2026-12-22-spike-director-launch.md#findings)) | S9 | team (Architect briefs, owner approves) | `done` |
-| R42 | First Director build, first slice a real small change in a scratch project: the Director launches a lead per change (known session id, recorded pid) with per-role allow-lists of single commands; each lead writes a status file; a stall is flagged; usage read per session id; ends at archive; the status file may need an "unfinished, environment dead" state (R29) | S9 | team | `next` |
-| R43 | The Director's owner queue: every escalation, checkpoint, manual step and pull request ready to merge in one list, relayed word for word with the lead's options, the owner's answer recorded in the change as theirs; a start-of-day briefing; starts with a short spike on messaging a running lead | S9 | team | `blocked by R42` |
+| R42 | First Director build: an opt-in `director` layer whose launcher starts a headless team-lead session per change (known session id, recorded pid), with one allow-list plus a deny list and three modes (`default`, `allow-all`, `manual`); status files in `.director/`; usage per session ([notes](openspec/changes/archive/2026-12-23-director-launch/review-notes.md)) | S9 | team | `done` |
+| R43 | The Director's owner queue: every escalation, checkpoint, manual step and pull request ready to merge in one list, relayed word for word with the lead's options, the owner's answer recorded in the change as theirs; a start-of-day briefing; starts with a short spike on messaging a running lead | S9 | team | `next` |
 | R44 | Provisional answers and calibration: a lead goes on with a provisional answer carrying a confidence and whether it can be undone; the record of kept or overturned answers raises the bar one kind of question at a time | S9 | team | `blocked by R43` |
-| R45 | Cost across changes: usage per change kept beside the retro scores and the budget, outliers flagged with what drove them, and a fall in cost with rising rework shown as a warning | S9 | team | `blocked by R42` |
+| R45 | Cost across changes: usage per change kept beside the retro scores and the budget, outliers flagged with what drove them, and a fall in cost with rising rework shown as a warning | S9 | team | `next` |
 | **Unscheduled (outside the milestones)** | | | | |
+| R48 | Director hardening: leads told the allow-list up front, path-scoped writes, the limit that a launched lead cannot write `.claude/` or `.git/`, and the stall, spend-cap, SIGTERM-at-archive and `manual` states checked | S9 | team | `later` |
 | R36 | Copilot users run the roles: a translated copy of the agents under `.github/agents` (Copilot tool names and models) from the same source as `.claude/agents`, and a check that Copilot's coding agent and CLI load the `AGENTS.md` block | S1, S4 | team | `next` |
 | R37 | The gate fits a project whose Markdown is source and a release that edits code: a profile-set list of source Markdown paths the gate treats as code, a release that may edit comments, and this repository's CI running the gate (production code: Security reviews it) | S1, S5 | team | `later` |
 | R32 | The core says when a profile may waive the spike brief's approval: only when the brief has an owner manual step that nothing risky or over budget can run before; otherwise approval | S2 | team | `later` |
@@ -75,14 +76,17 @@ A holding place for ideas with no place yet; each line links to a doc under `doc
 
 ## Ready list
 
-1. R42 (team): the first Director build ([spike](docs/planning/2026-12-22-spike-director-launch.md)).
+1. R43 (team): the Director's owner queue and briefing.
 2. R16 (M3 exit run, owner).
 3. R36 (team): Copilot users run the roles.
-4. R31 (team): an early look at a new screen.
-5. R12 (team drafts, owner approves): define the research track.
+4. R45 (team): cost across changes.
+5. R31 (team): an early look at a new screen.
+6. R12 (team drafts, owner approves): define the research track.
 
 ## Open for the owner
 
-- **Before R42:** the Director as a new `director` layer changes what the installer writes (an escalation trigger)
-  ([notes](docs/planning/2026-12-22-place-director-visionary.md)).
+- **Before launching with the Director:** the remote must protect all branches from forced and delete pushes; the
+  launcher's deny list is a partial guard ([R42 notes](openspec/changes/archive/2026-12-23-director-launch/review-notes.md)).
+- **Accepted risks (owner, 2026-12-23):** `allow-all` trusts a lead with every shell command, the owner's `gh` token
+  included; `manual` has no spend cap. Revisit with R43 or R48.
 - **Before R46:** the Visionary's open items in its [idea doc](docs/ideas/visionary-role.md#open-for-the-owner).

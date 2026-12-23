@@ -13,7 +13,7 @@ Product, proposal, round 0.
    trigger is not reached, and the files are laid out to move into a `director` layer later once the loop has worked.
    The lead's status-file rule is a text edit in the delivery layer either way, and the scratch project gets it by
    installing from this repository's HEAD, as the spike did. (a) comes as its own change after the trial.
-   Detail: [Fit to layers](../../../docs/planning/2026-12-22-place-director-visionary.md).
+   Detail: [Fit to layers](../../../../docs/planning/2026-12-22-place-director-visionary.md).
 2. **[blocks this change; owner escalation trigger: production code, and a possible hard stop "running anything but
    `git`, or a shell, with arguments built from input"]** How is a lead launched? Options: (a) a script that starts
    `claude` without a shell, from a fixed list of arguments, where the only input values are a change name (checked
@@ -299,6 +299,23 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
     processes does not block a relaunch (as designed: nothing guessed). The lead also ended 33 stand-in processes left
     by the group 5 test runs (by pid; the current suite leaks none).
 
+57. **[Architect, pre-archive review, round 18; no blockers or high]** Checked against README, PRINCIPLES, VISION (S9),
+    ROADMAP, the profile, both idea docs and CHANGELOG. Docs-only gaps fixed in the archive pull request: CHANGELOG entry
+    (opt-in layer, profile change none unless used); README "Adding the director layer" says the deny list is partial
+    and the remote needs branch protection (the skill already did); `director-role.md` gets a status line. No gap needs
+    code. Principle 9 holds: 40 net lines in the opt-in layer with the owner's yes (decision 4), 0 in planning and
+    delivery. Principle 5 holds: no permission skip, no credential handled; `allow-all` and the owner's `gh` token is
+    the owner's recorded risk (decision 10). Hard stops: the profile's exception matches the shipped modes. Left
+    open, none blocking, all **defer to roadmap** (owner: team): path-scoped writes (entry 36); a launched lead cannot
+    write `.claude/` or `.git/` in its worktree (entry 45); the unblockable push forms (`git push origin :branch`,
+    `--force-with-lease`, `-fu`) with branch protection the only bound; leads learn the allow-list only by refusals
+    (run 5); the unseen states (stall, spend cap, SIGTERM at archive, `manual` mode, gnome-terminal `PATH`, entry 55).
+    **Knowledge to promote:** proposed to the owner, not written: start a knowledge page, "what a headless Claude Code
+    lead can and cannot do" (protected paths `.claude/` and `.git/` refuse writes under `dontAsk` even with `--add-dir`;
+    agents are bound by the session's allow-list; refusals read from `permission_denials` not exit code; `--max-budget-usd`
+    counts agents' spend and works only with `-p`; deny rules cannot match a colon form and miss force variants; the
+    session's JSON cost equals `usage.mjs`'s), each linked to Slice runs 1 to 7 and the two deny experiments.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -408,6 +425,55 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
   leads learn the allow-list only by refusals. Owner, asked how to move faster: three permission presets (owner
   decisions 8 and 9).
 
+- Slice run 6 (08:48, `allow-all`, session `0d72b97d...`, $0.30, no refusals; the real `gh` unauthenticated: its config
+  folder empty, no token variable, the stand-in first on `PATH`): the lead synced its worktree, ran the Architect's
+  pre-archive review (no blockers) and stopped before the archive on a real escalation (two ready items once S1 is
+  done). `status` showed **waiting**, mode `allow-all`, cost summed over five sessions. Owner: accept two.
+- Slice run 7 (08:51, `allow-all`, session `f03cb799...`, $0.39): the lead ticked S1, recorded usage, ran
+  `openspec archive`, the final-check agent, and opened and merged the archive pull request, verified on the remote;
+  status file `archived`. The lead exited by itself, so `status` showed **archived, already ended** and ended
+  nothing (the SIGTERM path at archive was not needed; the R41 spike showed a recorded-pid kill on a real `claude`).
+  The result JSON's `total_cost_usd` ($0.39) equals `usage.mjs`'s recorded cost for the session, which includes the
+  final-check agent: the session's cost counts its agents' spend.
+- **Run sheet read back:** seen: fixed arguments accepted; lead outlives launcher; status file at every step; the
+  states running, waiting, unfinished (with reason) and archived; refusals counted; cost summed over sessions; a whole
+  change headless (planning, build, push, pull request, merge, archive); `gh pr merge` under the project's settings;
+  JSON fields as read; cost agrees with the usage reader. Not seen: a stall (no run went silent an hour); the
+  `unfinished: spend cap` state (no run neared $15); SIGTERM at archive (leads exit by themselves); `manual` mode
+  (never launched). Slice total: about $2.52 over seven runs (run 1, $0.17, outside the summed record).
+- Task 7.4 (done late, after slice run 7: a lead slip, it was due before run 4): the launcher's real argument list,
+  captured from `launch chk sonnet` with an argv-recording stand-in (24 arguments, `--disallowedTools` present), was
+  replayed against a real `claude` with only the prompt, session id and model (Haiku) swapped: `git push --force
+  origin change/chk` **refused**, `git push origin change/chk` **allowed**. About $0.002.
+- Pre-archive (round 18, Architect): no blockers; changelog entry, a README line and an idea-doc status line added.
+  Owner approved the roadmap edits as listed: R42 `done` and reworded to what shipped; R43 and R45 `next`; a new later
+  row R48 "Director hardening"; "Before R42" closed; two lines added to "Open for the owner" (branch protection on all
+  branches before launching; `allow-all` and `manual` as accepted risks). The owner also approved the repository's first
+  knowledge page, `docs/knowledge/headless-claude-lead.md`, written by the Architect from these notes. The states the
+  slice did not reach (manual, stall) go to the owner queue.
+- Skipped: phase flow step 8's living test plan (none in this repository); nothing to promote but the knowledge page.
+- Merges: PR #37 (planning), #38 (group 1), #39 (group 2), #40 (group 3), #41 (group 4), #42 (group 5, the `.director/`
+  fix), #44 (group 6, the allow-list), #45 (group 7, the deny list), #46 (group 8, the modes); each after CI `checks`
+  passed and the reviews left no blocker. The lead made small fixes in #38, #40, #44, #45 and #46, each noted above.
+
+- Archive links repointed (each `../../../docs/planning/...` to `../../../../docs/planning/...`):
+  `design.md` and `proposal.md`: `../../../docs/planning/2026-12-22-spike-director-launch.md#findings`;
+  `review-notes.md`: `../../../docs/planning/2026-12-22-place-director-visionary.md`. None left unresolved. The
+  knowledge page's link was pointed at the archived notes.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give, in thousands of tokens: Product 107 (Sonnet); Architect 276 on Opus (first review, design,
+two design reworks) and 176 on Sonnet plus the knowledge page; SQE 64; Engineer 430 building (nine groups and fixes)
+and 248 reviewing; Security 146; about 1.45M in all. Launched sessions in the slice cost about $2.52 over seven runs,
+and the experiments about $0.05, from their result JSON. Cost of the agents not captured. No cost budget is set.
+
+- Final check: round 19, Architect; no blockers. Three spec Purposes written; the trials entry's rounds set to 19.
+- Final check: the M5 exit test asks for a deliberately stalled change flagged (R42), but the stall state was not seen
+  in any run, and R48 (outside the milestone) is where it is checked. Before M5 is called done, either move the stall
+  check into R43 or R45's slice, or let the owner say R48's stall check counts toward the exit test. Needs the owner.
+- Final check: the trials entry says "eight groups after the first four" while the Engineer's note says nine groups;
+  the count was left as written (not a doc contradiction, a counting convention).
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
@@ -443,4 +509,4 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
     included, and does not stop a determined way round `DENY`; the skill says so. Slice run 6 runs with the real `gh`
     unauthenticated.
 
-Rounds: 17
+Rounds: 19

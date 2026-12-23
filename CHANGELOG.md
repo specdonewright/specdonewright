@@ -5,6 +5,23 @@ The supported range is the `openspec` field in `package.json`.
 
 ## Unreleased
 
+- **Director layer (R42):** a new opt-in layer, `--layers planning,delivery,director` (refused without delivery; a plain
+  install writes the same files as before). It adds `.claude/team/director.mjs` and the `team-director` skill (40 net
+  lines of skill and launch prompt, with the owner's yes; none in planning or delivery). The launcher starts a
+  `team-lead` for a change with `claude -p`, no shell and no window, in the change's worktree, from fixed arguments:
+  a change name that must match a fixed pattern and name an existing worktree, a model tier, a permission mode
+  (`default`: a fixed allow-list of single commands and a deny list for forced and delete pushes; `allow-all`: any
+  command but the deny list; `manual`: a visible window, the owner answers prompts, no cap), a generated session id,
+  and a $15 spend cap per launch (not in `manual`). The lead writes a status file under `.director/status/`; `status`
+  shows one row per change (running, stalled, waiting, unfinished with a reason, archived), the cost summed over its
+  sessions, and ends a lead at archive only by its recorded pid after checking that the pid is still that session.
+  Run data lives in `.director/`, which a reinstall leaves alone. The deny list is a partial guard: turn on branch
+  protection for the remote's branches before launching. Verified in a scratch project over seven runs (about $2.52);
+  not seen: a stall, the spend-cap state, the SIGTERM at archive and `manual` mode.
+- **Profile change needed:** none for a project that does not ask for the layer. A project that does adds its
+  `team-lead` model tier to the profile (the skill reads it) and may add `layers/director/.claude/team/director.mjs`
+  to its production-code list, with an exception to its hard stop on running anything but `git` or a shell (this
+  repository's profile shows the wording).
 - **Shared machine rule:** `delivery.md` has a "Shared machine" section (five lines), and the `team-engineer` and
   `team-lead` skills point to it with one line each. An agent starting a server, an emulator or a test that writes data
   takes a port, device and data folder nothing else uses, never the human's real data; if the one it wants is held it

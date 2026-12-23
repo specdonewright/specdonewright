@@ -7,6 +7,8 @@ stopping raised on evidence. The other part is the project's main objective: cos
 
 Start with the basics: one Director, several team-lead sessions on this machine. Add more as the need shows.
 
+**Status:** the lifecycle part is built (R41 spike, R42 `director` layer: launch, status, cost, end at archive). The owner queue, relay, briefing, provisional answers and cost across changes are R43 to R45.
+
 ## What it does
 
 - **Runs the session lifecycle.** It starts a new team-lead session for each change, in that change's worktree, with the
