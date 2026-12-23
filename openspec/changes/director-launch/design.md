@@ -329,8 +329,10 @@ and project settings, and a deny list is constants, so no new input.
 **The list** (`DENY`, a constant array in `director.mjs`; the seven rules the lead's experiment proved on a launched
 session, review notes "Deny-pattern experiment"): `Bash(git push --force:*)`, `Bash(git push -f:*)`,
 `Bash(git push --delete:*)`, `Bash(git push * --force*)`, `Bash(git push * -f*)`, `Bash(git push * +*)`,
-`Bash(git push * --delete*)`. Plain `git push origin main` and `origin main:tmp3` stay allowed. `--force-with-lease`
-is caught by `--force*`.
+`Bash(git push * --delete*)`. Plain `git push origin main` and `origin main:tmp3` stay allowed. Not caught, a second
+experiment found (review notes "Deny-pattern experiment 2"): `--force-with-lease`, `--force-if-includes`, `-fu`, `-uf`,
+even with extra rules; so the list is a partial guard and the bound is branch protection on all branches (owner
+decision 7).
 - **Passed as one argument per rule:** `'--disallowedTools', ...DENY`, so each rule is its own element of `argv`.
   Spawned with no shell, nothing splits or joins them. The experiment's mistake (one space-joined string) cannot be
   built: `DENY` is an array, and the test compares the elements. `--add-dir` follows, so the variadic flag cannot

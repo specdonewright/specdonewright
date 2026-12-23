@@ -259,6 +259,10 @@ Design rework after slice run 1, round 10 (Architect):
     skill line for the owner to confirm it. Same bound covers `origin <branch>:main`, `--mirror` and `--prune`
     (untried). **[assumed]** the owner's yes to (b): it adds no lead permission and is one skill line, so not escalated;
     say so if you want the choice put to the owner. Nothing escalated.
+50. **[Group 7 reviews, round 15, PR #45; the lead records them]** Engineer: no blockers or high. Security: the deny
+    list is placed and passed correctly; **high:** force forms the experiment never tried may pass. Experiment 2
+    confirmed it. Owner decision 7: keep the list as a partial guard and require branch protection on all branches.
+    The lead reworded the skill line (still 30 lines) and corrected the design's "caught by `--force*`" claim.
 
 ## Lead notes
 
@@ -354,6 +358,10 @@ Design rework after slice run 1, round 10 (Architect):
   `Bash(git push * :*)`, `Bash(git push *:*)` and even `Bash(git push origin :*)`; a colon inside a rule's command
   seems not to work. The remote branch was really deleted (scratch only). So the deny list covers six of seven
   forms; the colon form needs another bound (branch protection on the remote, or a narrower push allow rule).
+- Deny-pattern experiment 2 (lead, after Security's round 15 finding; Haiku, a few cents): with the seven `DENY` rules,
+  and again with three more (`Bash(git push --force*:*)`, `Bash(git push -*f*:*)`, `Bash(git push * -*f*)`), these
+  were **allowed** (the push ran and failed only on a missing local branch): `--force-with-lease`,
+  `--force-if-includes`, `-fu`, `-uf`. Plain `-u` pushes stayed allowed. No rule set tried covers every force form.
 
 ## Owner decisions
 
@@ -376,4 +384,7 @@ Design rework after slice run 1, round 10 (Architect):
 6. (2026-12-23, entry 48) Yes to a fixed deny list passed with `--disallowedTools`, added before slice run 4: one more
    fixed argument in the launcher, which narrows what a lead may run.
 
-Rounds: 14
+7. (2026-12-23, entry 50) Keep the deny list as a partial guard; before launching, the owner confirms the remote
+   protects all branches from forced and delete pushes; the skill says so.
+
+Rounds: 15
