@@ -103,6 +103,14 @@ it. A flow fault is ordinary work, no roadmap row. The Architect judges an app f
 real, Product proposes a row, a fix in that area's next change or a decline; the owner decides, at once if it blocks
 use, else at the next roadmap review.
 
+## Shared machine
+
+Before starting a server, an emulator or a test that writes data, take a port, device and data folder nothing else uses,
+never the human's real data. If it is held, use another; if none is free, stop and report. Record the pid at launch;
+stop only by that pid, never by name or pattern (`pkill`); never stop one you did not start. A server or emulator left
+running between commands, or a run over Slow checks' long-run limit, starts detached with a log file and a recorded pid,
+so the lead resumes from the pid and log if its shell is interrupted. Specifics: the project's device-testing doc.
+
 ## Spikes
 
 In a spike's run (`planning.md`), Security reads only code that could reach a hard stop, and raises only that.
