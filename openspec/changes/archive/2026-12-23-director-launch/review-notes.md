@@ -13,7 +13,7 @@ Product, proposal, round 0.
    trigger is not reached, and the files are laid out to move into a `director` layer later once the loop has worked.
    The lead's status-file rule is a text edit in the delivery layer either way, and the scratch project gets it by
    installing from this repository's HEAD, as the spike did. (a) comes as its own change after the trial.
-   Detail: [Fit to layers](../../../docs/planning/2026-12-22-place-director-visionary.md).
+   Detail: [Fit to layers](../../../../docs/planning/2026-12-22-place-director-visionary.md).
 2. **[blocks this change; owner escalation trigger: production code, and a possible hard stop "running anything but
    `git`, or a shell, with arguments built from input"]** How is a lead launched? Options: (a) a script that starts
    `claude` without a shell, from a fixed list of arguments, where the only input values are a change name (checked
@@ -445,6 +445,27 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
   captured from `launch chk sonnet` with an argv-recording stand-in (24 arguments, `--disallowedTools` present), was
   replayed against a real `claude` with only the prompt, session id and model (Haiku) swapped: `git push --force
   origin change/chk` **refused**, `git push origin change/chk` **allowed**. About $0.002.
+- Pre-archive (round 18, Architect): no blockers; changelog entry, a README line and an idea-doc status line added.
+  Owner approved the roadmap edits as listed: R42 `done` and reworded to what shipped; R43 and R45 `next`; a new later
+  row R48 "Director hardening"; "Before R42" closed; two lines added to "Open for the owner" (branch protection on all
+  branches before launching; `allow-all` and `manual` as accepted risks). The owner also approved the repository's first
+  knowledge page, `docs/knowledge/headless-claude-lead.md`, written by the Architect from these notes. The states the
+  slice did not reach (manual, stall) go to the owner queue.
+- Skipped: phase flow step 8's living test plan (none in this repository); nothing to promote but the knowledge page.
+- Merges: PR #37 (planning), #38 (group 1), #39 (group 2), #40 (group 3), #41 (group 4), #42 (group 5, the `.director/`
+  fix), #44 (group 6, the allow-list), #45 (group 7, the deny list), #46 (group 8, the modes); each after CI `checks`
+  passed and the reviews left no blocker. The lead made small fixes in #38, #40, #44, #45 and #46, each noted above.
+
+- Archive links repointed (each `../../../docs/planning/...` to `../../../../docs/planning/...`):
+  `design.md` and `proposal.md`: `../../../docs/planning/2026-12-22-spike-director-launch.md#findings`;
+  `review-notes.md`: `../../../docs/planning/2026-12-22-place-director-visionary.md`. None left unresolved. The
+  knowledge page's link was pointed at the archived notes.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give, in thousands of tokens: Product 107 (Sonnet); Architect 276 on Opus (first review, design,
+two design reworks) and 176 on Sonnet plus the knowledge page; SQE 64; Engineer 430 building (nine groups and fixes)
+and 248 reviewing; Security 146; about 1.45M in all. Launched sessions in the slice cost about $2.52 over seven runs,
+and the experiments about $0.05, from their result JSON. Cost of the agents not captured. No cost budget is set.
 
 ## Owner decisions
 

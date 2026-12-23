@@ -116,3 +116,28 @@ Sonnet; main session (Opus, same long session as R41 and R30) and cost not captu
 1, group 1, pre-archive 1, final check 1. Skipped roles: Security (no production file). Owner questions: 0 (assumed,
 unattended); manual steps: 1 (the staged check, in the owner queue). Lesson: the design counted a line cut against the
 file without reading it; a net-line count should be checked against the file before the build, not by the builder.
+
+## 2026-12-23 director-launch
+
+R42: an opt-in `director` layer. Its launcher starts a headless team-lead session per change (no shell, checked inputs,
+a known session id and pid), with one allow-list, a deny list for destructive pushes and three modes (`default`,
+`allow-all`, `manual`); each lead writes a status file in `.director/`, and `status` shows its step, state and cost,
+and ends a finished session only after a pid-session check. The installer learns `director`; the profile records the
+owner's exception to the hard stop. A seven-run slice took a scratch change from planning to a merged archive.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; tests and the gate pass; the slice archived a real change headless; manual mode, a stall and the spend cap are not yet seen |
+| Matches the intent *(owner)* | |
+| Rework | 1: eight groups after the first four, each from the slice or a review: the status folder, the allow-list, the deny list, the modes |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: tokens about 1.45M across agents (Architect 276k on Opus, the rest Sonnet; Engineer 678k building and
+reviewing), plus about $2.57 of launched sessions and experiments; main session (Opus, same long session) and agent
+cost not captured. Rounds: 18. Owner questions: 10 decisions, most asked mid-run as the slice found gaps; manual steps:
+the slice runs (the owner approved each relaunch). Lessons: a slice against the real tool found four defects no test
+could (a protected path, a missing command, an unblockable push form, a fixture fault); cheap one-command experiments
+(cents) settled each before a build; the lead missed task 7.4's timing and ran it at archive.
+
