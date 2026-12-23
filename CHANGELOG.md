@@ -16,7 +16,6 @@ The supported range is the `openspec` field in `package.json`.
   unverified until run (roadmap R30).
 - **Profile change needed:** none. A project that needs system-specific steps for detaching or finding a free port
   adds them to its device-testing doc.
-
 - **Honest results rule:** `delivery.md` has an "Honest results" section (six lines), and the `team-lead` and `team-sqe`
   skills point to it with one line each. When a run's checks fail, the agent first asks whether what they ran against is
   still up; if not, the run is reported unfinished with no pass or fail counts, and says what stopped. Any run, an
