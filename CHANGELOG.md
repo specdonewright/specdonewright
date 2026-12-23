@@ -3,7 +3,7 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
-## Unreleased
+## v0.1.6
 
 - **Knowledge pages:** the core README has a `knowledge` doc role (lasting facts about how the product works, each
   linked to its source; owner the Architect, Product reviews) and a "Knowledge pages" paragraph beside "One home per
