@@ -24,6 +24,8 @@ const ALLOW = 'Read Edit Write Glob Grep Skill Agent Bash(git status:*) Bash(git
   + 'Bash(gh pr view:*) Bash(gh pr checks:*) Bash(npm test:*) Bash(npm run team:check:*) '
   + 'Bash(npm run team:gate:*) Bash(openspec:*) '
   + 'Bash(node .claude/skills/team-usage/usage.mjs:*)';
+const DENY = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push --delete:*)',
+  'Bash(git push * --force*)', 'Bash(git push * -f*)', 'Bash(git push * +*)', 'Bash(git push * --delete*)'];
 
 const started = []; // [{ pid, label }] every process a test started, ended by pid in after()
 const cmdline = (pid) => {
@@ -258,7 +260,7 @@ test('a launch passes exactly the fixed argument list, in the worktree, with no 
   const prompt = entry.argv[1];
   assert.deepEqual(entry.argv, ['-p', prompt, '--model', 'sonnet', '--session-id', s.session, '--max-budget-usd', '15',
     '--output-format', 'json', '--permission-mode', 'dontAsk', '--allowedTools', ALLOW,
-    '--add-dir', join(w.root, '.director/status')]);
+    '--disallowedTools', ...DENY, '--add-dir', join(w.root, '.director/status')]);
   assert.equal(typeof prompt, 'string');
   assert.equal(entry.cwd, realpathSync(wt));
   const src = readFileSync(SOURCE, 'utf8');
@@ -603,6 +605,19 @@ test('the allow list: five everyday git rules after rev-parse, no discarding or 
   assert.ok(!allow.split(' ').includes('Bash'));
 });
 
+test('the deny list: seven rules, one argument each, between --allowedTools and --add-dir', async () => {
+  const w = world();
+  await launched(w, 'x');
+  const argv = logLines(w)[0].argv;
+  const i = argv.indexOf('--disallowedTools');
+  assert.equal(i, argv.indexOf('--allowedTools') + 2);
+  assert.deepEqual(argv.slice(i + 1, i + 1 + DENY.length), DENY);
+  assert.equal(argv[i + 1 + DENY.length], '--add-dir');
+  assert.ok(DENY.every((r) => !/^Bash\(.*\) Bash\(/.test(r)), 'no element holds a joined pair');
+  const src = readFileSync(SOURCE, 'utf8');
+  assert.doesNotMatch(src, /DENY\.join\(\s*' '\s*\)/);
+});
+
 test('the launch prompt tells the lead a refused command is not a ban on Bash', async () => {
   const w = world();
   await launched(w, 'x');
@@ -634,5 +649,6 @@ test('the skill: at most 30 lines, holds the launch, status and relaunch rules',
   for (const row of ['running', 'waiting', 'stalled', 'spend cap', 'environment dead', 'archived, ended', 'refusals']) {
     assert.ok(text.includes(row), row);
   }
+  assert.match(text, /branch protection/);
   assert.doesNotMatch(text, /director\.mjs end|kill/i, 'the skill ends no process itself');
 });

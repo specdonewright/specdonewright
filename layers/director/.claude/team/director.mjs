@@ -26,6 +26,8 @@ const ALLOW = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Skill', 'Agent', 'Bash(
   'Bash(npm test:*)',
   'Bash(npm run team:check:*)', 'Bash(npm run team:gate:*)', 'Bash(openspec:*)',
   'Bash(node .claude/skills/team-usage/usage.mjs:*)'].join(' ');
+const DENY = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push --delete:*)',
+  'Bash(git push * --force*)', 'Bash(git push * -f*)', 'Bash(git push * +*)', 'Bash(git push * --delete*)'];
 const USAGE = 'node .claude/skills/team-usage/usage.mjs';
 
 const prompt = (change, session, statusFile) => [
@@ -138,7 +140,7 @@ async function launch(args) {
   const err = openSync(join(p.results, `${session}.err`), 'w');
   const argv = ['-p', prompt(change, session, statusFile), '--model', tier, '--session-id', session,
     '--max-budget-usd', String(CAP), '--output-format', 'json', '--permission-mode', 'dontAsk',
-    '--allowedTools', ALLOW, '--add-dir', p.status];
+    '--allowedTools', ALLOW, '--disallowedTools', ...DENY, '--add-dir', p.status];
   const child = spawn('claude', argv, { cwd, shell: false, detached: true, stdio: ['ignore', out, err] });
   const spawned = await new Promise((done) => { child.once('spawn', () => done(null)); child.once('error', done); });
   closeSync(out); closeSync(err);

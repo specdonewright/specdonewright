@@ -23,7 +23,7 @@ Stand-in = the fixture on `PATH`; it logs argv and cwd, so "nothing started" mea
 | A bad tier | Auto: `gpt`, `Sonnet`, `-x` refused; log empty; no run record | 1.2 |
 | No tier given | Auto: stand-in's `--model` is `sonnet` | 1.2 |
 | The change is already live | Auto: live stand-in recorded, second launch refused "already running"; log shows one start only. Also: record whose pid is alive but not that session does not block a launch | 1.2, 1.7 |
-| What a launch passes | Auto: argv equals the fixed list; prompt is one argument; session id matches the UUID pattern; cap `15`, `dontAsk`, the allow-list and the add-dir equal the script's constants; stand-in's cwd is the worktree; `shell` is false (the script source holds no `shell: true`, `exec(` or `execSync`) | 1.3 |
+| What a launch passes | Auto: argv equals the fixed list; prompt is one argument; session id matches the UUID pattern; cap `15`, `dontAsk`, the allow-list, the deny list (seven rules, one element each, between the allow-list and the add-dir) and the add-dir equal the script's constants; stand-in's cwd is the worktree; `shell` is false (the script source holds no `shell: true`, `exec(` or `execSync`) | 1.3 |
 | The launcher ends, the lead continues | Auto: stand-in sleeps; launcher process exits; stand-in pid still alive after | 1.3 |
 | A command outside the list | Auto asserts only the `dontAsk` and allow-list arguments. That a real `claude` refuses and does not prompt: **real run only**, read from `permission_denials` | 1.3, 4 / after merge |
 | A project that lets its lead do more | Auto asserts only that the launcher adds no rule beyond its list. That the project's settings (`gh pr merge`) apply in `dontAsk`: **real run only** | 1.3, 4.2 / after merge |
