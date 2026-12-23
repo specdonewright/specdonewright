@@ -170,6 +170,30 @@ test('launch refuses a folder with no .git file', () => {
   assert.equal(existsSync(w.dir), false);
 });
 
+test('launch refuses a worktree that is a symlink pointing outside the root, even to a folder of the same name', () => {
+  const w = world();
+  const outside = join(w.top, 'elsewhere', 'x');
+  mkdirSync(outside, { recursive: true });
+  writeFileSync(join(outside, '.git'), 'gitdir: /nowhere\n');
+  symlinkSync(outside, join(w.root, '.claude/worktrees/x'));
+  const r = run(w, ['launch', 'x']);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /worktree/i);
+  assert.deepEqual(logLines(w), []);
+  assert.equal(existsSync(w.dir), false);
+});
+
+test('launch refuses worktrees/x linked to worktrees/y', () => {
+  const w = world();
+  worktree(w, 'y');
+  symlinkSync(join(w.root, '.claude/worktrees/y'), join(w.root, '.claude/worktrees/x'));
+  const r = run(w, ['launch', 'x']);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /worktree/i);
+  assert.deepEqual(logLines(w), []);
+  assert.equal(existsSync(w.dir), false);
+});
+
 test('launch refuses a worktree that is a symlink pointing outside the root', () => {
   const w = world();
   const outside = join(w.top, 'outside');
@@ -285,7 +309,7 @@ test('a live change refuses a launch; after it ends a relaunch appends', { skip:
 
 // status: the states, in decision 6's order
 
-test('status: running, with the change, its step and its state', async () => {
+test('status: running, with the change, its step and its state', { skip: !PROC }, async () => {
   const w = world();
   await launched(w, 'x');
   setStatus(w, 'x', { step: 'task group 2', state: 'running' }, 5);
@@ -295,7 +319,7 @@ test('status: running, with the change, its step and its state', async () => {
   assert.doesNotMatch(row, /stalled|unfinished|archived/);
 });
 
-test('status: waiting (process alive) shows what it waits on', async () => {
+test('status: waiting (process alive) shows what it waits on', { skip: !PROC }, async () => {
   const w = world();
   await launched(w, 'x');
   setStatus(w, 'x', { step: 'design', state: 'waiting', waiting_on: 'owner answer on Q3' }, 5);
@@ -313,7 +337,7 @@ test('status: stalled after more than 60 minutes, running at 59', { skip: !PROC 
   assert.doesNotMatch(rowOf(status(w), 'x'), /stalled/);
 });
 
-test('status: last moved is the status file mtime, and the launch time before the first write', async () => {
+test('status: last moved is the status file mtime, and the launch time before the first write', { skip: !PROC }, async () => {
   const w = world();
   const s = await launched(w, 'x');
   assert.ok(status(w).includes(s.started), 'launch time before any status write');
@@ -497,6 +521,32 @@ test('with no process table: the exported check ends nothing and says so', async
   assert.match(r.message, /cannot check this process here; nothing ended/);
   assert.equal(alive(s.pid), true);
   assert.equal(mod.endSession(s.pid, s.session, join(w.top, 'no-such-proc')).ended, false);
+});
+
+test('status: control characters and escape sequences in lead-written text are stripped, one line each', async () => {
+  const w = world();
+  setRec(w, 'x', [await goneSession()]);
+  setStatus(w, 'x', { step: 'build\x1b[2J\x07 now\nsecond line', waiting_on: '\x1b[31mowner\x1b[0m\r\nmore',
+    state: 'unfinished', reason: 'broke\x1b]0;title\x07 here\nnext' });
+  const out = status(w);
+  assert.equal(/[\u0000-\u0009\u000b-\u001f\u007f]/.test(out), false, 'no control characters');
+  const row = rowOf(out, 'x');
+  assert.match(row, /step: build now {2}/);
+  assert.match(row, /waiting on: owner {2}/);
+  assert.match(row, /unfinished: broke here {2}/);
+  assert.doesNotMatch(out, /second line|more|next/);
+});
+
+test('launch refuses when a session is recorded and the pid check cannot be made, and says how to clear it', async () => {
+  const w = world();
+  const mod = await import(pathToFileURL(w.script).href);
+  setRec(w, 'x', [await goneSession()]);
+  const msg = mod.launchRefusal('x', join(w.top, 'no-such-proc'));
+  assert.match(msg, /cannot check this process here; nothing started/);
+  assert.ok(msg.includes('.claude/director/runs/x.json'), msg);
+  assert.match(msg, /remove/);
+  assert.equal(mod.launchRefusal('y', join(w.top, 'no-such-proc')), null, 'no record, no refusal');
+  assert.equal(logLines(w).length, 0);
 });
 
 test('importing the script starts nothing and writes nothing', async () => {

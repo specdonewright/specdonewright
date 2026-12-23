@@ -46,6 +46,12 @@ const readJson = (p) => {
   } catch { return null; }
 };
 const root = () => resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+// Text from a lead-written file, shown on one line: first line only, escape sequences and control characters gone.
+const oneLine = (v) => (typeof v === 'string'
+  ? v.split(/[\r\n\u2028\u2029]/)[0].replace(/\u001b\][^\u0007\u001b]*(\u0007|\u001b\\)?/g, '')
+    .replace(/\u001b\[[0-?]*[ -/]*[@-~]/g, '').replace(/\u001b[^[]?/g, '')
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim().slice(0, 200)
+  : '');
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 
 // The pid-session check. Reads <proc>/<pid>/cmdline; the process is the recorded one only if its arguments hold
@@ -99,17 +105,27 @@ function checkWorktree(change) {
   return real;
 }
 
+// The reason a launch must not go ahead (a recorded session is live, or cannot be checked), or null.
+export function launchRefusal(change, proc = '/proc') {
+  for (const s of sessionsOf(change)) {
+    const c = checkPid(s.pid, s.session, proc);
+    if (c === 'ours') return `${change} is already running (session ${s.session}). Nothing was started.`;
+    if (c === 'no-proc') {
+      return 'cannot check this process here; nothing started. Once you have checked that the old lead is gone, '
+        + `remove .claude/director/runs/${change}.json (its cost history goes with it) and launch again.`;
+    }
+  }
+  return null;
+}
+
 async function launch(args) {
   if (args.length < 1 || args.length > 2) fail('Usage: director.mjs launch <change> [haiku|sonnet|opus]', 2);
   const [change, tier = 'sonnet'] = args;
   const cwd = checkWorktree(change);
   if (!TIERS.includes(tier)) fail(`Not a tier (${TIERS.join(', ')}): ${JSON.stringify(tier)}. Nothing was started.`, 2);
   const p = paths();
-  for (const s of sessionsOf(change)) {
-    const c = checkPid(s.pid, s.session);
-    if (c === 'ours') fail(`${change} is already running (session ${s.session}). Nothing was started.`, 2);
-    if (c === 'no-proc') fail('cannot check this process here; nothing started', 2);
-  }
+  const refusal = launchRefusal(change);
+  if (refusal) fail(refusal, 2);
   const session = randomUUID();
   const statusFile = join(p.status, `${change}.json`);
   for (const d of [p.runs, p.results, p.status]) mkdirSync(d, { recursive: true });
@@ -164,8 +180,8 @@ function row(change) {
   } else if (live && Date.now() - moved.getTime() > STALL * 60000) state = 'stalled';
   else if (live) state = stateOf === 'waiting' ? 'waiting' : 'running';
   else if (stateOf === 'waiting') state = 'waiting';
-  else if (stateOf === 'unfinished' && typeof st.reason === 'string' && st.reason.trim()) {
-    state = `unfinished: ${st.reason.trim()}`;
+  else if (stateOf === 'unfinished' && oneLine(st.reason)) {
+    state = `unfinished: ${oneLine(st.reason)}`;
   }
   else state = 'unfinished, environment dead';
 
@@ -180,10 +196,10 @@ function row(change) {
     for (const k of Object.keys(tok)) tok[k] += num(r.usage?.[k]);
     denials += Array.isArray(r.permission_denials) ? r.permission_denials.length : 0;
   }
-  const waiting = typeof st?.waiting_on === 'string' ? st.waiting_on : '';
+  const waiting = oneLine(st?.waiting_on);
   const tokens = `in ${tok.input_tokens}, out ${tok.output_tokens}, cache read ${tok.cache_read_input_tokens}, `
     + `cache write ${tok.cache_creation_input_tokens}`;
-  const parts = [`${change}`, `step: ${st?.step || '-'}`, `waiting on: ${waiting || '-'}`,
+  const parts = [`${change}`, `step: ${oneLine(st?.step) || '-'}`, `waiting on: ${waiting || '-'}`,
     `last moved: ${moved.toISOString()}`, `state: ${state}`, `cost: ${usd(cost)} (${tokens})`];
   if (denials) parts.push(`refusals: ${denials} (not clean)`);
   return [parts.join('  '), ...notes];
