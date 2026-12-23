@@ -35,6 +35,20 @@
 - Complexity (from the drafted proposal): not Complex. Delivery layer only; no installer, schema or handoff change;
   the open questions are assumed or deferred. Architect on Sonnet; re-rate if design adds a script. Security only if a
   production file changes. Product has no shell: the lead committed its proposal and notes as written.
+- The build stopped at +11 net: the design's cut of a second blank line before `## Spikes` did not exist. The lead
+  rewrapped the team-lead "Done when" paragraph so its pointer adds no line (3 added, 3 removed): +10 in all, within
+  step 11's limit, no owner yes needed. The reviewer confirmed the pointer still only points.
+- Skipped roles: Security (no production file changed); phase flow step 8 (no living test plan, no help, no knowledge
+  pages, nothing to promote).
+- PR #34 (planning artifacts) and PR #35 (groups 1-3) merged after CI `checks` passed.
+- The staged owner check ("After merge" in `tasks.md`) is a plain line, not a box; it goes to the owner queue at archive.
+- Archive: no `../` links in the change folder, so none repointed and none left unresolved.
+- Roadmap: R29 `done`; R42 `next`, with the deferred status-file note on its row; ready list renumbered, R42 first.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give Product 51k (proposal, specs), Architect 74k (review and design, specs review and tasks,
+pre-archive) plus the final check, SQE 20k, Engineer 57k (builder and reviewer), all Sonnet, about 202k before the final
+check; cost not captured.
 
 ## Owner decisions
 
