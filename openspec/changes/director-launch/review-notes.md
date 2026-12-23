@@ -154,5 +154,12 @@ Architect, proposal review round 2 and design. Blockers and high only.
    to the hard stop.
 3. (2026-12-23, on 1 and 2 together) The exception covers the shipped launcher in `layers/director/`: it joins the
    profile's production-code list and Security reviews every change to it.
+4. (2026-12-23, entry 25) Yes to up to 40 net lines in the opt-in `director` layer's skill and launch prompt (0 in
+   planning and delivery).
+5. (2026-12-23, decision 3) Spend cap $15 per launch, with the question "how does the change continue?". The lead's
+   answer, from the design: a capped lead stops and `status` shows "unfinished: spend cap"; nothing is lost, since the
+   change's state is in its notes, branches and pull requests; a relaunch starts a new session that runs the change from
+   where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
+   the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
 Rounds: 2
