@@ -265,6 +265,25 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
        the final `git log` of `$S/origin.git` main.
   6. If the run goes wrong: `kill <recorded pid>`, record what happened, leave the folder for the notes.
 
+- Slice run 1 (2026-12-23 07:01, at the owner's word "You run it now"; the lead launched it from this session): session
+  `54c6c6d2-5cf9-4a43-a7cd-9253ad35b8b8`, pid 1414342, Sonnet, cap $15. Read back:
+  - **Seen:** the real `claude` accepted the fixed argument list (empty `.err`, session started); the lead outlived the
+    launcher (alive after `launch` returned); the result JSON has the fields `status` reads (`subtype: success`,
+    `is_error`, `terminal_reason: completed`, `total_cost_usd` 0.168, `usage` with the four token fields,
+    `permission_denials`, `modelUsage` naming `claude-sonnet-5-5`); `status` read it: "unfinished, environment dead",
+    cost $0.17, "refusals: 1 (not clean)"; the run never hung under `dontAsk`; the lead did not route around the
+    refusal and said why it stopped (Honest results).
+  - **Defect (blocks the change):** the lead's first act, a `Write` of the status file
+    `.claude/director/status/contributing-line.json`, was refused in `dontAsk` ("Permission to use Write has been
+    denied because Claude Code is running in don't ask mode"), though `Write` is in `ALLOW` and the folder is passed
+    with `--add-dir`. With no status file, every run shows "environment dead" and no step. 17 turns, 21 s; the lead
+    created the change folder and stopped before the proposal. Cause not yet known: the path is under `.claude/`, or
+    `--add-dir` does not grant writes under `dontAsk`.
+  - **Not reached, unverified:** the whole step, `gh pr merge` under `dontAsk`, a command outside the list, the five
+    lead-status behaviours, the end at archive by SIGTERM, `--max-budget-usd` counting subagents (no agent was
+    called), cost against `usage.mjs`.
+  - Scope question (lead): this change needs it, so it becomes new tasks and the cycle repeats from design.
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
