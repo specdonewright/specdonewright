@@ -17,3 +17,7 @@ None waiting; open owner questions are in the [roadmap](../../ROADMAP.md#open-fo
   server, and report which port it used or that it stopped, and whether your process survived; then have a lead start a
   run detached, interrupt the lead's shell, and report whether the run kept going and the lead resumed from the pid and
   log. Needs the next reinstall. Unverified until run; does not block R29 or R42.
+- honest-run-results (R29) after-merge check (its `tasks.md`, "After merge"; its `test-plan.md`): during an agent's
+  test run, stop what it runs against and report whether the run said unfinished with no pass or fail counts; then cause
+  the same crash twice and report whether the run stopped after the second, naming the kind. Needs the next reinstall.
+  Unverified until run; does not block R42.

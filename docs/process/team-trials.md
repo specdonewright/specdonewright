@@ -94,3 +94,25 @@ group 1, pre-archive 1, final check 1. Skipped roles: Security (no production fi
 unattended); manual steps: 1 (the staged check, in the owner queue). Lesson: the design's 10-line limit forced the
 rule into 5 dense lines and cost the Engineer four re-wraps; SQE's check that the merged wording kept its asserted
 phrases caught the one real risk before the build.
+
+## 2026-12-23 honest-run-results
+
+R29: an "Honest results" section in `delivery.md` (check the environment is up before counting failures, else report
+the run unfinished with no counts; one retry of a crash, and a second of the same class and cause ends the run; before
+calling a run passed, the lead checks a source the count or exit code does not come from, such as a headless session's
+`permission_denials`), with pointers in the SQE failure protocol and the lead skill. Run unattended overnight.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; `npm test` and the gate pass; real use waits on the staged owner check after the next reinstall |
+| Matches the intent *(owner)* | |
+| Rework | 2: every artifact and the group passed first review; the lead fixed a one-line overcount before the build |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: tokens about 51k Product, 74k Architect plus the final check, 20k SQE, 57k Engineer (builder and reviewer), all
+Sonnet; main session (Opus, same long session as R41 and R30) and cost not captured. Rounds: proposal 1, specs 1, tasks
+1, group 1, pre-archive 1, final check 1. Skipped roles: Security (no production file). Owner questions: 0 (assumed,
+unattended); manual steps: 1 (the staged check, in the owner queue). Lesson: the design counted a line cut against the
+file without reading it; a net-line count should be checked against the file before the build, not by the builder.

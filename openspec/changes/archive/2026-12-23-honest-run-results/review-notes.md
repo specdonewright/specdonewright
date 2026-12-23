@@ -25,6 +25,8 @@
 
 - Engineer review, PR #35 groups 1-3, round 4 (blockers and high only): **none**. Wording matches design Decision 1 verbatim; every spec requirement is carried; the 7 new tests fail (7 of 7) on `main`'s layers and pass on the branch; net layer lines +10 (delivery.md +9, team-sqe +1, team-lead 0 by rewrap); no added line over 120; one home, skills only point; no clash with Slow checks or Shared machine; nothing sends content outside the project. `npm test` 304 pass, 0 fail, 2 skipped; `team:check` passed. **non-issue**
 
+- Architect, pre-archive review round 5 (blockers and high only): **none**. README, PRINCIPLES, VISION (S4, S5), the Honest results section and both skill pointers agree; no doc contradicts another; no code gap. Knowledge to promote: none. CHANGELOG entry added under Unreleased. Roadmap edits listed for the lead (R29 done; R42 row; ready list). **non-issue**
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -33,7 +35,22 @@
 - Complexity (from the drafted proposal): not Complex. Delivery layer only; no installer, schema or handoff change;
   the open questions are assumed or deferred. Architect on Sonnet; re-rate if design adds a script. Security only if a
   production file changes. Product has no shell: the lead committed its proposal and notes as written.
+- The build stopped at +11 net: the design's cut of a second blank line before `## Spikes` did not exist. The lead
+  rewrapped the team-lead "Done when" paragraph so its pointer adds no line (3 added, 3 removed): +10 in all, within
+  step 11's limit, no owner yes needed. The reviewer confirmed the pointer still only points.
+- Skipped roles: Security (no production file changed); phase flow step 8 (no living test plan, no help, no knowledge
+  pages, nothing to promote).
+- PR #34 (planning artifacts) and PR #35 (groups 1-3) merged after CI `checks` passed.
+- The staged owner check ("After merge" in `tasks.md`) is a plain line, not a box; it goes to the owner queue at archive.
+- Archive: no `../` links in the change folder, so none repointed and none left unresolved.
+- Roadmap: R29 `done`; R42 `next`, with the deferred status-file note on its row; ready list renumbered, R42 first.
+- Final check: ROADMAP, CHANGELOG, owner queue, trials log, `delivery.md` and both skill pointers agree; R29 `done`, R42 `next` and the ready list match; links resolve; the spec's TBD Purpose is written. No blockers.
+
+Usage: missing: the main session ran in another project's session folder, so `team-usage` cannot read it; agents'
+completion notices give Product 51k (proposal, specs), Architect 74k (review and design, specs review and tasks,
+pre-archive) plus the final check, SQE 20k, Engineer 57k (builder and reviewer), all Sonnet, about 202k before the final
+check; cost not captured.
 
 ## Owner decisions
 
-Rounds: 4
+Rounds: 6
