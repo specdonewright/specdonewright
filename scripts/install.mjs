@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Installs layers of the specdonewright core into an OpenSpec project, pinned to one version. No dependencies.
 //
-//   npx github:<owner>/specdonewright#v0.5.0 install --layers planning[,delivery[,director]]       (from the project's folder)
+//   npx github:<owner>/specdonewright#v0.5.0 install --layers planning[,delivery[,director]]
+//                                                                  (from the project's folder)
 //   node <clone>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.5.0 [--force]
 //
 // The developer form (--ref) reads every file from that tag of the clone with git ls-tree and git show, so later or
@@ -37,7 +38,8 @@ function git(cwd, args, options = {}) {
 
 // ---- arguments ----
 
-const USAGE = `Usage: specdonewright install --layers planning[,delivery[,director]] [--target <project>] [--ref <tag>] [--force]
+const USAGE = `Usage: specdonewright install --layers planning[,delivery[,director]] [--target <project>]
+                           [--ref <tag>] [--force]
   --ref    developer form: read the files from that tag of the specdonewright clone this script is in
   --force  continue even when installed core files were edited`;
 
@@ -65,7 +67,8 @@ export function parseArgs(argv) {
   }
   args.layers = LAYER_ORDER.filter((l) => args.layers.includes(l));
   if (args.layers.includes('director') && !args.layers.includes('delivery')) {
-    throw new Stop('The director layer requires the delivery layer. Install them together: --layers planning,delivery,director');
+    throw new Stop('The director layer requires the delivery layer. ' +
+      'Install them together: --layers planning,delivery,director');
   }
   if (args.layers.includes('delivery') && !args.layers.includes('planning')) {
     throw new Stop('The delivery layer requires the planning layer. Install both: --layers planning,delivery');

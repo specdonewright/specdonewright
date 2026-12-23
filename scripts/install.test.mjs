@@ -1218,7 +1218,7 @@ test('Director alone and planning,director: refused, says director requires deli
   }
 });
 
-test('Director with planning and delivery: installs both files, lists the layer, the check passes, usage and Next name it', () => {
+test('Director with planning and delivery: both files, layer listed, check passes, usage and Next name it', () => {
   const clone = directorClone();
   const project = makeProject();
   const r = withDirector(clone, project);
@@ -1261,7 +1261,9 @@ test('Reinstalls leave .claude/director/ alone; one without director removes bot
   assert.equal(withDirector(clone, project).status, 0);
   write(project, '.claude/director/a-change.json', '{"sessions":[]}\n');
   write(project, '.claude/director/.gitignore', '*\n');
-  const keep = () => ({ j: read(project, '.claude/director/a-change.json'), g: read(project, '.claude/director/.gitignore') });
+  const keep = () => ({
+    j: read(project, '.claude/director/a-change.json'), g: read(project, '.claude/director/.gitignore'),
+  });
   const before = keep();
   assert.equal(withDirector(clone, project).status, 0);
   assert.deepEqual(keep(), before);
