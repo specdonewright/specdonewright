@@ -1,0 +1,212 @@
+# Review notes
+
+## Open questions
+
+Product, proposal, round 0.
+
+1. **[blocks this change; owner escalation trigger: changes what the installer writes]** Where does the Director live?
+   Options: (a) a new `director` layer, installed with `--layers director` (the Architect's earlier proposal; the
+   installer, manifest and check change, the change is Complex, and every adopter can install it); (b) inside the
+   delivery layer (no installer change in kind, but every installed team carries a role most will not use); (c) a skill
+   and script in this repository only, not shipped, for a first trial. **Recommend (c):** the first slice is a real small
+   change in a scratch project, which the Director can start from this repository; nothing is installed, the installer
+   trigger is not reached, and the files are laid out to move into a `director` layer later once the loop has worked.
+   The lead's status-file rule is a text edit in the delivery layer either way, and the scratch project gets it by
+   installing from this repository's HEAD, as the spike did. (a) comes as its own change after the trial.
+   Detail: [Fit to layers](../../../docs/planning/2026-12-22-place-director-visionary.md).
+2. **[blocks this change; owner escalation trigger: production code, and a possible hard stop "running anything but
+   `git`, or a shell, with arguments built from input"]** How is a lead launched? Options: (a) a script that starts
+   `claude` without a shell, from a fixed list of arguments, where the only input values are a change name (checked
+   against a fixed pattern and an existing worktree folder), a model tier from the profile's list, and a generated
+   session id; the allow-list per role and the prompt are fixed in the script; Security reviews it, shipped or not;
+   (b) instructions only: the Director session runs the `claude` command itself, which needs a broad allowed-command rule
+   such as `claude` with any arguments, so the arguments are built from input by an agent and nothing checks them.
+   **Recommend (a),** and the owner's yes that `claude` with those checked arguments is an accepted exception to the hard
+   stop for this script only. Under (c) of question 1 the script is not shipped, but it still starts processes on the
+   owner's machine, so Security reads it. (b) leaves the hard stop broken with no check; not recommended.
+3. **[assumed]** The stall rule is a time limit on "last moved" in the status file (the Architect's earlier assumption);
+   the design sets the number. The proposal states it; a wrong guess is a one-line change.
+4. **[assumed]** The Director learns a change is archived from the lead's status file (state "archived"), not from git
+   history; this keeps the file the only contract and works for Copilot's lead later.
+5. **[assumed]** Where the usage reader lives follows question 1: under (c) it is in the Director's own script, not in
+   `usage.mjs` (production code), and moving it into `team-usage` is a later change. The launcher's change-to-session-id
+   log is the only link between a change and its usage, as the spike found.
+6. **[assumed]** Principle 9 (at most 10 net lines in skill and core text): the lead's status-file rule and any Director
+   skill are counted in the design; if over, the owner is asked then. A new Director skill under (c) in this repository
+   is not core text, so is not counted unless the owner says otherwise.
+7. **[defer to roadmap]** A line under R36 that the status file stays plain files, so the `.github/agents` lead can write
+   the same file (owner: team, Architect to word it).
+8. **[defer to roadmap]** `--bg` with `claude logs` and `claude stop`, and `--permission-prompts none`, untested in the
+   spike; plain `claude -p` met every test, so wait for a need (owner: team).
+9. **[non-issue]** Whether a real lead can drive a whole delivery step headless, and whether a role call inside the lead
+   needs more allowed commands than `git` and `gh`: this is what the first slice proves, so it is the test, not a
+   question to settle before drafting.
+
+Architect, proposal review, round 1.
+
+10. **[blocks this change; owner escalation trigger] Architect on Q1: agree with (c), on two conditions.** Risks:
+    (a) the installer, manifest and `check.mjs` change to ship a role no project has tried, and a trial that changes its
+    shape means rework in shipped code; (b) every installed team carries a role and lines most never use (principle 9,
+    S4); (c) adopters get nothing until a later `director` layer change. (c) does not conflict with "the installed copy
+    is never edited" or `team:check` if no Director file sits where the check walks: `check.mjs` fails on any unlisted
+    file in `.claude/team/`, `.claude/skills/team-*/`, `.claude/agents/team-*.md` and `openspec/schemas/team-driven/`, and
+    the installer removes only files its old manifest lists, so a reinstall leaves other files alone. Conditions: (i) the
+    files are named outside those paths (a skill at `.claude/skills/director/`, not `team-director`; scripts under
+    `scripts/director/`, not `.claude/team/`); (ii) the lead's status-file rule goes in the launcher's fixed prompt, not
+    in `layers/delivery`: nothing shipped changes, principle 9 counts no core lines, no adopter's lead writes a file
+    nothing reads, and this repository's own leads can use it with no release or reinstall. The rule moves into the
+    layer with the later `director` layer change. **The owner's yes must cover:** "a skill at `.claude/skills/director/`
+    and scripts under `scripts/director/` in this repository, in no manifest or layer and shipped by no install; the
+    lead's status rule in the launch prompt only; ROADMAP's 'Before R42' line closes, and a new row (team, `later`) is
+    added for the `director` layer" (the new row is itself an owner trigger, so the same yes covers it).
+11. **[blocks this change; owner escalation trigger] Architect on Q2: agree with (a).** Risks: (a) a new script starts
+    processes on the owner's machine and its checks are the only guard, so a loose pattern or path check lets an agent
+    start `claude` in any folder; (b) the Director agent may run `claude` with any arguments (another allow-list, no
+    budget cap) and nothing checks them. Scope: the hard stop's text names no scope, but it sits under the Security
+    scope, whose production list and principle 7's reason ("run inside other people's projects") leave a repository-only
+    script outside it. Read narrowly, (a) under Q1 (c) needs no exception; read as written, it does. A reading should not
+    settle a hard stop, so the owner says which. **The owner's yes must cover:** "`scripts/director/` is outside the
+    profile's production list; its launcher may start `claude` with Node's spawn and no shell, from a fixed argument list
+    whose only inputs are a change name matching a fixed pattern and naming an existing worktree under one known root, a
+    tier from the profile's model list, and a generated UUID; the prompt, per-role allow-list, `--permission-mode
+    dontAsk` and the spend cap are constants; it ends a process only by its recorded pid, after checking that pid is
+    still the session it started; Security reads it before merge; and the profile's Security scope gets one line
+    recording this exception for this folder only."
+12. **[assumed; high]** Pid reuse: a `claude -p` lead usually exits by itself, so at archive its recorded pid may be gone
+    or reused, and a plain `kill <pid>` could end an unrelated process. The design checks, before any kill, that the
+    pid's command line (`/proc/<pid>/cmdline`) carries the recorded session id, and otherwise reports "already ended" and
+    kills nothing. Security checks it.
+13. **[assumed; high]** No test starts a real `claude`: tests use a stand-in on `PATH`, as the spike did, so `npm test`
+    and CI stay offline and need no login. The slice's real run is an owner-approved manual step in a scratch project,
+    recorded at merge as planned and unverified (honest-run-results).
+14. **[assumed]** The spend cap is set per launch by the design, above the spike's $1 (a whole step costs more); a lead
+    stopped by the cap shows as unfinished in the status view, not as stalled.
+15. **[assumed]** Modified capabilities: none under Q1 (c) with condition (ii) (`session-usage` is untouched while the
+    reader lives in the Director's script). If the owner puts the status rule in the delivery layer instead,
+    `lead-run-rules` is modified and the design counts its lines under principle 9.
+16. **[non-issue]** One change: yes. Product's split leaves part (1) with no end to end (a status file nothing launches
+    or reads), against the thin-slice-first rule; the slice needs all five pieces and each is small. Split only if the
+    tasks pass the profile's build-group budget.
+
+Product, proposal revise, round 1.
+
+17. **[non-issue]** Q1 resolved by owner decision 1 (shipped `director` layer, option (a)); Q2 resolved by decisions 2 and
+    3 (option (a), exception for the shipped launcher). Architect entries 10 and 11 assumed Q1 (c) and a
+    repository-only script; their conditions (files outside the layer paths, no manifest, "outside the production list")
+    no longer apply, and their risks are met by the decisions and by entries 12 to 14, now in the proposal's scope.
+    Q5 and Q6 follow: the usage reader lives in the layer's script, not `usage.mjs`, and the new layer's text is counted
+    under principle 9 in the design. Entry 15 stands: with the status rule in the launch prompt, no modified capability.
+18. **[assumed]** The status-file rule stays in the launcher's fixed prompt, not `layers/delivery` (the Architect's
+    proposal, still sound with a shipped layer; reasons in the proposal). A wrong guess moves one rule into delivery text
+    later, and the design then counts the lines.
+19. **[blocks this change; Architect to confirm at design, not the owner]** Split into `director-layer` (installer,
+    manifest, check, empty layer; first) and `director-launch` (launcher, skill, status, usage, kill, slice; second).
+    Entry 16's "one change" was for the repository-only option; the installer change now has its own end to end and its
+    own Security review. Fallback: one change with the installer as its first task group, if the Architect finds it tiny.
+    Owner not needed (the roadmap row is the same R42).
+20. **[assumed]** The `director-layer` change's placeholder is one file, so the check has something to list; its content
+    is the layer's README line only.
+21. **[defer to roadmap]** The profile's production-code list and exception line change in `director-launch`, not before;
+    until it merges the launcher is not on the list, and Security is called on that pull request by its own touch of
+    `install.mjs` or the new layer files (owner: team, Architect to word it).
+
+Architect, proposal review round 2 and design. Blockers and high only.
+
+22. **[high; resolved in design]** "Allowed commands per role" cannot hold: the Director launches only `team-lead`, and
+    every agent it calls is bound by that session's rules. Design decision 3 sets one constant allow-list per launched
+    session as a floor, and the project's own settings add to it (for example `gh pr merge` here). The proposal's
+    wording is left as it is; the specs should say "per launched session".
+23. **[high; resolved in design]** The slice runs a whole step "never with a real remote", but the delivery flow
+    creates, checks and merges pull requests. Design decision 10 uses a local bare `origin` and a throwaway `gh`
+    stand-in in the scratch folder, never shipped. The owner approves the manual run.
+24. **[high; resolved in design]** "Last moved" cannot be written by the lead: a headless lead has no clock in its
+    allow-list. Design decision 4 takes it from the status file's modification time.
+25. **[blocks the skill's task group; owner's yes, principle 9]** The new layer adds at most +40 net lines of skill and
+    prompt text: `team-director/SKILL.md` at most 30, and the launch prompt at most 10. The shared layers' core files
+    get 0. This is the principle's own yes path (as meeting-run's Q8 was), so it is not an escalation, and design,
+    specs, tasks and the `director.mjs` and installer groups can go ahead. The question for the owner: "Yes to up to 40
+    net lines in the opt-in `director` layer's skill and launch prompt (0 in planning and delivery)?" To the owner
+    queue.
+26. **[non-issue; decided] Split: one change.** The installer work is about 6 lines in `install.mjs`. `check.mjs` and the
+    manifest need no change, because the layer's files sit in folders the check already walks and the manifest records
+    any layer list. Product's fallback applies (entry 19). Proposal edited to match: "Size" now says one change;
+    `director-layer` is a capability of this change, not a change; the Impact entries for the installer and the roadmap
+    no longer name a `director-layer` change; "skill and agent" is now "skill", because the design ships no agent file
+    (decision 2). Entry 20 lapses. No roadmap edit.
+
+Product, specs draft, round 0.
+
+27. **[blocks this change; Architect to settle in design, not the owner]** A lead that writes `waiting` then ends (design
+    decision 4: "before ending") has a gone process and a status that is not archived, so decision 6's last rule shows it
+    as "unfinished, environment dead", which is wrong: it is waiting on the owner. Specs follow decision 6 as written, and
+    cover only `unfinished` with a reason. Suggest: process gone and status `waiting` shows `waiting` (not dead).
+    **Architect, design revise, round 3: resolved.** Decision 6's order now has three gone-process rules: status
+    `waiting` shows **waiting** with what it waits on; `unfinished` with a reason shows that reason; anything else
+    (`running`, no file, no reason) shows **unfinished, environment dead**. Spec `director-launch` follows (the status
+    requirement's order, and a new scenario "Gone while waiting on the owner").
+28. **[assumed]** Specs say "per launched session" for the allow-list (entry 22) and a spend cap of $15 as the design sets;
+    the specs do not list the commands, the design's constant does.
+29. **[assumed]** "A session that exited 0 with refusals is not counted clean" comes from honest-run-results; decision 6 only
+    says refusals are counted and shown. The specs state both.
+30. **[assumed]** Stall is 60 minutes and the spend cap is $15, as constants in the design; the specs name them, so a
+    changed constant is a spec edit as well.
+31. **[non-issue]** No modified capabilities: `lead-run-rules` and `session-usage` are untouched (entry 15, 18). The slice
+    is `[manual: owner]` in `director-launch`; the SQE maps it in the test plan.
+
+Architect, specs review, round 3. Blockers and high only.
+
+32. **[non-issue]** Specs are behaviour, testable and match the design after entry 27. No blockers, no high findings.
+    Noted for the tasks: "A command outside the list" and "A project that lets its lead do more" are behaviour of
+    `claude`; the stand-in tests assert the arguments (allow-list, `dontAsk`), and the behaviour is shown only by the
+    slice. The tasks say so; the SQE confirms.
+
+SQE, test plan, round 4. Blockers and high only.
+
+33. **[high; triaged: Engineer, task 1.2 wording, applied]** Two ways a test could touch the real machine. (a) Fixture
+    "first on `PATH`": if it lost its exec bit, `spawn('claude')` falls through to a real `claude` on the developer's
+    machine. Tests must set `PATH` to the fixture folder and node's folder only, and assert `claude` resolves to the
+    fixture. (b) The script finds `<root>` three folders up from itself: run from `layers/director/`, its runtime data
+    would land inside the shipped layer. Tests must copy the script into a temp root's `.claude/team/` and run that
+    copy. Task 1.2 now says both.
+34. **[high; settled: Architect, accepted, applied]** "A machine with no process table" cannot be shown
+    on Linux unless the check can be pointed at a missing `/proc`. A flag or environment variable would be a new input
+    to a security-reviewed script. Suggest: `director.mjs` exports its check as a function with the proc folder as a
+    parameter (a default of `/proc`, never read from the command line or the environment), run only when the file is
+    the entry point, and the test imports it. Without this the scenario is unverified here. Task 1.7 is waiting on it.
+    Resolution: accepted as suggested. Decision 5 and task 1.7 now say it; the proc folder is a function parameter
+    only, so the script gains no flag or environment input.
+35. **[high; triaged: Engineer, task 1.7 and 2.2 wording, applied]** Task 1.7 covers three kill cases; "nothing is ended
+    unless the cmdline holds the recorded session" also needs: another live stand-in with a different session id (so
+    the uuid is compared, not the program), the uuid present but not after `--session-id`, and an unrecorded stand-in
+    left alive when another is ended (no name or pattern). Task 2.2's reinstall must run with and without `director`
+    (spec "A reinstall"). Both added as wording; the test plan lists them.
+
+## Lead notes
+
+- Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
+  bed"), in the same long session as R41, R30 and R29, with the main session on Opus: two deviations from the
+  profile's "Main session" rule. Provisional decisions go to `docs/process/owner-queue.md`; an escalation trigger
+  stops the run for the owner.
+- Complexity (from the drafted proposal): **Complex**: it may change what the installer writes, may add a script that
+  starts processes, and has real open questions (Q1, Q2). Architect on Opus for the first review and design. Product
+  has no shell: the lead committed its proposal and notes as written.
+
+## Owner decisions
+
+1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
+   the installer writes (the installer learns the `director` layer name).
+2. (2026-12-23, Q2) The launcher is a script: Node spawn, no shell, fixed arguments, checked inputs (change name naming
+   an existing worktree, a tier from the profile, a generated session id), the prompt, allow-list, `dontAsk` mode and
+   spend cap fixed in it, and a kill only after checking the pid is still its session. Accepted as a named exception
+   to the hard stop.
+3. (2026-12-23, on 1 and 2 together) The exception covers the shipped launcher in `layers/director/`: it joins the
+   profile's production-code list and Security reviews every change to it.
+4. (2026-12-23, entry 25) Yes to up to 40 net lines in the opt-in `director` layer's skill and launch prompt (0 in
+   planning and delivery).
+5. (2026-12-23, decision 3) Spend cap $15 per launch, with the question "how does the change continue?". The lead's
+   answer, from the design: a capped lead stops and `status` shows "unfinished: spend cap"; nothing is lost, since the
+   change's state is in its notes, branches and pull requests; a relaunch starts a new session that runs the change from
+   where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
+   the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
+
+Rounds: 5

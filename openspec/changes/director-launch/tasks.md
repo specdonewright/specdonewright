@@ -1,0 +1,48 @@
+## 1. director.mjs: launch, status, kill, with tests and the stand-in [agent: team-engineer]
+
+Production code: Security reviews this pull request (the profile's exception, design decision 9).
+
+- [ ] 1.1 Add the stand-in `scripts/fixtures/director/claude` (executable Node script; writes argv and cwd to a log file; an environment variable picks: print a result JSON and exit, print a budget-stop result, write a status file, or sleep until killed) (design 8; scenario: Tests and CI).
+- [ ] 1.2 Failing tests first in `scripts/director.test.mjs`, with `PATH` set to the fixture folder and node's folder only (a test asserts `claude` resolves to the fixture), and the script copied into a temp root's `.claude/team/` and run from there, so no real `claude` can start and no data lands in `layers/`. Launch refusals, each leaving the stand-in's log empty and writing no run record (scenarios: A bad name with `../x`, `A`, `a b`, `-rf`; No worktree; A worktree that points outside the root; A bad tier; The change is already live). Launch accepts: A valid change (reports the session id); No tier given (`sonnet`).
+- [ ] 1.3 Tests on what a launch passes: exactly the fixed argument list, the prompt as one argument, a UUID session id, the cap `15`, `dontAsk`, the allow-list and added directory as constants, cwd the worktree, no shell (scenario: What a launch passes). The lead outlives the launcher: a sleeping stand-in is still alive after the launcher exits (scenario: The launcher ends, the lead continues). The allow-list and `dontAsk` arguments are all `npm test` can assert for A command outside the list and A project that lets its lead do more; those two are shown by the slice (group 4), and the SQE confirms.
+- [ ] 1.4 Tests on the run record: first launch writes pid and session and `.claude/director/.gitignore` holding `*`; a relaunch appends a new session (scenarios: First launch; Relaunch after a stop).
+- [ ] 1.5 Tests on `status` states: running; waiting (process alive); stalled (mtime set back with `utimesSync`); unfinished: spend cap; unfinished with a reason; unfinished, environment dead (gone process, status `running`, missing or reasonless); waiting with the process gone (scenario: Gone while waiting on the owner); refusals counted from `permission_denials` after exit 0 (scenario: Refusals after a clean exit); last moved is the file's mtime, and the launch time before the first write (the Last moved scenarios belong to the lead-status spec and are asserted here).
+- [ ] 1.6 Tests on cost: one session's cost and tokens; the sum over a capped and a relaunched session; a session with no result prints its id and the `usage.mjs` command (scenarios: A finished session; Two sessions of one change; No result yet).
+- [ ] 1.7 Kill-check tests, skipped (not passed) where `/proc` is missing: archived with a live stand-in ends it and shows archived, ended; archived with the pid swapped for an unrelated `sleep` the test started leaves it alive and says "already ended"; a gone pid says "already ended"; a second live stand-in with another session id, or the uuid present but not after `--session-id`, is left alive; an unrecorded stand-in is left alive when another is ended; no `/proc` (test imports the exported check and passes a missing proc folder; decision 5, entry 34) says "cannot check this process here; nothing ended" and ends nothing (scenarios: The lead is still alive at archive; The pid now belongs to another process; The lead has already exited; A machine with no process table; Kill-check tests off Linux). No `end` command exists.
+- [ ] 1.8 Guard test on the launch prompt text: at most 10 lines; names the change, session id and status path; holds the status-file rule (fields, the four states, no `archived` before the archive merge) and the one-command rule (scenarios: A launched lead reads its prompt; A lead moves to a new step; A lead stops; An escalation; An unfinished run; A change archived; A lead started by hand writes none, because the rule is only in the launcher; Another tool reads it, the file being plain JSON with no `claude` field).
+- [ ] 1.9 Run `node --test scripts/director.test.mjs` and confirm it fails for the missing script, before any code.
+- [ ] 1.10 Write `layers/director/.claude/team/director.mjs` per design decisions 2 to 7: `launch <change> [<tier>]` and `status`; checks before any write or start; `spawn` with `shell: false`, `detached`, `unref`; `CAP = 15`, `STALL = 60`; the prompt constant (at most 10 lines); the decision 6 order (spend cap, archived, stalled, alive, gone and waiting, gone and unfinished with reason, environment dead); the decision 5 pid check; cost read from the result JSON; no process ended by name or pattern.
+- [ ] 1.11 Run `node --test scripts/director.test.mjs` and confirm it passes; run `npm test` and confirm it passes.
+
+## 2. The installer learns `director` [agent: team-engineer]
+
+Production code: Security reviews this pull request.
+
+- [ ] 2.1 Failing tests first in `scripts/install.test.mjs` and `scripts/installed-tree.test.mjs`: `--layers director` alone and `planning,director` are refused, say `director` requires delivery, and write nothing (scenarios: Director alone; Director without delivery); `planning,delivery,director` succeeds, the manifest lists `director`, `team:check` passes (scenario: Director with planning and delivery); usage text and the "Next" line name the layer.
+- [ ] 2.2 More tests: with `director` the files `.claude/team/director.mjs` and `.claude/skills/team-director/SKILL.md` are written (scenario: The layer is asked for); `planning,delivery` writes the same file list as before (scenario: A plain install); an edited installed `director.mjs` fails `team:check` (scenario: A drifted launcher); a reinstall with `director`, and one without, leave `.claude/director/` alone; the one without removes both files and leaves `.claude/director/` and its contents (scenarios: Dropping the layer; A reinstall). Run them and confirm they fail.
+- [ ] 2.3 Edit `scripts/install.mjs`: add `director` to `LAYER_ORDER`, refuse it unless delivery is asked for, update the usage text and the "Next" line (design 1). No change to `check.mjs` or the manifest format.
+- [ ] 2.4 Run `node --test scripts/install.test.mjs scripts/installed-tree.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass.
+
+## 3. Skill, prompt text, profile lines, README [agent: team-engineer]
+
+Within the owner's yes (decision 4): at most 40 net lines in the layer's skill and launch prompt; 0 in `layers/planning` and `layers/delivery`.
+
+- [ ] 3.1 Write `layers/director/.claude/skills/team-director/SKILL.md`, at most 30 lines: creates the worktree with `git worktree add .claude/worktrees/<change> -b change/<change>`, reads the profile's model for `team-lead` and passes it as the tier, runs `launch` and `status`, says the project's own settings still apply, shows the owner what each row means, and relaunches only on the owner's word.
+- [ ] 3.2 Confirm the launch prompt in `director.mjs` is at most 10 lines (group 1.8 guards it) and count the net lines of the skill and prompt; report the count in the pull request. If above 40, stop for the owner.
+- [ ] 3.3 Edit `docs/process/team-profile.md` Security scope: add `layers/director/.claude/team/director.mjs` to the production list's sentence and add the exception line of design decision 9 after the hard stops.
+- [ ] 3.4 Add a `director` bullet and a short "Adding the director layer" note to `README.md` (requires delivery; opt-in; the launcher's rules in one line).
+- [ ] 3.5 Run `npm test` and `npm run team:check` and confirm they pass; confirm `git diff --stat` shows no change under `layers/planning` or `layers/delivery`.
+
+## 4. The slice: scratch project preparation [agent: team-engineer]
+
+Everything here is in a scratch folder outside this repository, never committed or shipped.
+
+- [ ] 4.1 Create a scratch git project outside this repository with a local bare repository as `origin`, install the team into it with `--layers planning,delivery,director` from this branch, and make one small real change's worktree under `.claude/worktrees/`.
+- [ ] 4.2 Write the throwaway `gh` stand-in on the scratch `PATH`: logs its arguments, answers `pr create`, `pr view` and `pr checks` as passing, and does `pr merge` with `git` against the bare repository; allow `gh pr merge` in the scratch project's settings (design 10).
+- [ ] 4.3 Write a one-page run sheet in the change's notes: the commands to launch, watch `status`, read usage and end at archive, and the JSON fields to record (cost, `permission_denials`, `terminal_reason`), and the comparison of the result's cost with `usage.mjs`'s totals.
+
+## After merge (not a group; a plain line so the gate does not count it as an open box)
+
+The slice is listed in the after-merge file and reported planned and unverified, not passing, until run (scenario: At merge).
+
+Run the slice in the scratch project: the Director launches a lead for the small change, the status view shows its steps, a usage figure is read for its session, and the session is ended at archive. Record the result with its JSON fields in the notes, and compare the recorded cost with the usage reader's totals. [manual: owner]

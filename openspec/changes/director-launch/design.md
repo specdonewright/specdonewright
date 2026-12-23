@@ -1,0 +1,201 @@
+## Context
+
+R41's [findings](../../../docs/planning/2026-12-22-spike-director-launch.md#findings) showed that `claude -p` started
+by a script, with `--session-id`, `--permission-mode dontAsk`, an allow-list and `--max-budget-usd`, runs a lead with no
+window. Its pid can be ended. A refusal shows in the result's `permission_denials`, not in the exit code. Usage is
+keyed by session id. The owner decided (review notes, Owner decisions 1 to 3): a `director` layer that the installer
+offers, and a launcher script with no shell, fixed arguments and checked inputs, named as an exception to the hard stop.
+The launcher joins the production list.
+
+The installer today knows two layers (`LAYER_ORDER` in `scripts/install.mjs`) and one requirement (delivery needs
+planning). Layer files are copied by path. The manifest records whatever layer list was asked for. A reinstall removes
+only files in the old manifest that the new one lacks. `check.mjs` knows no layer names: it hashes the manifest's files
+and fails on unlisted files under `.claude/team/`, `.claude/skills/team-*/`, `.claude/agents/team-*.md` and
+`openspec/schemas/team-driven/`.
+
+## Goals / Non-Goals
+
+**Goals:** one Director session launches a lead per change, shows each change's step, flags a stall, gives each change
+its own cost, and ends a lead at archive only after checking the pid. The layer is opt-in, and a plain install is
+unchanged. The thin slice runs end to end in a scratch project first.
+
+**Non-Goals:** the owner queue, relaying questions, messaging a running lead (R43); provisional answers (R44); cost
+history and budgets (R45); `--bg`, `claude logs` and `claude stop`; a launcher for Copilot (R36); Windows and macOS
+kill support (see decision 5).
+
+## Decisions
+
+1. **One change, not two.** The installer work is about six lines in `install.mjs`: `director` is added to `LAYER_ORDER`,
+   it is refused unless delivery is also asked for, and the usage text and the "Next" line change. `check.mjs` and the
+   manifest format need no change (decision 2). A `director-layer` change of its own would cost a whole cycle
+   (proposal, specs, test plan, tasks, archive and retro) for a layer holding only a placeholder that nobody would
+   install. Security's separate look is kept anyway, because the installer is its own task group and pull request.
+   *Rejected:* Product's split (entry 19). Its stated fallback ("if the installer change is tiny") applies.
+
+2. **Where each piece lives** (the layer is laid out at its install paths, like the others):
+   - `layers/director/.claude/team/director.mjs`: the one script. It has two commands, `launch <change> [<tier>]` and
+     `status`. It is production code.
+   - `layers/director/.claude/skills/team-director/SKILL.md`: the Director's skill, run as the main session (`/team-director`).
+   - The check walks both paths, so drift in an installed copy fails `team:check` with no change to `check.mjs`.
+   - Runtime data goes in `<root>/.claude/director/`, which no manifest lists and the check does not walk:
+     `runs/<change>.json` (the launcher's log), `results/<session-id>.json` (the run's stdout) and `.err`,
+     and `status/<change>.json` (written by the lead). On first use the script writes `.claude/director/.gitignore`
+     holding `*`, so git ignores the folder and nothing needs adding to the project's own `.gitignore`. A reinstall,
+     with or without `director`, leaves this folder alone.
+   - *Rejected:* a `team-director` agent file. The Director is the main session the owner talks to, like `team-lead`,
+     which has no agent either, so an agent nobody calls would only add lines. Also rejected: runtime data under
+     `.claude/team/`, because the check would fail on it; and data in the worktree, because it is deleted after merge,
+     and the launcher's log must outlive it.
+   - `<root>` is three folders up from the script, as `check.mjs` finds it. The worktree root is
+     `<root>/.claude/worktrees/`, Claude Code's own default. The skill creates the worktree with
+     `git worktree add .claude/worktrees/<change> -b change/<change>` before launching.
+
+3. **Launcher inputs, all checked before anything is written or started:**
+   - change name: must match `^[a-z0-9][a-z0-9-]{0,62}$`. `realpath(<root>/.claude/worktrees/<change>)` must be a
+     folder whose parent's realpath is the worktree root's realpath, which refuses a symlink pointing out of the root.
+     It must hold a `.git` file, which marks a worktree.
+   - tier: one of the constants `haiku`, `sonnet` or `opus`; the default is `sonnet`. The skill reads the profile's model
+     for `team-lead` and passes it. The script does not parse the profile.
+   - session id: `crypto.randomUUID()`, generated inside the script and never taken as input.
+   - refused if `runs/<change>.json` names a session whose process is still alive (the decision 5 check), so a change
+     never has two live leads.
+
+   **Fixed arguments:** `spawn('claude', [...], { cwd: worktree, shell: false, detached: true, stdio: ['ignore', result
+   fd, err fd] })`, then `unref()`, so the lead outlives the launcher. The arguments are `-p <prompt>`,
+   `--model <tier>`, `--session-id <uuid>`, `--max-budget-usd <CAP>`, `--output-format json`,
+   `--permission-mode dontAsk`, `--allowedTools <ALLOW>` and `--add-dir <root>/.claude/director/status`. The prompt is a
+   constant template. Only the checked change name, the session id and the status path go into it. Each launch appends
+   `{ session, pid, tier, cap, started }` to `runs/<change>.json`. A relaunch, after the owner answers an escalation,
+   gets a new session, and the change's cost is the sum over its sessions.
+   - **One allow-list per launched session, not per role** (entry 22). Only `team-lead` is launched, and every agent it
+     calls is bound by the same session rules. `ALLOW` is a constant floor: `Read Edit Write Glob Grep Skill Agent` plus
+     single commands `Bash(git status:*)`, `git diff`, `git log`, `git show`, `git add`, `git commit`, `git switch`,
+     `git branch`, `git merge`, `git push`, `git worktree`, `git rev-parse`, `gh pr create`, `gh pr view`,
+     `gh pr checks`, `npm test`, `npm run team:check`, `npm run team:gate`, `openspec`, and
+     `node .claude/skills/team-usage/usage.mjs`. The project's own Claude Code settings still apply in `dontAsk`, so a
+     project that lets its lead merge (this repository allows `gh pr merge` in `settings.local.json`) keeps that
+     choice. The launcher carries no project policy. *Rejected:* a broad `Bash` rule, because one-command rules are what
+     made refusals visible in the spike.
+   - **Spend cap `CAP = 15`** (USD, per launch). No whole-change cost has been recorded here: every archived change says
+     "Usage: missing". A spike step cost under $0.10, and a change runs about fifteen agent calls on Sonnet. $15 is meant
+     to stop a runaway, not to budget a change. The slice records the real figure, and changing the cap is one line.
+     *Rejected:* a cap taken as input, because it would be one more input to check, and R45 owns budgets.
+
+4. **The status-file rule is in the launch prompt** (proposal; entry 18). The prompt, at most 10 lines, tells the lead:
+   you are `team-lead` for `<change>`, started with no window, and no one answers prompts; run the change from where its
+   notes stand; your session id is `<uuid>`, which you use for the usage record at archive; one shell command per call,
+   never chained; rewrite `<status path>` as JSON `{change, step, waiting_on, state, reason}` at each phase-flow step,
+   each task group and each stop. `state` is `running`; `waiting` (an escalation or checkpoint, written in the notes as
+   the process says, before ending); `unfinished` (with the reason, as Honest results says); or `archived` (after the
+   archive merge).
+   - **"Last moved" is the status file's modification time,** not a field. A headless lead has no clock (there is no
+     `date` in the list), so a time it wrote could be wrong. Before the first write, it is the launch time.
+   - The file is plain JSON with nothing Claude-specific in it, so Copilot's lead can write it later (R36).
+
+5. **The pid-session check before any kill.** The check reads `/proc/<pid>/cmdline` and splits it on NUL. The process is
+   "ours" only if the arguments hold `--session-id` followed by the recorded uuid. With no shell, the recorded pid is
+   `claude`'s own process. When it is ours, the script sends SIGTERM to that pid alone and writes `ended` into the run
+   record. When it is not ours or is gone, the script prints "already ended" and kills nothing. With no `/proc` (macOS,
+   Windows), it prints "cannot check this process here; nothing ended" and never kills unchecked. The check is an exported function
+   taking the proc folder as a parameter (default `/proc`, never from the command line or environment), run only
+   when the file is the entry point, so a test can pass a missing folder. The same check
+   answers "is it alive" in `status`. No process is ever ended by name or pattern (Shared machine).
+
+6. **`status` shows each change as one row** (change, step, waiting on, last moved, state, cost). The state comes from
+   the status file, whether the process is alive, and the result JSON, in this order:
+   - result present and `terminal_reason` (or `subtype`) names the budget: **unfinished: spend cap**, not stalled;
+   - status `archived`: the end of decision 5 runs, then **archived, ended** or **archived, already ended**;
+   - process alive and last moved more than `STALL = 60` minutes ago: **stalled** (crashed in a loop, or stuck);
+   - process alive: the status file's state (running or waiting);
+   - process gone, status not archived, and status `waiting`: **waiting** and what it waits on (a lead writes `waiting`
+     and then ends, so a gone process is expected; it is not dead);
+   - process gone, status not archived, and status `unfinished` with a reason written: **unfinished** and the reason;
+   - process gone, status not archived, anything else (`running`, no file, or no reason): **unfinished, environment
+     dead** (R29's case: it stopped without saying why).
+
+   A permission prompt cannot hang the lead, because `dontAsk` refuses instead. Refusals are counted from
+   `permission_denials` and shown, even after exit 0. Ending at archive happens inside `status`, because the rule then
+   lives in tested code rather than in an agent's judgement. *Rejected:* a separate `end` command, which an agent could
+   call on a live change. Also rejected: stalls judged from the transcript's growth, because the status file is the only
+   contract (Q4).
+
+7. **Usage reader: the result JSON, not transcripts.** `status` shows `total_cost_usd` and the token totals from
+   `results/<session>.json`, summed over the change's sessions. With no result (still running, or ended by a kill), it
+   prints the session id and the command to run in the worktree, `node .claude/skills/team-usage/usage.mjs <id>`.
+   The launched lead records its own usage line at archive with that same id, because its cwd is the worktree and
+   `team-usage` finds the transcript there. That is what ends "Usage: missing". *Rejected:* copying `usage.mjs`'s
+   transcript parsing, which would give one fact two homes; importing it, because it is a CLI that exits; and spawning
+   it, which is one more process started with input arguments, outside the exception. `session-usage` is unchanged.
+
+8. **The stand-in `claude` for tests** is `scripts/fixtures/director/claude`, an executable Node script placed first on
+   `PATH` by the tests. It writes its argv and cwd to a log file. An environment variable picks its behaviour: print a
+   result JSON and exit; print a budget-stop result; write a status file; or sleep until killed. No test starts a real
+   `claude`, needs a login or uses the network.
+
+9. **Profile lines** (this repository's `docs/process/team-profile.md`, Security scope):
+   - production list: add `layers/director/.claude/team/director.mjs` to the list's sentence.
+   - add after the hard stops: "**Exception (owner, 2026-12-23):** `layers/director/.claude/team/director.mjs` may start
+     `claude` with no shell, from fixed arguments whose only inputs are a change name that matches a fixed pattern and
+     names an existing worktree, a model tier from a fixed list, and a generated session id. It ends a process only by
+     its recorded pid, after checking that the pid is still that session. Security reviews every change to it."
+
+10. **The slice's stand-in for GitHub.** The real run is manual and owner-approved, in a scratch project, with no real
+    remote (entry 23). `origin` is a local bare repository in the scratch folder, and `gh` is a throwaway stand-in on
+    the scratch `PATH`. It logs its arguments, answers `pr create`, `pr view` and `pr checks` as passing, and does
+    `pr merge` with `git` against the bare repository. It is never shipped or committed. The scratch profile allows
+    `gh pr merge`. The run is recorded at merge as planned and unverified unless the owner runs it first; the result
+    goes in the notes with its JSON fields (Honest results). *Rejected:* a throwaway GitHub repository, because the
+    proposal rules out real remotes.
+
+11. **Lines per file (step 11; principle 9).** Counted in the shared layers' core files, which every installed team reads:
+    **0 added, 0 cut.** `layers/planning` and `layers/delivery` are untouched, and so is the core README's "Layers" line;
+    the layer describes itself in its own skill. **The new layer is counted in full:** every line of
+    `team-director/SKILL.md` (at most 30) and the launch prompt inside `director.mjs` (at most 10, since every launched
+    lead reads it) are added lines. The rest of `director.mjs` is code and is not counted, as with `gate.mjs`. That makes
+    **at most +40 net**, over 10, so the owner's yes is needed (entry 25). Only projects that install `director` read
+    these lines, and only in Director runs. That is why the count is reported apart from the shared layers, but the rule
+    is not read down. Not counted: `install.mjs` (about +6, code), the profile (+1 line, +1 path) and `README.md` (a
+    `director` bullet and a short "Adding the director layer" note; these are project docs).
+
+12. **Tests** (`node:test`, beside the code; `scripts/director.test.mjs` and additions to `install.test.mjs` and
+    `installed-tree.test.mjs`):
+    - launch refuses `../x`, `A`, `a b`, `-rf`, a name with no worktree, a symlinked worktree pointing outside the root,
+      a bad tier, and a change already live. Each refusal leaves the stand-in's log empty and writes no run file.
+    - launch passes exactly the fixed argument list (the prompt arrives as one argument; the session id is a UUID; the
+      cap, mode, allow-list and add-dir are the constants), with cwd the worktree. It records the pid and session and
+      writes `.claude/director/.gitignore`.
+    - status shows running, waiting, stalled (mtime set back with `utimesSync`), unfinished: spend cap, unfinished:
+      environment dead, refusals counted from `permission_denials` with exit 0, and cost summed over two sessions.
+    - kill check (Linux; reported as skipped elsewhere, never as passed): archived with a live stand-in ends it; archived
+      with the recorded pid swapped for an unrelated `sleep` that the test started leaves that process alive and says
+      "already ended"; a gone pid says "already ended".
+    - installer: `--layers director` alone and `planning,director` are refused. `planning,delivery,director` installs
+      both director files, the manifest lists `director`, and `team:check` passes. `planning,delivery` writes the same
+      file list as before. A reinstall without `director` removes its files and leaves `.claude/director/` alone.
+    - the prompt holds the status-file rule and the one-command rule. This is a guard on the text, not a test of
+      behaviour; the slice is the test of behaviour.
+
+**Suggested task order** (tasks mode decides): `director.mjs` and its tests (Security); the installer learning
+`director` (Security); skill, profile lines and README, after the owner's yes on the count; then the slice.
+
+## Risks / Trade-offs
+
+- [A project's own settings may allow broad commands, which then run with no human] → this is the project's choice, the
+  same as an interactive auto-allow. The launcher adds no rule beyond its list, and the skill says so. Security reads it.
+- [`--max-budget-usd` may not count subagents' spend] → the slice compares the result's cost with `team-usage`'s totals.
+  If they differ, the cap's meaning is noted, and R45 takes it up.
+- [Stall at 60 minutes: a long build group can be flagged early, or a hang flagged late] → it is one constant, and the
+  slice records step lengths.
+- [Kill and liveness work only on Linux] → elsewhere the script refuses and says so; it never ends a process it cannot
+  check.
+- [A real lead may not drive a whole step headless (nested worktrees, missing commands)] → that is the slice's question.
+  A refusal shows in the result, and the list is widened by one command per finding.
+
+## Migration Plan
+
+Opt-in. A plain reinstall writes the same files as today. `--layers planning,delivery,director` adds two files, and a
+reinstall without `director` removes them, leaving `.claude/director/` data in place. Rollback is that reinstall.
+
+## Open Questions
+
+Entry 25, in the review notes: the owner's yes for at most +40 net lines in the new layer's text (principle 9).
