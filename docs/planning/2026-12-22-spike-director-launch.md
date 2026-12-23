@@ -4,7 +4,10 @@ Branch `spike/r41-director`. Source: ROADMAP R41 (M5), `docs/ideas/director-role
 riskiest questions in `2026-12-22-place-director-visionary.md`. Findings go in this doc under "Findings"; nothing else
 merges.
 
-Not yet approved.
+Approved by the owner, 2026-12-22, with three decisions: the run launches the sessions itself (a Claude session starting
+another is what the Director must do), and the owner approves each launch command at its permission prompt; each
+launched session is capped at `--max-budget-usd 1`; and skipping all permission checks is allowed in the scratch
+project only, as a comparison run in step D.
 
 ## Questions and what counts as yes or no
 
@@ -49,13 +52,14 @@ its output as evidence.
 - No credentials: no tokens put in files, prompts or settings, and no `gh` against a real repository. For `gh`, use
   `gh --version` or `gh auth status` read-only, or a stand-in script named `gh` on the scratch `PATH` that logs its
   arguments. Any real login the run finds is not to be used, copied or printed.
-- Never use `--dangerously-skip-permissions` or `--allow-dangerously-skip-permissions`. Nothing outside the scratch
-  folder is written, and the profile's hard stops hold (nothing but `git` or a shell, with arguments from input;
+- Skipping all permission checks (`--dangerously-skip-permissions`) is used once only, in the scratch project, as step
+  D's comparison run (owner decision); never in this repository, and never proposed as R42's default without the
+  owner. Nothing outside the scratch folder is written, and the profile's hard stops hold (nothing but `git` or a shell, with arguments from input;
   nothing sent outside the project).
 - Nothing merged but this doc. No edits to core code, layers or installed files in this repository.
 - Kill by recorded pid only, never by pattern (no `pkill`, `killall`, or `pgrep` into `kill`). Record each pid at
   launch (`$!`), and stop it with `kill <pid>` or `claude stop <id>`.
-- Set `--max-budget-usd` low on every launched session, and keep each lead step to one tiny task.
+- Set `--max-budget-usd 1` on every launched session, and keep each lead step to one tiny task.
 - The brief and findings name no project of the owner's.
 
 ## What the run does itself, and what needs the owner
@@ -63,9 +67,10 @@ its output as evidence.
 The run (one role, on this branch) can do: read `claude --help` and the docs, build the scratch project, write the
 launch script, and read transcripts and usage on disk.
 
-The owner is needed because the run must not start `claude -p` sessions itself (they spend the owner's plan and
-permissions). The owner runs these, in one sitting, in the scratch folder the run prepares, and reports as plain text.
-Say "not seen" if something does not appear; do not guess.
+By the owner's decision the run also starts the `claude -p` sessions, with `launch.sh`, in the scratch folder. The
+owner approves each launch command at its permission prompt; that is their only manual step. Where the steps below say
+"the owner runs", the run does it, and records what it saw as plain text. Say "not seen" if something does not appear;
+do not guess.
 
 **A. Setup.** The run writes `scratch/launch.sh` (outside the repository, in a temp folder it names) and a one-page
 `RUN.txt`. The owner reads both and says go.
@@ -75,7 +80,7 @@ the scratch commit exists (`git log -1`).
 **C. Q1, end by pid.** The owner runs `launch.sh long` (a prompt that keeps the lead busy), then `launch.sh stop`,
 which kills the recorded pid only. Report whether the process is gone and the worktree readable.
 **D. Q2.** The owner runs `launch.sh perm` three times: with the allow-list that should work, with one command outside
-it, and with no allow-list. Report per run: completed, refused, hung (say after how long, then stop it by pid), and
+it, with no allow-list, and once with all permission checks skipped (scratch project only, for comparison). Report per run: completed, refused, hung (say after how long, then stop it by pid), and
 the exact text of any denial. No `gh` against a real repository.
 **E. Q3.** The owner runs `launch.sh usage`, and reports the file path and fields the record has (session id,
 model, input and output tokens) and whether two sessions in the same folder show apart.
@@ -95,7 +100,7 @@ transcript so far, or `claude logs`) and whether the session was disturbed.
 ## Token budget
 
 About 150k (the profile's spike figure) for the run's own work (reading, the script, findings). The launched sessions
-are on top, and each is capped by `--max-budget-usd` (the owner sets the figure). Record the cost with `team-usage`;
+are on top, and each is capped by `--max-budget-usd 1` (owner decision). Record the cost with `team-usage`;
 going over stops nothing.
 
 ## Findings
