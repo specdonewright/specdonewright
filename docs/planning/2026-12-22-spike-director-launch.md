@@ -188,3 +188,30 @@ far under the $1 cap. The run's own work was within the 150k budget.
   running lead, a lead running a whole delivery step.
 - The scratch project's transcripts remain under `~/.claude/projects/` (outside the scratch folder, written by Claude
   Code itself); the owner may delete that folder.
+
+## Product's proposed roadmap edits
+
+The owner decides; ROADMAP.md and the idea doc are not edited here.
+
+- R41: mark done (all four questions answered yes; Q2 yes with limits).
+- R42 row: change the text. Start with "a real small change in a scratch project first", then the launch (a known
+  session id, a recorded pid), per-role allow-lists of single commands, and usage read per session id from the launcher's
+  change-to-id log. Keep the blockers (R30, R29).
+- Untested `--bg` / `claude logs` and `--permission-prompts none`: wait for need; plain `-p` met every test.
+- Messaging a running lead: wait; it is R43's need (word-for-word relay), so a short spike at the start of R43, not a new row.
+- A lead running a whole delivery step: fold into R42 as its first slice (the scratch-project real change above).
+- "Open for the owner", permission skips: close that half. Managed policy disables skipping here and `dontAsk` with an
+  allow-list works. Keep the `director` layer installer question open.
+- Next ready: R16 (owner's M3 exit run), then R36; R30 then R29 are the path to R42.
+
+## Owner decisions
+
+- 2026-12-22: Product's proposed roadmap edits approved as written ("Approve all").
+- 2026-12-22: Next: R30, then R29, then R42, ahead of R16 and R36: "Recommended and don't wait for me. I'm going to
+  bed." The lead runs them unattended, stopping only where the profile says the owner must.
+
+## Usage
+
+Brief: Architect, Sonnet, 23.5k tokens, 32 s. Run: Architect, Sonnet, 39.9k tokens, 207 s; launched sessions about $0.59
+(eight finished runs, from their JSON results). Product's proposed edits: Sonnet, 16.4k tokens, 11 s. Main session not
+captured (it runs in another project's session folder).
