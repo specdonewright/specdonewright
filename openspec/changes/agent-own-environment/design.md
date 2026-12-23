@@ -19,7 +19,7 @@ checks (it reuses that section's long-run limit). Skills point to it and do not 
 Rejected: the rule in each skill (three copies drift); the README (planning layer installs it without delivery, and the
 rule is delivery behaviour); a new file (the installer's file list would change, an owner trigger).
 
-Wording, close to final (about 100 words per paragraph limit, wrapped at 120):
+Wording, close to final (wrapped at 120; the section is held to 5 body lines in apply):
 
 > ## Shared machine
 >
