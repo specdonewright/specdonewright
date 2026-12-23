@@ -244,6 +244,14 @@ Design rework after slice run 1, round 10 (Architect):
     `reset`, `clean`, `gh pr merge`. One sentence in the prompt line, still 10 lines. Within the owner's decisions (no
     new input, no permission skip). Security to weigh, not fixed here: prefix rules also admit `push --force` and
     `branch -D`; a deny rule would be a new argument.
+48. **[Group 6 reviews, round 13, PR #44; the lead records them]** Engineer: no blockers or high; only `ALLOW` and one
+    prompt line changed; the new tests check the five rules and the excluded ones; the design's re-wrapped `ALLOW`
+    line was over 120 characters (the lead re-wrapped it). Security: the five new rules, no critical or high.
+    **High, on the existing `Bash(git push:*)` (group 1):** a misled headless lead could run `git push --force`,
+    `-f`, `origin +main` or `origin :main` and overwrite or delete a remote branch. Fix: a fixed deny list passed with
+    `--disallowedTools` (constants, no new input; deny wins over allow and project settings), patterns tested on a
+    launched session first; branch protection on the remote stays the real bound. Owner decision 6. Triage: **fix in
+    this change**, group 7, before slice run 4.
 
 ## Lead notes
 
@@ -347,4 +355,7 @@ Design rework after slice run 1, round 10 (Architect):
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 12
+6. (2026-12-23, entry 48) Yes to a fixed deny list passed with `--disallowedTools`, added before slice run 4: one more
+   fixed argument in the launcher, which narrows what a lead may run.
+
+Rounds: 13

@@ -72,7 +72,8 @@ kill support (see decision 5).
      calls is bound by the same session rules. `ALLOW` is a constant floor: `Read Edit Write Glob Grep Skill Agent` plus
      single commands `Bash(git status:*)`, `git diff`, `git log`, `git show`, `git add`, `git commit`, `git switch`,
      `git branch`, `git merge`, `git push`, `git worktree`, `git rev-parse`, `git checkout -b`, `git fetch`,
-     `git pull --ff-only`, `git mv`, `git rm`, `gh pr create`, `gh pr view`, `gh pr checks`, `npm test`, `npm run team:check`, `npm run team:gate`, `openspec`, and
+     `git pull --ff-only`, `git mv`, `git rm`, `gh pr create`, `gh pr view`, `gh pr checks`, `npm test`,
+     `npm run team:check`, `npm run team:gate`, `openspec`, and
      `node .claude/skills/team-usage/usage.mjs`. The project's own Claude Code settings still apply in `dontAsk`, so a
      project that lets its lead merge (this repository allows `gh pr merge` in `settings.local.json`) keeps that
      choice. The launcher carries no project policy. *Rejected:* a broad `Bash` rule, because one-command rules are what
