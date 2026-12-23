@@ -61,7 +61,17 @@ Production code: Security reviews this pull request (`ALLOW` changes; inputs, mo
 - [x] 6.2 Edit `layers/director/.claude/team/director.mjs`: the five rules in `ALLOW`, and the sentence added to the one-command prompt line (no new line). Nothing else.
 - [x] 6.3 Update the spec's allow-list wording and test-plan row only if they name the list; run `node --test scripts/director.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass; confirm `git diff --stat` shows no change under `layers/planning`, `layers/delivery` or the skill.
 
-Slice run 4, after group 6 merges: relaunch and record the result as in Slice run 1 [manual: owner].
+
+## 7. Deny list for pushes (Security round 14, entry 48) [agent: team-engineer]
+
+Production code: Security reviews this pull request (one more fixed argument; owner decision 6). Design "Fix after slice run 3, Security". Inputs, `ALLOW`, mode and cap unchanged.
+
+- [ ] 7.1 Failing tests first in `scripts/director.test.mjs`: the argument list carries `--disallowedTools` after `--allowedTools <ALLOW>` and before `--add-dir`, followed by exactly the seven `DENY` rules each as its own element (no element holds a space-joined pair of rules); update the exact-argument-list test; the stand-in records the argument list so the test reads it from the log; the source holds no `.join(' ')` of `DENY`. Run them and confirm they fail.
+- [ ] 7.2 Edit `layers/director/.claude/team/director.mjs`: the `DENY` array (the seven rules in the design) and the `--disallowedTools` arguments spread into `argv`. Nothing else.
+- [ ] 7.3 Add the one skill line telling the owner to confirm branch protection is on for the default branch (design, colon form (b)); keep the skill within the 40 net lines. Update the spec's fixed-argument wording ("the allow-list, and the deny list") and the `test-plan.md` row "What a launch passes". Run `node --test scripts/director.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass.
+- [ ] 7.4 Before slice run 4, the lead repeats one deny check through the launcher's own argument list (not a hand-built command): `git push --force` refused and plain `git push` allowed [manual: owner].
+
+Slice run 4, after group 7 merges: relaunch and record the result as in Slice run 1 [manual: owner].
 
 ## After merge (not a group; a plain line so the gate does not count it as an open box)
 

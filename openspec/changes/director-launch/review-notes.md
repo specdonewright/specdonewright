@@ -252,6 +252,13 @@ Design rework after slice run 1, round 10 (Architect):
     `--disallowedTools` (constants, no new input; deny wins over allow and project settings), patterns tested on a
     launched session first; branch protection on the remote stays the real bound. Owner decision 6. Triage: **fix in
     this change**, group 7, before slice run 4.
+49. **[Architect, design revise, round 14; triage: Engineer, group 7; in scope]** Entry 48's design. Deny list: the
+    experiment's seven rules, one argument each. `branch -D` and `branch -f` **not added** (local, disposable worktree,
+    reflog, untried patterns; reconsider if a run loses work). Colon form: (a) narrowing the push rule **cannot be done**
+    (a prefix admits extra arguments such as ` :main`); **(b) recommended**: known risk bounded by branch protection, one
+    skill line for the owner to confirm it. Same bound covers `origin <branch>:main`, `--mirror` and `--prune`
+    (untried). **[assumed]** the owner's yes to (b): it adds no lead permission and is one skill line, so not escalated;
+    say so if you want the choice put to the owner. Nothing escalated.
 
 ## Lead notes
 
@@ -369,4 +376,4 @@ Design rework after slice run 1, round 10 (Architect):
 6. (2026-12-23, entry 48) Yes to a fixed deny list passed with `--disallowedTools`, added before slice run 4: one more
    fixed argument in the launcher, which narrows what a lead may run.
 
-Rounds: 13
+Rounds: 14
