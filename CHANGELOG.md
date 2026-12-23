@@ -3,12 +3,13 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
-## Unreleased
+## v0.1.7
 
 - **Director layer (R42):** a new opt-in layer, `--layers planning,delivery,director` (refused without delivery; a plain
   install writes the same files as before). It adds `.claude/team/director.mjs` and the `team-director` skill (40 net
   lines of skill and launch prompt, with the owner's yes; none in planning or delivery). The launcher starts a
-  `team-lead` for a change with `claude -p`, no shell and no window, in the change's worktree, from fixed arguments:
+  `team-lead` for a change with no shell, headless (`claude -p`; `manual` opens a window), in the change's worktree,
+  from fixed arguments:
   a change name that must match a fixed pattern and name an existing worktree, a model tier, a permission mode
   (`default`: a fixed allow-list of single commands and a deny list for forced and delete pushes; `allow-all`: any
   command but the deny list; `manual`: a visible window, the owner answers prompts, no cap), a generated session id,
