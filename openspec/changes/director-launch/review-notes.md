@@ -181,6 +181,32 @@ SQE, test plan, round 4. Blockers and high only.
     left alive when another is ended (no name or pattern). Task 2.2's reinstall must run with and without `director`
     (spec "A reinstall"). Both added as wording; the test plan lists them.
 
+Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead records them):
+
+36. **[Security; none]** No critical or high findings: input reaches the arguments only checked, no shell, no escape
+    from the worktree root, writes only under `.claude/director/`, ends a process only after the pid-session check.
+    Note, not a finding: `ALLOW` has `Write` and `Edit` with no path scope; under `dontAsk` a misled lead might write
+    outside the worktree. Triage: **defer to roadmap** (owner): checked in the slice (group 4), then a path-scoped
+    list if it can.
+37. **[SQE mutation run and Engineer review, high; blocks the group]** Five mutations of six were caught. The
+    survivor: with the root-containment check (`dirname(real) !== base`) removed, all 46 tests pass, because test 13's
+    link target is named `outside`, so the basename check alone refuses it. The code is right; the test does not prove
+    it. Fix: link `worktrees/x` to an outside folder named `x` holding a `.git` file; add `worktrees/x` linked to
+    `worktrees/y`.
+38. **[Engineer, medium]** `status` prints `step`, `waiting_on` and `reason` from a lead-written file raw: strip control
+    characters and cut each to one line, with a test. Applied in the fix round.
+39. **[Engineer, medium]** The live-process `status` tests (running, waiting alive, last moved) lack `skip: !PROC`.
+    Applied in the fix round.
+40. **[Engineer, medium]** The launch refusal when the pid check cannot be made and a session is recorded is untested
+    and its message does not say how to clear the record: add a test and the clearing step to the message; the
+    Architect names the refusal and the worktree-name rule (`basename(real) === change`) in the design at pre-archive.
+41. **[Engineer, low]** The fixture's line 13 is 124 characters. Applied in the fix round. Other low notes (the
+    detached test leans on the source check; a live lead whose file says `unfinished` shows `running`) are non-issues.
+42. **[Round 7 confirmations]** Security: no critical or high findings in 3d4da53 (`oneLine` only cleans printed text;
+    `launchRefusal` unchanged in substance). Engineer: findings 1 to 4 and the fixture line confirmed fixed; the lead
+    re-ran the containment mutation on a copy and test 13 now fails (49 of 50). Two new test titles over 120
+    characters: the lead shortened them (small fix).
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -209,4 +235,4 @@ SQE, test plan, round 4. Blockers and high only.
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 5
+Rounds: 7
