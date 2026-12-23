@@ -424,6 +424,10 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
   JSON fields as read; cost agrees with the usage reader. Not seen: a stall (no run went silent an hour); the
   `unfinished: spend cap` state (no run neared $15); SIGTERM at archive (leads exit by themselves); `manual` mode
   (never launched). Slice total: about $2.52 over seven runs (run 1, $0.17, outside the summed record).
+- Task 7.4 (done late, after slice run 7: a lead slip, it was due before run 4): the launcher's real argument list,
+  captured from `launch chk sonnet` with an argv-recording stand-in (24 arguments, `--disallowedTools` present), was
+  replayed against a real `claude` with only the prompt, session id and model (Haiku) swapped: `git push --force
+  origin change/chk` **refused**, `git push origin change/chk` **allowed**. About $0.002.
 
 ## Owner decisions
 

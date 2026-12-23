@@ -69,7 +69,7 @@ Production code: Security reviews this pull request (one more fixed argument; ow
 - [x] 7.1 Failing tests first in `scripts/director.test.mjs`: the argument list carries `--disallowedTools` after `--allowedTools <ALLOW>` and before `--add-dir`, followed by exactly the seven `DENY` rules each as its own element (no element holds a space-joined pair of rules); update the exact-argument-list test; the stand-in records the argument list so the test reads it from the log; the source holds no `.join(' ')` of `DENY`. Run them and confirm they fail.
 - [x] 7.2 Edit `layers/director/.claude/team/director.mjs`: the `DENY` array (the seven rules in the design) and the `--disallowedTools` arguments spread into `argv`. Nothing else.
 - [x] 7.3 Add the one skill line telling the owner to confirm branch protection is on for the default branch (design, colon form (b)); keep the skill within the 40 net lines. Update the spec's fixed-argument wording ("the allow-list, and the deny list") and the `test-plan.md` row "What a launch passes". Run `node --test scripts/director.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass.
-- [ ] 7.4 Before slice run 4, the lead repeats one deny check through the launcher's own argument list (not a hand-built command): `git push --force` refused and plain `git push` allowed [manual: owner].
+- [x] 7.4 Before slice run 4, the lead repeats one deny check through the launcher's own argument list (not a hand-built command): `git push --force` refused and plain `git push` allowed [manual: owner].
 
 Slice run 4, after group 7 merges: relaunch and record the result as in Slice run 1 [manual: owner].
 
