@@ -13,6 +13,7 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | 6 | Product | proposal | Does the Director's launcher in R42 need more than "kill by recorded pid only"? | non-issue | The spike ([2026-12-22-spike-director-launch.md](../../../docs/planning/2026-12-22-spike-director-launch.md)) already uses recorded pid and `claude stop`; this rule matches it. |
 | 7 | Architect | proposal | Review round 1, blockers and high only: none found. The proposal is one change, needs no script, schema or installer change (verified in design), and its staged check is already covered by Slow checks and Manual steps. | non-issue | No blocker or high finding; design written. |
 | 8 | Architect | specs | Review round 2, blockers and high only: none found. Specs are testable, describe behaviour, and match design decisions 1 to 4 (one Shared machine section, pointers in engineer and lead skills, staged check after merge). | non-issue | No blocker or high finding; tasks written. |
+| 9 | SQE | tasks | Round 3, medium: design decision 3 merges "Never take over..." into the first sentence to fit 5 body lines, which may drop the phrases `data folder` and `real data` that task 1.2 asserts for scenario "A test that writes data". Engineer must keep one of each in the final wording or the test is adjusted to the merged phrase. | assumed | Test plan notes it; no task change. Not a blocker. |
 
 ## Lead notes
 
@@ -31,4 +32,4 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 (None yet.)
 
-Rounds: 2
+Rounds: 3
