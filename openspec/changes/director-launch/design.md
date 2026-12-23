@@ -96,7 +96,9 @@ kill support (see decision 5).
    "ours" only if the arguments hold `--session-id` followed by the recorded uuid. With no shell, the recorded pid is
    `claude`'s own process. When it is ours, the script sends SIGTERM to that pid alone and writes `ended` into the run
    record. When it is not ours or is gone, the script prints "already ended" and kills nothing. With no `/proc` (macOS,
-   Windows), it prints "cannot check this process here; nothing ended" and never kills unchecked. The same check
+   Windows), it prints "cannot check this process here; nothing ended" and never kills unchecked. The check is an exported function
+   taking the proc folder as a parameter (default `/proc`, never from the command line or environment), run only
+   when the file is the entry point, so a test can pass a missing folder. The same check
    answers "is it alive" in `status`. No process is ever ended by name or pattern (Shared machine).
 
 6. **`status` shows each change as one row** (change, step, waiting on, last moved, state, cost). The state comes from

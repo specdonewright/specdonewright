@@ -168,11 +168,13 @@ SQE, test plan, round 4. Blockers and high only.
     fixture. (b) The script finds `<root>` three folders up from itself: run from `layers/director/`, its runtime data
     would land inside the shipped layer. Tests must copy the script into a temp root's `.claude/team/` and run that
     copy. Task 1.2 now says both.
-34. **[high; open: Architect and Security to settle, not the owner]** "A machine with no process table" cannot be shown
+34. **[high; settled: Architect, accepted, applied]** "A machine with no process table" cannot be shown
     on Linux unless the check can be pointed at a missing `/proc`. A flag or environment variable would be a new input
     to a security-reviewed script. Suggest: `director.mjs` exports its check as a function with the proc folder as a
     parameter (a default of `/proc`, never read from the command line or the environment), run only when the file is
     the entry point, and the test imports it. Without this the scenario is unverified here. Task 1.7 is waiting on it.
+    Resolution: accepted as suggested. Decision 5 and task 1.7 now say it; the proc folder is a function parameter
+    only, so the script gains no flag or environment input.
 35. **[high; triaged: Engineer, task 1.7 and 2.2 wording, applied]** Task 1.7 covers three kill cases; "nothing is ended
     unless the cmdline holds the recorded session" also needs: another live stand-in with a different session id (so
     the uuid is compared, not the program), the uuid present but not after `--session-id`, and an unrecorded stand-in
@@ -207,4 +209,4 @@ SQE, test plan, round 4. Blockers and high only.
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 4
+Rounds: 5
