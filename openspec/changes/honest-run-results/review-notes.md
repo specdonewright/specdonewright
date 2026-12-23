@@ -15,6 +15,8 @@
   point to it; the Architect's design checks it, and asks the owner if not.
 - Is the staged owner check a blocker for merge? **non-issue** - it is `[manual: owner]` after merge, unverified until
   run, as R30's is.
+- Architect, review round 1 (blockers and high only): **none**. The proposal is clear, in scope, and needs no script, schema or installer change. Medium points noted in the design: pin "same kind" (done, Decision 1); the lead-only check does not cover an agent's own report (Risks).
+- Architect: does the 10-net-line limit fit? **resolved** - design Decision 3: +8, +1, +1 = +10, not over.
 
 ## Lead notes
 
@@ -27,4 +29,4 @@
 
 ## Owner decisions
 
-Rounds: 0
+Rounds: 1
