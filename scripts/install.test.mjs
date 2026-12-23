@@ -1191,3 +1191,85 @@ test('An OpenSpec older than the range is still told how to upgrade', () => {
   assert.match(r.out, /is outside \^1\.3\.0/);
   assert.match(r.out, /npm i -D @fission-ai\/openspec@\^1\.3\.0/);
 });
+
+// ---- the director layer (director-launch) ----
+
+const DIRECTOR_FILES = ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md'];
+const directorClone = () => {
+  const clone = makeClone();
+  commitChange(clone, {
+    'layers/director/.claude/team/director.mjs': '// director v1\n',
+    'layers/director/.claude/skills/team-director/SKILL.md': 'director skill v1\n',
+  });
+  return clone;
+};
+const withDirector = (clone, project, layers = 'planning,delivery,director') =>
+  install(clone, project, '--layers', layers, '--ref', 'HEAD');
+
+test('Director alone and planning,director: refused, says director requires delivery, nothing written', () => {
+  const clone = directorClone();
+  for (const layers of ['director', 'planning,director']) {
+    const project = makeProject();
+    const before = listFiles(project);
+    const r = withDirector(clone, project, layers);
+    assert.notEqual(r.status, 0, layers);
+    assert.match(r.out, /director layer requires the delivery layer/, layers);
+    assert.deepEqual(listFiles(project), before, layers);
+  }
+});
+
+test('Director with planning and delivery: installs both files, lists the layer, the check passes, usage and Next name it', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  const r = withDirector(clone, project);
+  assert.equal(r.status, 0, r.out);
+  for (const p of DIRECTOR_FILES) assert.equal(manifestOf(project).files[p], sha256(read(project, p)), p);
+  assert.deepEqual(manifestOf(project).layers, ['planning', 'delivery', 'director']);
+  assert.equal(check(project).status, 0);
+  assert.match(r.out, /director/i);
+  assert.match(r.out, /\/team-director/);
+  const bad = install(clone, makeProject(), '--layers', 'x', '--ref', 'HEAD');
+  assert.match(bad.out, /planning, delivery, director/);
+  assert.notEqual(install(clone, makeProject()).status, 0);
+  assert.match(install(clone, makeProject(), '--bogus').out, /planning\[,delivery\[,director\]\]/);
+});
+
+test('A plain planning,delivery install writes the same file list with the director layer in the clone', () => {
+  const plain = makeClone();
+  const withLayer = directorClone();
+  const a = makeProject();
+  const b = makeProject();
+  assert.equal(install(plain, a, '--layers', 'planning,delivery', '--ref', 'HEAD').status, 0);
+  assert.equal(install(withLayer, b, '--layers', 'planning,delivery', '--ref', 'HEAD').status, 0);
+  assert.deepEqual(listFiles(b), listFiles(a));
+  for (const p of DIRECTOR_FILES) assert.ok(!existsSync(join(b, p)), p);
+});
+
+test('An edited installed director.mjs fails the check and names it', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  assert.equal(withDirector(clone, project).status, 0);
+  write(project, '.claude/team/director.mjs', '// edited\n');
+  const r = check(project);
+  assert.notEqual(r.status, 0);
+  assert.match(r.out, /director\.mjs/);
+});
+
+test('Reinstalls leave .claude/director/ alone; one without director removes both files and keeps the data', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  assert.equal(withDirector(clone, project).status, 0);
+  write(project, '.claude/director/a-change.json', '{"sessions":[]}\n');
+  write(project, '.claude/director/.gitignore', '*\n');
+  const keep = () => ({ j: read(project, '.claude/director/a-change.json'), g: read(project, '.claude/director/.gitignore') });
+  const before = keep();
+  assert.equal(withDirector(clone, project).status, 0);
+  assert.deepEqual(keep(), before);
+  const r = withDirector(clone, project, 'planning,delivery');
+  assert.equal(r.status, 0, r.out);
+  for (const p of DIRECTOR_FILES) assert.ok(!existsSync(join(project, p)), p);
+  assert.ok(!existsSync(join(project, '.claude/skills/team-director')));
+  assert.deepEqual(keep(), before);
+  assert.deepEqual(manifestOf(project).layers, ['planning', 'delivery']);
+  assert.equal(check(project).status, 0);
+});

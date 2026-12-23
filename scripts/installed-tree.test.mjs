@@ -249,3 +249,22 @@ test('No core script holds a control character in a regular expression', () => {
     });
   }
 });
+
+// The director layer (director-launch): the real layer installs with delivery, and the check passes.
+test('Director: the real layer installs its two files with planning and delivery and the check passes', () => {
+  const project = installReal('planning,delivery,director');
+  for (const p of ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md']) {
+    assert.ok(existsSync(join(project, p)), p);
+    assert.ok(p in rootManifest(project).files, p);
+  }
+  assert.deepEqual(rootManifest(project).layers, ['planning', 'delivery', 'director']);
+  const r = check(project);
+  assert.equal(r.status, 0, r.out);
+  assert.deepEqual(staleSkillNames(project), []);
+});
+
+test('Director: a plain planning,delivery install of the real layers has no director file', () => {
+  const project = installReal('planning,delivery');
+  assert.ok(!existsSync(join(project, '.claude/team/director.mjs')));
+  assert.ok(!existsSync(join(project, '.claude/skills/team-director')));
+});
