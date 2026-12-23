@@ -105,8 +105,11 @@ kill support (see decision 5).
    - status `archived`: the end of decision 5 runs, then **archived, ended** or **archived, already ended**;
    - process alive and last moved more than `STALL = 60` minutes ago: **stalled** (crashed in a loop, or stuck);
    - process alive: the status file's state (running or waiting);
-   - process gone and status not archived: the status file's `unfinished` and its reason if written, else
-     **unfinished, environment dead** (R29's case: it stopped without saying why).
+   - process gone, status not archived, and status `waiting`: **waiting** and what it waits on (a lead writes `waiting`
+     and then ends, so a gone process is expected; it is not dead);
+   - process gone, status not archived, and status `unfinished` with a reason written: **unfinished** and the reason;
+   - process gone, status not archived, anything else (`running`, no file, or no reason): **unfinished, environment
+     dead** (R29's case: it stopped without saying why).
 
    A permission prompt cannot hang the lead, because `dontAsk` refuses instead. Refusals are counted from
    `permission_denials` and shown, even after exit 0. Ending at archive happens inside `status`, because the rule then

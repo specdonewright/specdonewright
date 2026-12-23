@@ -76,7 +76,7 @@ Each launch SHALL append the session id, process id, tier, cap and start time to
 - **THEN** the runtime data in `.claude/director/` is left alone
 
 ### Requirement: The status view shows one row per change
-`status` SHALL show, for each change, its step, what it waits on, when it last moved, its state and its cost. The state SHALL be decided in this order: a result that names the spend cap shows **unfinished: spend cap**, not stalled; a status file that says `archived` shows **archived, ended** or **archived, already ended** once the end-of-session check has run; a live process that last moved more than 60 minutes ago shows **stalled**; a live process shows the status file's state (running or waiting); a process that is gone with the status file not archived shows the status file's `unfinished` and its reason if written, and otherwise **unfinished, environment dead**.
+`status` SHALL show, for each change, its step, what it waits on, when it last moved, its state and its cost. The state SHALL be decided in this order: a result that names the spend cap shows **unfinished: spend cap**, not stalled; a status file that says `archived` shows **archived, ended** or **archived, already ended** once the end-of-session check has run; a live process that last moved more than 60 minutes ago shows **stalled**; a live process shows the status file's state (running or waiting); a process that is gone with the status file not archived shows **waiting** and what it waits on when the file says `waiting`, the file's `unfinished` and its reason when one is written, and otherwise **unfinished, environment dead**.
 
 #### Scenario: A running change
 - **WHEN** a lead is alive and its status file says `running`, last moved within 60 minutes
@@ -95,8 +95,12 @@ Each launch SHALL append the session id, process id, tier, cap and start time to
 - **THEN** the row shows **unfinished: spend cap**, not stalled
 
 #### Scenario: Gone without saying why
-- **WHEN** the lead's process is gone, the status file is not `archived` and no reason was written
+- **WHEN** the lead's process is gone and the status file is `running`, missing, or `unfinished` with no reason
 - **THEN** the row shows **unfinished, environment dead**
+
+#### Scenario: Gone while waiting on the owner
+- **WHEN** the lead's process is gone and its status file says `waiting` and names what it waits on
+- **THEN** the row shows **waiting** and what it waits on, not unfinished and not environment dead
 
 #### Scenario: Gone with a reason
 - **WHEN** the lead's process is gone and its status file says `unfinished` with a reason

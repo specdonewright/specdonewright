@@ -140,6 +140,10 @@ Product, specs draft, round 0.
     decision 4: "before ending") has a gone process and a status that is not archived, so decision 6's last rule shows it
     as "unfinished, environment dead", which is wrong: it is waiting on the owner. Specs follow decision 6 as written, and
     cover only `unfinished` with a reason. Suggest: process gone and status `waiting` shows `waiting` (not dead).
+    **Architect, design revise, round 3: resolved.** Decision 6's order now has three gone-process rules: status
+    `waiting` shows **waiting** with what it waits on; `unfinished` with a reason shows that reason; anything else
+    (`running`, no file, no reason) shows **unfinished, environment dead**. Spec `director-launch` follows (the status
+    requirement's order, and a new scenario "Gone while waiting on the owner").
 28. **[assumed]** Specs say "per launched session" for the allow-list (entry 22) and a spend cap of $15 as the design sets;
     the specs do not list the commands, the design's constant does.
 29. **[assumed]** "A session that exited 0 with refusals is not counted clean" comes from honest-run-results; decision 6 only
@@ -148,6 +152,13 @@ Product, specs draft, round 0.
     changed constant is a spec edit as well.
 31. **[non-issue]** No modified capabilities: `lead-run-rules` and `session-usage` are untouched (entry 15, 18). The slice
     is `[manual: owner]` in `director-launch`; the SQE maps it in the test plan.
+
+Architect, specs review, round 3. Blockers and high only.
+
+32. **[non-issue]** Specs are behaviour, testable and match the design after entry 27. No blockers, no high findings.
+    Noted for the tasks: "A command outside the list" and "A project that lets its lead do more" are behaviour of
+    `claude`; the stand-in tests assert the arguments (allow-list, `dontAsk`), and the behaviour is shown only by the
+    slice. The tasks say so; the SQE confirms.
 
 ## Lead notes
 
@@ -177,4 +188,4 @@ Product, specs draft, round 0.
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 2
+Rounds: 3
