@@ -299,6 +299,23 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
     processes does not block a relaunch (as designed: nothing guessed). The lead also ended 33 stand-in processes left
     by the group 5 test runs (by pid; the current suite leaks none).
 
+57. **[Architect, pre-archive review, round 18; no blockers or high]** Checked against README, PRINCIPLES, VISION (S9),
+    ROADMAP, the profile, both idea docs and CHANGELOG. Docs-only gaps fixed in the archive pull request: CHANGELOG entry
+    (opt-in layer, profile change none unless used); README "Adding the director layer" says the deny list is partial
+    and the remote needs branch protection (the skill already did); `director-role.md` gets a status line. No gap needs
+    code. Principle 9 holds: 40 net lines in the opt-in layer with the owner's yes (decision 4), 0 in planning and
+    delivery. Principle 5 holds: no permission skip, no credential handled; `allow-all` and the owner's `gh` token is
+    the owner's recorded risk (decision 10). Hard stops: the profile's exception matches the shipped modes. Left
+    open, none blocking, all **defer to roadmap** (owner: team): path-scoped writes (entry 36); a launched lead cannot
+    write `.claude/` or `.git/` in its worktree (entry 45); the unblockable push forms (`git push origin :branch`,
+    `--force-with-lease`, `-fu`) with branch protection the only bound; leads learn the allow-list only by refusals
+    (run 5); the unseen states (stall, spend cap, SIGTERM at archive, `manual` mode, gnome-terminal `PATH`, entry 55).
+    **Knowledge to promote:** proposed to the owner, not written: start a knowledge page, "what a headless Claude Code
+    lead can and cannot do" (protected paths `.claude/` and `.git/` refuse writes under `dontAsk` even with `--add-dir`;
+    agents are bound by the session's allow-list; refusals read from `permission_denials` not exit code; `--max-budget-usd`
+    counts agents' spend and works only with `-p`; deny rules cannot match a colon form and miss force variants; the
+    session's JSON cost equals `usage.mjs`'s), each linked to Slice runs 1 to 7 and the two deny experiments.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -464,4 +481,4 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
     included, and does not stop a determined way round `DENY`; the skill says so. Slice run 6 runs with the real `gh`
     unauthenticated.
 
-Rounds: 17
+Rounds: 18
