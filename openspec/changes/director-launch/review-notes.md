@@ -134,6 +134,21 @@ Architect, proposal review round 2 and design. Blockers and high only.
     no longer name a `director-layer` change; "skill and agent" is now "skill", because the design ships no agent file
     (decision 2). Entry 20 lapses. No roadmap edit.
 
+Product, specs draft, round 0.
+
+27. **[blocks this change; Architect to settle in design, not the owner]** A lead that writes `waiting` then ends (design
+    decision 4: "before ending") has a gone process and a status that is not archived, so decision 6's last rule shows it
+    as "unfinished, environment dead", which is wrong: it is waiting on the owner. Specs follow decision 6 as written, and
+    cover only `unfinished` with a reason. Suggest: process gone and status `waiting` shows `waiting` (not dead).
+28. **[assumed]** Specs say "per launched session" for the allow-list (entry 22) and a spend cap of $15 as the design sets;
+    the specs do not list the commands, the design's constant does.
+29. **[assumed]** "A session that exited 0 with refusals is not counted clean" comes from honest-run-results; decision 6 only
+    says refusals are counted and shown. The specs state both.
+30. **[assumed]** Stall is 60 minutes and the spend cap is $15, as constants in the design; the specs name them, so a
+    changed constant is a spec edit as well.
+31. **[non-issue]** No modified capabilities: `lead-run-rules` and `session-usage` are untouched (entry 15, 18). The slice
+    is `[manual: owner]` in `director-launch`; the SQE maps it in the test plan.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
