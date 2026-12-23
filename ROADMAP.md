@@ -16,6 +16,15 @@ process survives (R30); a long run outlives an interrupted lead shell (R30); a s
 unfinished with no counts, and a second like crash stops the run (R29); in a change with a new screen, Product's review
 of the first slice and the owner's try, unless the profile waives the try, are recorded before group 2 starts (R31).
 
+**M5: One place to run the team.**
+Goal: the owner runs several changes from one Director session, which starts and ends their team-lead sessions,
+brings every stop to one place, and shows what each change cost.
+Exit test: from one Director session, two changes run in two team-lead sessions it started; each shows its step and
+last move, a deliberately stalled one is flagged, and each has its own usage record (R41, R42); a lead's question
+reaches the owner word for word through the Director and the answer is recorded in the change as the owner's (R43); a
+provisional answer is recorded with its confidence and later marked kept or overturned (R44); each archived change's
+cost is shown beside its retro scores (R45).
+
 **Research (recurring, no exit test).**
 Goal: the project keeps its defaults current as AI changes, and projects can tune their own.
 
@@ -32,12 +41,20 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R29 | A run checks its environment is alive before counting failures, any run stops after two crashes of one kind, and the lead trusts no count or exit code alone | S5, S4 | team | `next` |
 | R31 | A new screen is built as a thin slice first; Product reviews it and the human tries it (a manual step) before the rest, neither ever pending. A profile may waive the try where Product reviews screenshots instead | S5 | team | `next` |
 | R33 | M4 release (a release needs the owner); waits for the M3 exit run | S4, S5 | owner | `blocked by R16` |
+| **M5** | | | | |
+| R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? | S9 | team (Architect briefs, owner approves) | `next` |
+| R42 | First Director build: one Director starts a team-lead session per change in its worktree, each lead writes a status file (change, step, waiting on, last moved), a stalled one is flagged, usage is kept per change, and a session ends at archive | S9 | team | `blocked by R41, R30, R29` |
+| R43 | The Director's owner queue: every escalation, checkpoint, manual step and pull request ready to merge in one list, relayed word for word with the lead's options, the owner's answer recorded in the change as theirs; a start-of-day briefing | S9 | team | `blocked by R42` |
+| R44 | Provisional answers and calibration: a lead goes on with a provisional answer carrying a confidence and whether it can be undone; the record of kept or overturned answers raises the bar one kind of question at a time | S9 | team | `blocked by R43` |
+| R45 | Cost across changes: usage per change kept beside the retro scores and the budget, outliers flagged with what drove them, and a fall in cost with rising rework shown as a warning | S9 | team | `blocked by R42` |
 | **Unscheduled (outside the milestones)** | | | | |
 | R36 | Copilot users run the roles: a translated copy of the agents under `.github/agents` (Copilot tool names and models) from the same source as `.claude/agents`, and a check that Copilot's coding agent and CLI load the `AGENTS.md` block | S1, S4 | team | `next` |
 | R37 | The gate fits a project whose Markdown is source and a release that edits code: a profile-set list of source Markdown paths the gate treats as code, a release that may edit comments, and this repository's CI running the gate (production code: Security reviews it) | S1, S5 | team | `later` |
 | R32 | The core says when a profile may waive the spike brief's approval: only when the brief has an owner manual step that nothing risky or over budget can run before; otherwise approval | S2 | team | `later` |
 | R34 | An optional weekly planning meeting in the planning layer, started by the owner: a due-check, a standing agenda | S2, S6 | owner | `later` |
 | R28 | Settle where an isolated run's screen captures and full logs land, checked at the first adopting project's first after-merge run with screens | S4, S5, S6 | team | `later` |
+| R46 | First Visionary: the Visionary role and its Muse on Sonnet, one random draw and one assigned assumption a run, the lead merges repeats; run on request, no song or deck yet ([idea](docs/ideas/visionary-role.md)) | S10 | team | `blocked by owner answers` |
+| R47 | Visionary song and sayings: a song drawn by chance from documented songs redoes the steps; sayings are read only on a doubt; every saying's source checked before release | S10 | team | `later` |
 | **Research (recurring, outside the milestones)** | | | | |
 | R12 | Research track, first item: define what to watch (new models, recommendations, tooling), how often, and where results land | S7 | team drafts, owner approves | `next` |
 | R13b | Tunable AI use per project beyond the per-role model override: budgets, re-evaluating choices as models change, tune the 60k apply-step number, a `check.mjs` warning when a profile has no model rule (production code: Security reviews it); waits for R12 | S7 | team | later |
@@ -47,8 +64,7 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 
 A holding place for ideas with no place yet; each line links to a doc under `docs/ideas/`. Not items, not ordered.
 
-- [Visionary role](docs/ideas/visionary-role.md)
-- [Director role](docs/ideas/director-role.md)
+None now; the Director is M5 (R41 to R45) and the Visionary is R46 and R47, each with its idea doc.
 
 ## Findings placed
 
@@ -58,13 +74,17 @@ A holding place for ideas with no place yet; each line links to a doc under `doc
 
 ## Ready list
 
-1. R16 (M3 exit run, owner).
-2. R36 (team): Copilot users run the roles.
-3. R30 (team): agents stay out of the human's environment.
-4. R29 (team): a dead environment is not counted as results; after R30, as both likely edit the same section.
-5. R31 (team): an early look at a new screen.
-6. R12 (team drafts, owner approves): define the research track.
+1. R41 (team): the Director spike, launching team-lead sessions ([idea](docs/ideas/director-role.md)).
+2. R16 (M3 exit run, owner).
+3. R36 (team): Copilot users run the roles.
+4. R30 (team): agents stay out of the human's environment.
+5. R29 (team): a dead environment is not counted as results; after R30, as both likely edit the same section.
+6. R31 (team): an early look at a new screen.
+7. R12 (team drafts, owner approves): define the research track.
 
 ## Open for the owner
 
-None.
+- **Before R42:** the Director as a new `director` layer changes what the installer writes (an escalation trigger), and
+  whether a launched lead may run with a permission mode that skips prompts, if R41 finds it needs one
+  ([notes](docs/planning/2026-12-22-place-director-visionary.md)).
+- **Before R46:** the Visionary's open items in its [idea doc](docs/ideas/visionary-role.md#open-for-the-owner).

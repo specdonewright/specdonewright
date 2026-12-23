@@ -41,3 +41,7 @@ delivery layer (the roles that run a change from proposal to archive), installed
   tunes its own profile and takes new releases, so that both keep up as AI changes.
 - **S8** Project knowledge is captured in docs as it is learned, and kept short, so that agents have the context a
   human engineer on the team would. Added by the owner, 2026-12-18.
+- **S9** The owner steers many changes from one place, and teams run on their own, stopping the owner only where evidence
+  says to, so that cost goes down while quality and output hold. Added by the owner, 2026-12-22.
+- **S10** New ideas come from a role built to challenge the status quo, and Product and the Architect judge them, so that
+  the project does not only extend what exists. Added by the owner, 2026-12-22.
