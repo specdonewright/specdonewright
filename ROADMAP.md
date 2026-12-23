@@ -47,6 +47,9 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 
 A holding place for ideas with no place yet; each line links to a doc under `docs/ideas/`. Not items, not ordered.
 
+- [Visionary role](docs/ideas/visionary-role.md)
+- [Director role](docs/ideas/director-role.md)
+
 ## Findings placed
 
 | Finding | Placed as |
