@@ -652,3 +652,279 @@ test('the skill: at most 30 lines, holds the launch, status and relaunch rules',
   assert.match(text, /branch protection/);
   assert.doesNotMatch(text, /director\.mjs end|kill/i, 'the skill ends no process itself');
 });
+
+// permission modes (owner decisions 8 and 9): the mode only selects constants
+
+const ALLOW_ALL = 'Read Edit Write Glob Grep Skill Agent Bash';
+const MODE_LINES = {
+  default: 'Mode default: started with no window; no one answers prompts; only a fixed list of single commands is '
+    + 'allowed. Use git switch <branch> to change branch and git switch -c <new> to create one (not git checkout), '
+    + 'git fetch to read the remote, git merge to bring main in, and Glob, Read or Grep, not ls, cat or grep.',
+  'allow-all': 'Mode allow-all: started with no window; no one answers prompts; any single shell command is allowed '
+    + 'except forced and delete pushes.',
+  manual: 'Mode manual: the owner watches this terminal and answers permission prompts; wait for the answer, '
+    + 'never route around a refusal.',
+};
+const termLog = (w) => join(w.top, 'terminal.log');
+const termLines = (w) => (existsSync(termLog(w))
+  ? readFileSync(termLog(w), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+const termEnv = (w, term = '') =>
+  ({ DIRECTOR_TERMINAL_LOG: termLog(w), ...(term ? { DIRECTOR_TERMINAL_MODE: term } : {}) });
+async function launchedIn(w, change, mode, term = '') {
+  if (!existsSync(join(w.root, '.claude/worktrees', change))) worktree(w, change);
+  const r = run(w, ['launch', change, 'sonnet', mode], 'sleep', termEnv(w, term));
+  assert.equal(r.status, 0, r.stderr);
+  for (const t of termLines(w)) started.push({ pid: t.pid });
+  return { r, wt: join(w.root, '.claude/worktrees', change) };
+}
+
+for (const args of [['sonnet', 'bogus'], ['sonnet', ''], ['sonnet', 'default', 'extra'], ['sonnet', 'Manual'],
+  ['sonnet', '--permission-mode']]) {
+  test(`launch refuses the mode arguments ${JSON.stringify(args)}: nothing started, no run record`, () => {
+    const w = world();
+    worktree(w, 'x');
+    const r = run(w, ['launch', 'x', ...args], 'sleep', termEnv(w));
+    assert.notEqual(r.status, 0);
+    assert.equal(r.status, 2);
+    if (args.length === 2) assert.match(r.stderr, /Not a mode \(default, allow-all, manual\)/);
+    assert.deepEqual(logLines(w), []);
+    assert.deepEqual(termLines(w), []);
+    assert.equal(existsSync(w.dir), false);
+  });
+}
+
+test('a bad tier is still refused when a mode is given', () => {
+  const w = world();
+  worktree(w, 'x');
+  const r = run(w, ['launch', 'x', 'gpt', 'default']);
+  assert.match(r.stderr, /tier/i);
+  assert.equal(existsSync(w.dir), false);
+});
+
+test('no mode and `default` give today\'s exact list and record mode default', async () => {
+  const w = world();
+  worktree(w, 'x');
+  const s1 = await launched(w, 'x');
+  assert.equal(s1.mode, 'default');
+  const [e1] = logLines(w);
+  const argv = (w, s, p) => ['-p', p, '--model', 'sonnet', '--session-id', s, '--max-budget-usd', '15',
+    '--output-format', 'json', '--permission-mode', 'dontAsk', '--allowedTools', ALLOW,
+    '--disallowedTools', ...DENY, '--add-dir', join(w.root, '.director/status')];
+  assert.deepEqual(e1.argv, argv(w, s1.session, e1.argv[1]));
+  const w2 = world();
+  const wt2 = worktree(w2, 'x');
+  const r = run(w2, ['launch', 'x', 'sonnet', 'default']);
+  assert.equal(r.status, 0, r.stderr);
+  await until(() => logLines(w2).length > 0, 'the stand-in to log');
+  const s2 = lastSession(w2, 'x');
+  assert.equal(s2.mode, 'default');
+  assert.equal(s2.cap, 15);
+  const [e2] = logLines(w2);
+  assert.deepEqual(e2.argv, argv(w2, s2.session, e2.argv[1]));
+  assert.equal(e2.cwd, realpathSync(wt2));
+});
+
+test('allow-all: ALLOW_ALL, the same DENY and dontAsk, the cap and the result file, no permission skip', async () => {
+  const w = world();
+  worktree(w, 'x');
+  const r = run(w, ['launch', 'x', 'opus', 'allow-all']);
+  assert.equal(r.status, 0, r.stderr);
+  await until(() => logLines(w).length > 0, 'the stand-in to log');
+  const s = lastSession(w, 'x');
+  assert.equal(s.mode, 'allow-all');
+  assert.equal(s.cap, 15);
+  const [e] = logLines(w);
+  assert.deepEqual(e.argv, ['-p', e.argv[1], '--model', 'opus', '--session-id', s.session, '--max-budget-usd', '15',
+    '--output-format', 'json', '--permission-mode', 'dontAsk', '--allowedTools', ALLOW_ALL,
+    '--disallowedTools', ...DENY, '--add-dir', join(w.root, '.director/status')]);
+  assert.equal(readdirSync(join(w.dir, 'results')).some((f) => f === `${s.session}.json`), true);
+  assert.equal(e.argv.some((a) => /bypassPermissions|dangerously-skip-permissions/.test(a)), false);
+  assert.doesNotMatch(readFileSync(SOURCE, 'utf8').replace(/\/\/.*$/gm, ''),
+    /bypassPermissions|dangerously-skip-permissions/);
+});
+
+test('manual: the terminal gets its exact list in the worktree; claude gets no -p, cap or output flag', {
+  skip: !PROC }, async () => {
+  const w = world();
+  const { r, wt } = await launchedIn(w, 'x', 'manual');
+  const [t] = termLines(w);
+  const real = realpathSync(wt);
+  const s = lastSession(w, 'x');
+  await until(() => logLines(w).length > 0, 'the claude stand-in to log');
+  const prompt = t.argv[t.argv.indexOf('--') + 2];
+  assert.deepEqual(t.argv, ['--working-directory', real, '--', 'claude', prompt, '--model', 'sonnet',
+    '--session-id', s.session, '--permission-mode', 'manual', '--allowedTools', ALLOW,
+    '--disallowedTools', ...DENY, '--add-dir', join(w.root, '.director/status')]);
+  assert.equal(t.cwd, real);
+  const [c] = logLines(w);
+  assert.equal(c.cwd, real, 'the lead starts in its worktree');
+  assert.equal(c.argv[0], prompt, 'the prompt is the first argument');
+  for (const bad of ['-p', '--print', '--max-budget-usd', '--output-format']) assert.ok(!c.argv.includes(bad), bad);
+  assert.equal(s.mode, 'manual');
+  assert.equal(s.cap, null);
+  assert.ok(Number.isInteger(s.pid) && s.pid !== t.pid, 'the lead\'s pid, not the terminal\'s');
+  assert.equal(cmdline(s.pid).includes(s.session), true);
+  assert.equal(cmdline(s.pid).includes('--'), false);
+  assert.equal(existsSync(join(w.dir, 'results', `${s.session}.json`)), false, 'no result file in manual');
+  assert.match(r.stdout, /manual/);
+  assert.doesNotMatch(r.stdout, /cap \$/);
+});
+
+test('manual with a terminal that stays: the recorded pid is still the claude stand-in\'s', {
+  skip: !PROC }, async () => {
+  const w = world();
+  await launchedIn(w, 'x', 'manual', 'stay');
+  const [t] = termLines(w);
+  const s = lastSession(w, 'x');
+  assert.notEqual(s.pid, t.pid);
+  assert.equal(alive(t.pid), true);
+  assert.equal(cmdline(s.pid).some((a) => a.includes('fixtures/director/claude')), true);
+});
+
+test('manual with no window: pid null, a note, nothing ended', { skip: !PROC, timeout: 30000 }, async () => {
+  const w = world();
+  await launchedIn(w, 'x', 'manual', 'none');
+  const s = lastSession(w, 'x');
+  assert.equal(s.pid, null);
+  assert.equal(s.mode, 'manual');
+  assert.deepEqual(logLines(w), []);
+  setStatus(w, 'x', { state: 'running' });
+  const out = status(w);
+  assert.match(out, /no claude process found for session/);
+  assert.ok(out.includes(s.session));
+  assert.match(rowOf(out, 'x'), /mode: manual/);
+  assert.doesNotMatch(rowOf(out, 'x'), /state: running/);
+  assert.equal(lastSession(w, 'x').pid, null);
+  setStatus(w, 'x', { state: 'archived' });
+  assert.doesNotMatch(status(w), /archived, ended/);
+  assert.equal(lastSession(w, 'x').ended, undefined);
+});
+
+test('status shows the mode in the row, default for a record with none', async () => {
+  const w = world();
+  setRec(w, 'x', [await goneSession()]);
+  assert.match(rowOf(status(w), 'x'), /mode: default/);
+});
+
+test('a manual session with no result says so, marked (manual), with the usage command', {
+  skip: !PROC }, async () => {
+  const w = world();
+  await launchedIn(w, 'x', 'manual');
+  const s = lastSession(w, 'x');
+  const out = status(w);
+  assert.match(out, /\(manual\)/);
+  assert.ok(out.includes(`node .claude/skills/team-usage/usage.mjs ${s.session}`));
+});
+
+for (const mode of ['default', 'allow-all', 'manual']) {
+  test(`the prompt in ${mode}: at most 10 lines, line 2 is the mode's constant, every existing rule holds`,
+    { skip: mode === 'manual' && !PROC }, async () => {
+    const w = world();
+    await launchedIn(w, 'x', mode);
+    await until(() => logLines(w).length > 0, 'the stand-in to log');
+    const s = lastSession(w, 'x');
+    const argv = logLines(w)[0].argv;
+    const prompt = argv[mode === 'manual' ? 0 : 1];
+    const lines = prompt.split('\n');
+    assert.ok(lines.length <= 10, `${lines.length} lines`);
+    assert.equal(lines[0], 'You are team-lead for the change `x`. Run the change from where its notes stand.');
+    assert.equal(lines[1], MODE_LINES[mode]);
+    assert.ok(prompt.includes(s.session));
+    assert.ok(prompt.includes(join(w.root, '.director/status/x.json')));
+    assert.match(prompt, /\{change, step, waiting_on, state, reason\}/);
+    for (const st of ['running', 'waiting', 'unfinished', 'archived']) assert.ok(prompt.includes(st), st);
+    assert.match(prompt, /after the archive merge/);
+    assert.match(prompt, /one shell command per call/i);
+    assert.match(prompt, /never chain/i);
+    assert.match(prompt, /usage/i);
+    assert.ok(prompt.includes('A refused command is not a ban on Bash; use Glob or Read to list files.'));
+    assert.equal(prompt.includes('git switch'), mode === 'default');
+    assert.equal(prompt.includes('no one answers prompts'), mode !== 'manual');
+    const bare = prompt.replaceAll(join(w.root, '.director/status/x.json'), '<file>');
+    assert.doesNotMatch(bare, /claude/i);
+  });
+}
+
+const FS_ID = '44444444-4444-4444-8444-444444444444';
+const FS_OTHER = '55555555-5555-4555-8555-555555555555';
+test('findSession: one match gives its pid; two matches, none or no proc folder give null', {
+  skip: !PROC }, async () => {
+  const w = world();
+  const mod = await import(pathToFileURL(w.script).href);
+  assert.equal(typeof mod.findSession, 'function');
+  assert.equal(mod.findSession(FS_ID, join(w.top, 'no-such-proc')), null);
+  assert.equal(mod.findSession(FS_ID), null);
+  const a = fixtureSpawn(w, ['x', '--session-id', FS_ID]);
+  await until(() => cmdline(a.pid).includes(FS_ID), 'the first stand-in');
+  assert.equal(mod.findSession(FS_ID), a.pid);
+  const t = fixtureSpawn(w, ['--', '--session-id', FS_ID]); // a `--` before the id: the terminal client
+  await until(() => cmdline(t.pid).includes(FS_ID), 'the terminal-like stand-in');
+  assert.equal(mod.findSession(FS_ID), a.pid, 'a `--` before --session-id is left out');
+  const b = fixtureSpawn(w, ['--session-id', FS_ID]);
+  await until(() => cmdline(b.pid).includes(FS_ID), 'the second stand-in');
+  assert.equal(mod.findSession(FS_ID), null, 'two matches are not guessed');
+  assert.equal(mod.findSession(FS_OTHER), null);
+  for (const c of [a, t, b]) process.kill(c.pid, 'SIGTERM'); // later tests must not see this session id
+  await until(() => ![a, t, b].some((c) => alive(c.pid)), 'the stand-ins to end');
+});
+
+test('manual kill check: archived ends the found lead through checkPid; a staying terminal is left alive', {
+  skip: !PROC }, async () => {
+  const w = world();
+  await launchedIn(w, 'x', 'manual', 'stay');
+  const s = lastSession(w, 'x');
+  const [t] = termLines(w);
+  setStatus(w, 'x', { state: 'archived' });
+  assert.match(rowOf(status(w), 'x'), /archived, ended/);
+  await until(() => !alive(s.pid), 'the lead stand-in to end');
+  assert.equal(alive(t.pid), true, 'the terminal stand-in is not ended');
+  assert.ok(lastSession(w, 'x').ended);
+});
+
+const M_ID1 = '66666666-6666-4666-8666-666666666666';
+const M_ID2 = '77777777-7777-4777-8777-777777777777';
+test('manual: a null pid is resolved by status and written back', { skip: !PROC }, async () => {
+  const w = world();
+  worktree(w, 'x');
+  const c = fixtureSpawn(w, ['x', '--session-id', M_ID1]);
+  await until(() => cmdline(c.pid).includes(M_ID1), 'the stand-in to start');
+  setRec(w, 'x', [{ session: M_ID1, pid: null, tier: 'sonnet', mode: 'manual', cap: null,
+    started: new Date().toISOString() }]);
+  setStatus(w, 'x', { state: 'running', step: 'build' }, 5);
+  const row = rowOf(status(w), 'x');
+  assert.match(row, /state: running/);
+  assert.equal(lastSession(w, 'x').pid, c.pid);
+});
+
+test('a live manual session refuses a launch, found by its session id', { skip: !PROC }, async () => {
+  const w = world();
+  worktree(w, 'x');
+  const c = fixtureSpawn(w, ['x', '--session-id', M_ID2]);
+  await until(() => cmdline(c.pid).includes(M_ID2), 'the stand-in to start');
+  setRec(w, 'x', [{ session: M_ID2, pid: null, tier: 'sonnet', mode: 'manual', cap: null,
+    started: new Date().toISOString() }]);
+  const r = run(w, ['launch', 'x', 'sonnet', 'allow-all']);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /already running/i);
+  assert.equal(logLines(w).length, 1, 'only the stand-in the test started');
+});
+
+test('the source starts only claude and gnome-terminal, both with shell: false', () => {
+  const src = readFileSync(SOURCE, 'utf8');
+  assert.equal((src.match(/spawn\(/g) ?? []).length, 2);
+  assert.match(src, /spawn\('claude'/);
+  assert.match(src, /spawn\('gnome-terminal'/);
+  assert.equal((src.match(/shell:\s*false/g) ?? []).length, 2);
+  assert.doesNotMatch(src, /x-terminal-emulator/);
+});
+
+test('the skill names the mode input, the three modes, "no cap" and the allow-all trust', () => {
+  const text = readFileSync(join(REAL_ROOT, 'layers/director/.claude/skills/team-director/SKILL.md'), 'utf8');
+  assert.ok(text.trimEnd().split('\n').length <= 30);
+  assert.match(text, /director\.mjs launch <change> <tier> <mode>/);
+  for (const m of ['`default`', '`allow-all`', '`manual`']) assert.ok(text.includes(m), m);
+  assert.match(text, /no cap/);
+  const flat = text.replace(/\s+/g, ' ');
+  assert.match(flat, /allow-all[^)]*trusts the lead with every shell command, the owner's `gh` token included/);
+  assert.ok(text.split('\n').slice(4).every((l) => l.length <= 120), 'lines after the front matter');
+});

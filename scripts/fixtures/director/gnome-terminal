@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+// Stand-in for `gnome-terminal`, for the director tests only. It opens no window and uses no display.
+// It appends its argv, cwd and own pid to the file named by DIRECTOR_TERMINAL_LOG. Like the real client it starts the
+// argv after the first `--` (in --working-directory, if given) detached and unref'd, so that process is not its waited
+// child, and then exits. DIRECTOR_TERMINAL_MODE picks:
+//   stay   spawn the child, then sleep until killed (the terminal's own command line also holds the session id)
+//   none   spawn nothing and exit (a window that never opened)
+import { spawn } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
+
+const argv = process.argv.slice(2);
+const env = process.env;
+if (env.DIRECTOR_TERMINAL_LOG) {
+  appendFileSync(env.DIRECTOR_TERMINAL_LOG, `${JSON.stringify({ argv, cwd: process.cwd(), pid: process.pid })}\n`);
+}
+const mode = env.DIRECTOR_TERMINAL_MODE || '';
+const dash = argv.indexOf('--');
+if (mode !== 'none' && dash >= 0 && argv[dash + 1]) {
+  const wd = argv.indexOf('--working-directory');
+  const cwd = wd >= 0 && wd < dash ? argv[wd + 1] : process.cwd();
+  const child = spawn(argv[dash + 1], argv.slice(dash + 2), { cwd, shell: false, detached: true, stdio: 'ignore' });
+  child.on('error', () => process.exit(1));
+  child.unref();
+}
+if (mode === 'stay') setInterval(() => {}, 1000);
+else setTimeout(() => process.exit(0), 100);
