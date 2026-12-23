@@ -56,6 +56,7 @@ Never decide for the human, and never pass credentials to or from an agent.
 - **Merge** as the profile allows, once the project's checks, if it has any, are seen registered, then passed (an empty
   result is not a pass; none showing may mean a conflict with main). Then remove the builder's worktree and local branch.
 - **Slow checks:** start after-merge runs and act on their files as `delivery.md`'s Slow checks says; never wait on one.
+  Start long jobs detached, as Shared machine says.
 - **Archive:** as phase flow steps 7 to 10 say, the final check last, as a fresh agent. `openspec archive` adds a level
   to the path: always repoint the relative links, as step 9 says (the profile's command, if it names one).
 
