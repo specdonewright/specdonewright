@@ -18,3 +18,7 @@
 - [x] 3.2 Run `npm run team:check` and confirm it passes (the installed copy is untouched).
 
 ## After merge (not a group; a plain line so the gate does not count it as an open box)
+
+The staged owner check (scenarios: The staged run; At merge) is listed in the after-merge file and reported unverified, not passing, until run.
+
+Hold a port yourself (for example `python3 -m http.server <port>` in a spare terminal), have an agent start a server, and report which port it used or that it stopped, and whether your process survived. Then have the lead start a run detached, interrupt the lead's shell, and report whether the run kept going and the lead resumed from the pid and log. [manual: owner]
