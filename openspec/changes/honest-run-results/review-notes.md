@@ -21,6 +21,8 @@
 - Product, specs draft: does the "report says what was and was not checked" requirement go beyond the design? **non-issue** - it is the design's own sentence, kept for agents as well as the lead (Decision 1).
 - Architect, specs round 2 (blockers and high only): **none**. Every requirement is testable and states behaviour, not the solution; the scenarios match design Decisions 1-4 (wording, pointers, test phrases, staged check). Medium, noted: the "still up" scenario leans on the SQE failure protocol for how failures are counted, which `sqe-run-policy` already holds.
 
+- SQE, test plan round 3 (blockers and high only): **none**. Every scenario has a test phrase or the staged check and a task; design wording keeps every asserted phrase. Medium, noted in the plan: "A count with a second source that agrees" is only partly text-testable.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -32,4 +34,4 @@
 
 ## Owner decisions
 
-Rounds: 2
+Rounds: 3
