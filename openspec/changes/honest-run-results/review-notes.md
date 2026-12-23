@@ -1,0 +1,37 @@
+# Review notes
+
+## Open questions
+
+- Product, proposal r0: do "two crashes of one kind" apply to every run or only agent runs? **assumed** - every run an
+  agent or the lead starts; the proposal says so.
+- What counts as "one kind"? **assumed** - the same failure class (the SQE failure protocol's flow, machine, app) with
+  the same cause; the design pins the wording.
+- Does a first crash get one retry? **assumed** - yes, once, alone, as the failure protocol already reruns once.
+- How does the lead check a count? **assumed** - against a source the count does not come from (the output, a refusal
+  list, environment liveness); the design picks the wording, no new tooling.
+- Should R42's status file carry an "unfinished, environment dead" state? **defer to roadmap** - R42, owner: team; note
+  it on the row at archive.
+- Does the 10-net-line limit fit three files? **assumed** - yes, if one section holds the rule and the two skills only
+  point to it; the Architect's design checks it, and asks the owner if not.
+- Is the staged owner check a blocker for merge? **non-issue** - it is `[manual: owner]` after merge, unverified until
+  run, as R30's is.
+- Architect, review round 1 (blockers and high only): **none**. The proposal is clear, in scope, and needs no script, schema or installer change. Medium points noted in the design: pin "same kind" (done, Decision 1); the lead-only check does not cover an agent's own report (Risks).
+- Architect: does the 10-net-line limit fit? **resolved** - design Decision 3: +8, +1, +1 = +10, not over.
+- Product, specs draft: does `sqe-run-policy` conflict? **non-issue** - no conflict. Its failure protocol (rerun once, alone; second failure a finding; stop on the same failure in two parts) is a different trigger from a crash cap; the SQE pointer adds a reference, not a requirement change. No MODIFIED requirement.
+- Product, specs draft: does the "report says what was and was not checked" requirement go beyond the design? **non-issue** - it is the design's own sentence, kept for agents as well as the lead (Decision 1).
+- Architect, specs round 2 (blockers and high only): **none**. Every requirement is testable and states behaviour, not the solution; the scenarios match design Decisions 1-4 (wording, pointers, test phrases, staged check). Medium, noted: the "still up" scenario leans on the SQE failure protocol for how failures are counted, which `sqe-run-policy` already holds.
+
+- SQE, test plan round 3 (blockers and high only): **none**. Every scenario has a test phrase or the staged check and a task; design wording keeps every asserted phrase. Medium, noted in the plan: "A count with a second source that agrees" is only partly text-testable.
+
+## Lead notes
+
+- Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
+  bed"), in the same long session as R41 and R30, with the main session on Opus: two deviations from the profile's
+  "Main session" rule. Provisional decisions go to `docs/process/owner-queue.md`.
+- Complexity (from the drafted proposal): not Complex. Delivery layer only; no installer, schema or handoff change;
+  the open questions are assumed or deferred. Architect on Sonnet; re-rate if design adds a script. Security only if a
+  production file changes. Product has no shell: the lead committed its proposal and notes as written.
+
+## Owner decisions
+
+Rounds: 3
