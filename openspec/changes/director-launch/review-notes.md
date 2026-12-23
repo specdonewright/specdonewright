@@ -231,6 +231,12 @@ Design rework after slice run 1, round 10 (Architect):
     36: protected paths mean a launched lead also cannot write `.claude/` or `.git/` inside its worktree, so a change
     to a project's installed team or Claude settings cannot run headless. This is not R42's slice; **defer to roadmap**
     (R43, or a backlog line), with a line in the skill when it is next edited.
+46. **[Group 5 reviews, round 11, PR #42; the lead records them]** Security: no critical or high findings; a symlink
+    planted at `<root>/.director` would be followed, as one at the old path would have been, and planting it needs
+    write access to the project root; `.director/` lacks the `.claude/` write guard, so a run record could be
+    tampered with, but a kill still needs the pid-session check. Triage: **non-issue** for this change; it joins
+    entry 36's deferred path-scoping. Engineer: no blockers or high; no `.claude/director` left in code, tests,
+    README, specs or test plan; the new test fails if the old path returns.
 
 ## Lead notes
 
@@ -322,4 +328,4 @@ Design rework after slice run 1, round 10 (Architect):
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 10
+Rounds: 11
