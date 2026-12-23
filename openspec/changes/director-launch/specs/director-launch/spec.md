@@ -60,11 +60,11 @@ Each launched session SHALL carry one constant allow-list, a floor of single com
 - **THEN** the launched lead may run it, and the launcher has added no rule for it
 
 ### Requirement: Each launch is recorded, and a relaunch is a new session
-Each launch SHALL append the session id, process id, tier, cap and start time to the change's run record, kept under `<root>/.claude/director/`. A relaunch SHALL be a new session, run by the owner's word and never automatically, and the change's cost SHALL be the sum over its sessions. The launcher SHALL write a `.gitignore` holding `*` in that folder on first use, so git ignores the folder.
+Each launch SHALL append the session id, process id, tier, cap and start time to the change's run record, kept under `<root>/.director/`. A relaunch SHALL be a new session, run by the owner's word and never automatically, and the change's cost SHALL be the sum over its sessions. The launcher SHALL write a `.gitignore` holding `*` in that folder on first use, so git ignores the folder.
 
 #### Scenario: First launch
 - **WHEN** a lead is launched for a change that has no run record
-- **THEN** the run record holds one session with its pid, and `.claude/director/.gitignore` exists
+- **THEN** the run record holds one session with its pid, and `.director/.gitignore` exists
 
 #### Scenario: Relaunch after a stop
 - **WHEN** the owner asks to run a change whose earlier session has ended
@@ -73,7 +73,7 @@ Each launch SHALL append the session id, process id, tier, cap and start time to
 
 #### Scenario: A reinstall
 - **WHEN** the project reinstalls the team with or without the `director` layer
-- **THEN** the runtime data in `.claude/director/` is left alone
+- **THEN** the runtime data in `.director/` is left alone
 
 ### Requirement: The status view shows one row per change
 `status` SHALL show, for each change, its step, what it waits on, when it last moved, its state and its cost. The state SHALL be decided in this order: a result that names the spend cap shows **unfinished: spend cap**, not stalled; a status file that says `archived` shows **archived, ended** or **archived, already ended** once the end-of-session check has run; a live process that last moved more than 60 minutes ago shows **stalled**; a live process shows the status file's state (running or waiting); a process that is gone with the status file not archived shows **waiting** and what it waits on when the file says `waiting`, the file's `unfinished` and its reason when one is written, and otherwise **unfinished, environment dead**.

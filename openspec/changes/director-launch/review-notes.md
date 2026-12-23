@@ -216,6 +216,28 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
     the skill as a small fix (now 29 lines; with the prompt, 39 of the owner's 40). The description line's length
     follows the other skills: non-issue.
 
+Design rework after slice run 1, round 10 (Architect):
+
+45. **[Architect, high; blocks the change]** Slice run 1's refused status write. Likely cause: `.claude/` is a
+    protected path in Claude Code. Writes there are denied in `dontAsk` before allow rules are read, and `--add-dir`
+    grants no exception; only `.claude/worktrees/` is exempt, which is why the lead's cwd works (docs: permission
+    modes, "Protected paths"; permissions, "Allow a file tool outside the working directories"). Triage: **fix in this
+    change**. The runtime data moves to `<root>/.director/` (design "Fix after slice run 1"; tasks group 5, Security
+    reviews). Inputs, `ALLOW`, mode, cap, installer, skill and profile exception are unchanged, so it is within the
+    owner's decisions and nothing is escalated. Rejected: a path-scoped allow rule (the docs say rules do not open
+    protected paths), and the status file in the worktree (lost when the worktree is removed). Before building, the
+    lead runs the experiment in the design: E1 (the new folder) and E2 (a write inside a real worktree, which run 1
+    never made) must both show no `permission_denials`; E3 (the rejected rule) is optional. Side effect for finding
+    36: protected paths mean a launched lead also cannot write `.claude/` or `.git/` inside its worktree, so a change
+    to a project's installed team or Claude settings cannot run headless. This is not R42's slice; **defer to roadmap**
+    (R43, or a backlog line), with a line in the skill when it is next edited.
+46. **[Group 5 reviews, round 11, PR #42; the lead records them]** Security: no critical or high findings; a symlink
+    planted at `<root>/.director` would be followed, as one at the old path would have been, and planting it needs
+    write access to the project root; `.director/` lacks the `.claude/` write guard, so a run record could be
+    tampered with, but a kill still needs the pid-session check. Triage: **non-issue** for this change; it joins
+    entry 36's deferred path-scoping. Engineer: no blockers or high; no `.claude/director` left in code, tests,
+    README, specs or test plan; the new test fails if the old path returns.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -265,6 +287,29 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
        the final `git log` of `$S/origin.git` main.
   6. If the run goes wrong: `kill <recorded pid>`, record what happened, leave the folder for the notes.
 
+- Slice run 1 (2026-12-23 07:01, at the owner's word "You run it now"; the lead launched it from this session): session
+  `54c6c6d2-5cf9-4a43-a7cd-9253ad35b8b8`, pid 1414342, Sonnet, cap $15. Read back:
+  - **Seen:** the real `claude` accepted the fixed argument list (empty `.err`, session started); the lead outlived the
+    launcher (alive after `launch` returned); the result JSON has the fields `status` reads (`subtype: success`,
+    `is_error`, `terminal_reason: completed`, `total_cost_usd` 0.168, `usage` with the four token fields,
+    `permission_denials`, `modelUsage` naming `claude-sonnet-5-5`); `status` read it: "unfinished, environment dead",
+    cost $0.17, "refusals: 1 (not clean)"; the run never hung under `dontAsk`; the lead did not route around the
+    refusal and said why it stopped (Honest results).
+  - **Defect (blocks the change):** the lead's first act, a `Write` of the status file
+    `.claude/director/status/contributing-line.json`, was refused in `dontAsk` ("Permission to use Write has been
+    denied because Claude Code is running in don't ask mode"), though `Write` is in `ALLOW` and the folder is passed
+    with `--add-dir`. With no status file, every run shows "environment dead" and no step. 17 turns, 21 s; the lead
+    created the change folder and stopped before the proposal. Cause not yet known: the path is under `.claude/`, or
+    `--add-dir` does not grant writes under `dontAsk`.
+  - **Not reached, unverified:** the whole step, `gh pr merge` under `dontAsk`, a command outside the list, the five
+    lead-status behaviours, the end at archive by SIGTERM, `--max-budget-usd` counting subagents (no agent was
+    called), cost against `usage.mjs`.
+  - Scope question (lead): this change needs it, so it becomes new tasks and the cycle repeats from design.
+- Fix experiment (design "Fix after slice run 1"), run by the lead 2026-12-23 on Haiku, about $0.01 in all: **E1**
+  (`<root>/.director/status/`) written, `permission_denials` `[]`; **E2** (a file inside the worktree) written, `[]`;
+  **E3** (`.claude/director/status/` with the path-scoped `Write(...)` rule) refused. The cause is the protected
+  `.claude/` path; the `.director/` fix is confirmed. Group 5 may start.
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
@@ -283,4 +328,4 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 9
+Rounds: 11

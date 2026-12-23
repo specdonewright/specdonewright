@@ -99,7 +99,7 @@ experimental, version 0.
 ## Adding the director layer
 
 Opt in with all three layers: `install --layers planning,delivery,director` (it is refused without delivery). It adds
-`.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.claude/director/`, which a
+`.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.director/`, which a
 reinstall leaves alone. The launcher runs no shell, from fixed arguments and a fixed allow-list, with a spend cap
 per launch, and ends a lead only by its recorded pid after checking it. Run `/team-director` to use it.
 

@@ -34,9 +34,9 @@ The team check SHALL treat the layer's files as it treats any installed file: a 
 - **THEN** the team check fails
 
 ### Requirement: A reinstall without `director` removes the layer and leaves its data
-A reinstall that does not ask for `director` SHALL remove the layer's two files and SHALL leave `.claude/director/` alone.
+A reinstall that does not ask for `director` SHALL remove the layer's two files and SHALL leave `.director/` alone.
 
 #### Scenario: Dropping the layer
 - **WHEN** a project that installed `director` reinstalls with `planning,delivery`
 - **THEN** the two layer files are removed
-- **AND** `.claude/director/` and its contents remain
+- **AND** `.director/` and its contents remain
