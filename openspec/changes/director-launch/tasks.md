@@ -41,6 +41,18 @@ Everything here is in a scratch folder outside this repository, never committed 
 - [x] 4.2 Write the throwaway `gh` stand-in on the scratch `PATH`: logs its arguments, answers `pr create`, `pr view` and `pr checks` as passing, and does `pr merge` with `git` against the bare repository; allow `gh pr merge` in the scratch project's settings (design 10).
 - [x] 4.3 Write a one-page run sheet in the change's notes: the commands to launch, watch `status`, read usage and end at archive, and the JSON fields to record (cost, `permission_denials`, `terminal_reason`), and the comparison of the result's cost with `usage.mjs`'s totals.
 
+## 5. Runtime data out of `.claude/` (fix after slice run 1) [agent: team-engineer]
+
+Production code: Security reviews this pull request (the profile's exception; inputs, `ALLOW`, mode and cap unchanged).
+Start only after the lead has run the experiment in design "Fix after slice run 1" and recorded that E1 and E2 passed.
+
+- [ ] 5.1 Failing tests first: in `scripts/director.test.mjs`, the data folder is `<root>/.director/` (the temp root's helper, the `--add-dir` constant `<root>/.director/status`, the first launch's `.director/.gitignore` holding `*`, the no-`/proc` refusal message naming `.director/runs/<change>.json`, the prompt's status path `<root>/.director/status/<change>.json`, the layer shipping nothing under `.director/`); a new test that launch and `status` write nothing under `<root>/.claude/` outside the worktree; in `scripts/install.test.mjs`, reinstalls with and without `director` leave `.director/` alone. Run them and confirm they fail.
+- [ ] 5.2 Edit `layers/director/.claude/team/director.mjs`: the data folder in `paths()` becomes `<root>/.director`; update the header comment and the refusal message. No other change: inputs, `ALLOW`, mode, cap, prompt template and kill check stay as they are.
+- [ ] 5.3 Change `.claude/director/` to `.director/` in `README.md` ("Adding the director layer"), the spec deltas (`specs/director-launch/spec.md`: the run record requirement and its two scenarios; `specs/director-layer/spec.md`: the reinstall requirement and scenario) and `test-plan.md` (rows First launch, A reinstall, Dropping the layer). The skill and the profile need no change.
+- [ ] 5.4 Run `node --test scripts/director.test.mjs scripts/install.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass; confirm `grep -rn "\.claude/director" layers scripts README.md openspec/changes/director-launch/specs` finds nothing.
+
+Slice rerun, after group 5 merges: reinstall the scratch project from `main` with `--layers planning,delivery,director`, relaunch the change, and record the result in the notes as in Slice run 1 (status file written, `permission_denials`, and the items run 1 did not reach). [manual: owner]
+
 ## After merge (not a group; a plain line so the gate does not count it as an open box)
 
 The slice is listed in the after-merge file and reported planned and unverified, not passing, until run (scenario: At merge).

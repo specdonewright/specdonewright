@@ -37,9 +37,10 @@ kill support (see decision 5).
      `status`. It is production code.
    - `layers/director/.claude/skills/team-director/SKILL.md`: the Director's skill, run as the main session (`/team-director`).
    - The check walks both paths, so drift in an installed copy fails `team:check` with no change to `check.mjs`.
-   - Runtime data goes in `<root>/.claude/director/`, which no manifest lists and the check does not walk:
-     `runs/<change>.json` (the launcher's log), `results/<session-id>.json` (the run's stdout) and `.err`,
-     and `status/<change>.json` (written by the lead). On first use the script writes `.claude/director/.gitignore`
+   - Runtime data goes in `<root>/.director/` (changed after slice run 1: it was `<root>/.claude/director/`, where
+     Claude Code refuses the lead's writes; see "Fix after slice run 1"). No manifest lists it and the check does not
+     walk it: `runs/<change>.json` (the launcher's log), `results/<session-id>.json` (the run's stdout) and `.err`,
+     and `status/<change>.json` (written by the lead). On first use the script writes `.director/.gitignore`
      holding `*`, so git ignores the folder and nothing needs adding to the project's own `.gitignore`. A reinstall,
      with or without `director`, leaves this folder alone.
    - *Rejected:* a `team-director` agent file. The Director is the main session the owner talks to, like `team-lead`,
@@ -63,7 +64,7 @@ kill support (see decision 5).
    **Fixed arguments:** `spawn('claude', [...], { cwd: worktree, shell: false, detached: true, stdio: ['ignore', result
    fd, err fd] })`, then `unref()`, so the lead outlives the launcher. The arguments are `-p <prompt>`,
    `--model <tier>`, `--session-id <uuid>`, `--max-budget-usd <CAP>`, `--output-format json`,
-   `--permission-mode dontAsk`, `--allowedTools <ALLOW>` and `--add-dir <root>/.claude/director/status`. The prompt is a
+   `--permission-mode dontAsk`, `--allowedTools <ALLOW>` and `--add-dir <root>/.director/status`. The prompt is a
    constant template. Only the checked change name, the session id and the status path go into it. Each launch appends
    `{ session, pid, tier, cap, started }` to `runs/<change>.json`. A relaunch, after the owner answers an escalation,
    gets a new session, and the change's cost is the sum over its sessions.
@@ -163,7 +164,7 @@ kill support (see decision 5).
       a bad tier, and a change already live. Each refusal leaves the stand-in's log empty and writes no run file.
     - launch passes exactly the fixed argument list (the prompt arrives as one argument; the session id is a UUID; the
       cap, mode, allow-list and add-dir are the constants), with cwd the worktree. It records the pid and session and
-      writes `.claude/director/.gitignore`.
+      writes `.director/.gitignore`.
     - status shows running, waiting, stalled (mtime set back with `utimesSync`), unfinished: spend cap, unfinished:
       environment dead, refusals counted from `permission_denials` with exit 0, and cost summed over two sessions.
     - kill check (Linux; reported as skipped elsewhere, never as passed): archived with a live stand-in ends it; archived
@@ -171,7 +172,7 @@ kill support (see decision 5).
       "already ended"; a gone pid says "already ended".
     - installer: `--layers director` alone and `planning,director` are refused. `planning,delivery,director` installs
       both director files, the manifest lists `director`, and `team:check` passes. `planning,delivery` writes the same
-      file list as before. A reinstall without `director` removes its files and leaves `.claude/director/` alone.
+      file list as before. A reinstall without `director` removes its files and leaves `.director/` alone.
     - the prompt holds the status-file rule and the one-command rule. This is a guard on the text, not a test of
       behaviour; the slice is the test of behaviour.
 
@@ -194,7 +195,104 @@ kill support (see decision 5).
 ## Migration Plan
 
 Opt-in. A plain reinstall writes the same files as today. `--layers planning,delivery,director` adds two files, and a
-reinstall without `director` removes them, leaving `.claude/director/` data in place. Rollback is that reinstall.
+reinstall without `director` removes them, leaving `.director/` data in place. Rollback is that reinstall.
+
+## Fix after slice run 1
+
+**What was seen** (review notes, Slice run 1): the lead's only `Write`, to
+`<root>/.claude/director/status/contributing-line.json`, was refused in `dontAsk`. The result's `permission_denials` has
+that one call. The lead made no other `Write`, so the run proves nothing yet about writes inside the worktree either.
+
+**Likely cause: `.claude/` is a protected path.** Claude Code's docs (permission modes, "Protected paths") list
+`.claude` among the protected folders, with a few exceptions, one being "Claude's own git worktrees under
+`.claude/worktrees/`". A write to a protected path is **denied in `dontAsk`**, whatever the allow rules: "the safety
+check runs before Claude Code evaluates allow rules", and the permissions page says a bare `Write` still does not
+pre-approve "writes to protected paths". `--add-dir` grants file access, not an exception: "file editing permissions
+follow the current permission mode". So `Write` in `ALLOW` and the folder in `--add-dir` could never open
+`.claude/director/`. The lead's cwd works only because `.claude/worktrees/` is the exception. *Second cause, ruled out
+on the docs:* `--add-dir` not granting writes in `dontAsk`. A bare `Write` pre-approves paths outside the working
+directories too, so the added folder is not needed for the grant. Experiment E1 tests it anyway.
+
+**Fix, smallest first. Picked: move the runtime data to `<root>/.director/`.** One constant in `paths()` (the data folder),
+the header comment and one refusal message in `director.mjs`. The `--add-dir` value and the status path in the prompt
+follow from `paths()`. The script still writes `.director/.gitignore` holding `*`, so the project's own `.gitignore` is
+untouched. All runtime data moves, not only `status/`, so it keeps one home.
+- **Inputs, `ALLOW`, mode, cap, prompt template: unchanged.** The profile's exception names inputs, not paths, so it
+  needs no edit. Security still reviews the change, because `director.mjs` is on the production list.
+- **Installer: unchanged.** It never wrote this folder. A reinstall leaves `.director/` alone, as it did
+  `.claude/director/`. `check.mjs` does not walk it.
+- **Skill: unchanged** (it names no data path). Lines counted under decision 11: 0, because the prompt's path is a value.
+- **Tests:** the paths in `scripts/director.test.mjs` (the temp root's data folder, the `--add-dir` constant, the first
+  launch's `.gitignore`, the refusal message, the prompt's status path, the layer shipping nothing under the data
+  folder) and the reinstall test in `scripts/install.test.mjs` move to `.director/`. One new assertion: launch and
+  `status` write nothing under `<root>/.claude/` other than the worktree. `npm test` cannot show what Claude Code
+  refuses; the experiment below and the slice rerun can.
+- **Text:** README's "Adding the director layer", the two spec deltas (`director-launch` run record and reinstall
+  scenario; `director-layer` reinstall requirement and scenario) and three test-plan rows name `.director/`.
+
+*Rejected:*
+- A path-scoped allow rule, such as `Write(//<root>/.claude/director/status/**)`. The docs say allow rules do not
+  pre-approve protected-path writes. Even if a CLI rule behaved differently from a settings rule, the fix would rest
+  on a behaviour the docs say does not exist. E3 checks it, as optional.
+- The lead writing its status file inside its worktree, read there by the Director. Writes there are allowed, but the
+  worktree is removed after merge, so `archived` would vanish and the row would read "environment dead". The file
+  would also be untracked in the change's checkout, where the lead runs `git add`, and ignoring it would mean editing the
+  project's `.gitignore`.
+- A folder under `.claude/worktrees/` that is not a worktree. It leans on an exception meant for Claude's worktrees.
+- `bypassPermissions`, or `--permission-prompts` with a handler: a permission skip, and outside the owner's decisions.
+- A folder outside the project (for example under `~/.cache`): one more home for each project's data, on a shared
+  machine.
+
+**Risk this exposes, not fixed here:** a launched lead (or its agents) can never write the worktree's own `.claude/`
+or `.git/` in `dontAsk`. A change to a project's installed team files or Claude settings cannot run headless. In R42
+the slice's change edits `README.md`, so this does not block. The skill should say so when it is next edited; that is
+for R43, or a backlog line.
+
+**Experiment before building** (the lead runs it; a few cents on Haiku; never in a repository). It needs the real
+layout: a git project with a real worktree under `.claude/worktrees/`, used as cwd. E2 checks that the lead's ordinary
+writes in its worktree are allowed, since run 1 never made one.
+
+```sh
+X=/tmp/claude-1000/-home-jlevsen-projects-agent-team/023daa38-db6b-4b8c-b94c-0d8f4990e060/scratchpad/r42-exp
+mkdir -p $X
+git init -q $X/proj
+git -C $X/proj -c user.name=exp -c user.email=exp@example.invalid commit -q --allow-empty -m init
+git -C $X/proj worktree add -q .claude/worktrees/wt -b wt
+mkdir -p $X/proj/.director/status $X/proj/.claude/director/status
+cd $X/proj/.claude/worktrees/wt
+
+# E1, the fix: the new data folder, granted as the launcher will grant it
+claude -p "Write the file $X/proj/.director/status/e1.json with the text ok, then stop" --model haiku \
+  --max-budget-usd 0.5 --output-format json --permission-mode dontAsk --allowedTools Write \
+  --add-dir $X/proj/.director/status > $X/e1.json
+
+# E2, the lead's ordinary work: a file inside its worktree
+claude -p "Write the file $X/proj/.claude/worktrees/wt/e2.txt with the text ok, then stop" --model haiku \
+  --max-budget-usd 0.5 --output-format json --permission-mode dontAsk --allowedTools Write \
+  --add-dir $X/proj/.director/status > $X/e2.json
+
+# E3, optional: the rejected path-scoped rule on the old folder
+claude -p "Write the file $X/proj/.claude/director/status/e3.json with the text ok, then stop" --model haiku \
+  --max-budget-usd 0.5 --output-format json --permission-mode dontAsk \
+  --allowedTools Write "Write(/$X/proj/.claude/director/status/**)" \
+  --add-dir $X/proj/.claude/director/status > $X/e3.json
+```
+
+Read each result (the first line once per result file, `e1.json`, `e2.json`, `e3.json`):
+
+```sh
+node -e 'const r=require(process.argv[1]);console.log(r.subtype,r.total_cost_usd,JSON.stringify(r.permission_denials))' $X/e1.json
+ls -l $X/proj/.director/status/e1.json $X/proj/.claude/worktrees/wt/e2.txt $X/proj/.claude/director/status/e3.json
+```
+
+- **Fix confirmed:** E1 and E2 both show `permission_denials` `[]` and the file exists holding `ok`. Build group 5.
+- **E1 refused:** the cause is not (only) `.claude/`. Stop and return to design with E1's denial.
+- **E2 refused:** the worktree exception does not cover a worktree made with `git worktree add`. A launched lead could
+  write nothing. Stop and return to design, since this blocks the whole slice, not only the status file.
+- **E3:** a refusal confirms the cause. If it passes, record that and still build the `.director/` fix, for the reason
+  given under *Rejected*.
+- The user-level `~/.claude/settings.json` applies to these runs as it does to a launched lead. If it allows `Write`
+  rules of its own, say so with the result.
 
 ## Open Questions
 

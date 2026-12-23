@@ -216,6 +216,22 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
     the skill as a small fix (now 29 lines; with the prompt, 39 of the owner's 40). The description line's length
     follows the other skills: non-issue.
 
+Design rework after slice run 1, round 10 (Architect):
+
+45. **[Architect, high; blocks the change]** Slice run 1's refused status write. Likely cause: `.claude/` is a
+    protected path in Claude Code. Writes there are denied in `dontAsk` before allow rules are read, and `--add-dir`
+    grants no exception; only `.claude/worktrees/` is exempt, which is why the lead's cwd works (docs: permission
+    modes, "Protected paths"; permissions, "Allow a file tool outside the working directories"). Triage: **fix in this
+    change**. The runtime data moves to `<root>/.director/` (design "Fix after slice run 1"; tasks group 5, Security
+    reviews). Inputs, `ALLOW`, mode, cap, installer, skill and profile exception are unchanged, so it is within the
+    owner's decisions and nothing is escalated. Rejected: a path-scoped allow rule (the docs say rules do not open
+    protected paths), and the status file in the worktree (lost when the worktree is removed). Before building, the
+    lead runs the experiment in the design: E1 (the new folder) and E2 (a write inside a real worktree, which run 1
+    never made) must both show no `permission_denials`; E3 (the rejected rule) is optional. Side effect for finding
+    36: protected paths mean a launched lead also cannot write `.claude/` or `.git/` inside its worktree, so a change
+    to a project's installed team or Claude settings cannot run headless. This is not R42's slice; **defer to roadmap**
+    (R43, or a backlog line), with a line in the skill when it is next edited.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -302,4 +318,4 @@ Group 1 reviews, round 6 (PR #38; the reviewers did not edit files, the lead rec
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 9
+Rounds: 10
