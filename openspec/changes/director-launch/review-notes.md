@@ -264,6 +264,33 @@ Design rework after slice run 1, round 10 (Architect):
     confirmed it. Owner decision 7: keep the list as a partial guard and require branch protection on all branches.
     The lead reworded the skill line (still 30 lines) and corrected the design's "caught by `--force*`" claim.
 
+Design rework for owner decisions 8 and 9, round 16 (Architect):
+
+51. **[Architect; triaged: Engineer, tasks group 8, design "Permission modes"; in scope]** A `mode` input from
+    `default`, `allow-all`, `manual`. `default` keeps today's exact list. `allow-all` swaps `ALLOW` for `Read Edit Write
+    Glob Grep Skill Agent Bash` and keeps `DENY` and `dontAsk`. `manual` spawns `gnome-terminal --working-directory <wt>
+    -- claude <prompt> --model --session-id --permission-mode manual --allowedTools ALLOW --disallowedTools DENY
+    --add-dir`, with no shell. The lead learns its mode from one constant prompt line, and the `default` line names
+    `git switch`. The prompt stays 10 lines (two old lines merged), the skill 30. Nothing escalated.
+52. **[Architect, high; triaged: in scope, design "Manual mode"]** The task assumed the manual pid is the terminal's
+    child. It is not: `gnome-terminal` is a D-Bus client, and the command runs under `gnome-terminal-server` (this
+    session's own process tree shows it), so the spawned pid is neither the lead nor its parent. Smallest honest form:
+    find the pid by the exact `--session-id <uuid>`, among the user's own processes, with no `--` before it. Record it
+    only if exactly one matches, and keep the unchanged `checkPid` before any kill. Otherwise record nothing and end
+    nothing. Rejected: the client pid, the terminal's `children`, and a pid-writing wrapper (needs a shell).
+53. **[assumed; owner to confirm, not escalated]** `manual` has **no spend cap**: `--max-budget-usd` works only with
+    `--print`. It follows from decision 8 (an ordinary interactive session) but departs from decision 5's $15 per
+    launch. The skill says "no cap"; the owner watches the window. Say so if you want `manual` refused instead.
+54. **[Security to weigh; owner's risk under decision 8; not blocking]** `allow-all` lets a lead get round `DENY`
+    (`bash -c`, git aliases, `env`), reach the network, write outside the project, and use `gh` with the owner's token.
+    With an admin token, `gh api` can turn off the branch protection that decision 7 relies on. In slice run 6, a real
+    `gh` reached by its full path is the one way out of the scratch setup. Triage: **record**; Security reviews group
+    8; a guard beyond the owner's preset would be a new decision, so it is not designed here.
+55. **[assumed; the slice checks]** Two CLI facts from `claude --help` only, never run: `--permission-mode manual` is
+    the asking mode, and an interactive `claude` takes the prompt as its first positional argument. Also unverified:
+    whether gnome-terminal passes `PATH` to the new tab so `claude` resolves. Run 6 uses `allow-all`, so `manual` stays
+    unverified until the owner opens one.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -403,4 +430,4 @@ Design rework after slice run 1, round 10 (Architect):
    A new launcher input from a fixed list; `allow-all` widens what a lead may run. The profile's exception gains it.
 9. (2026-12-23) Build the presets, then finish the slice with `allow-all` (run 6).
 
-Rounds: 15
+Rounds: 16

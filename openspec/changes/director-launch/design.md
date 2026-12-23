@@ -60,6 +60,7 @@ kill support (see decision 5).
    - session id: `crypto.randomUUID()`, generated inside the script and never taken as input.
    - refused if `runs/<change>.json` names a session whose process is still alive (the decision 5 check), so a change
      never has two live leads.
+   - permission mode (added after slice run 5): one of `default`, `allow-all`, `manual`; see "Permission modes".
 
    **Fixed arguments:** `spawn('claude', [...], { cwd: worktree, shell: false, detached: true, stdio: ['ignore', result
    fd, err fd] })`, then `unref()`, so the lead outlives the launcher. The arguments are `-p <prompt>`,
@@ -141,6 +142,7 @@ kill support (see decision 5).
      `claude` with no shell, from fixed arguments whose only inputs are a change name that matches a fixed pattern and
      names an existing worktree, a model tier from a fixed list, and a generated session id. It ends a process only by
      its recorded pid, after checking that the pid is still that session. Security reviews every change to it."
+     Replaced after slice run 5 by the line in "Permission modes", which adds the mode input.
 
 10. **The slice's stand-in for GitHub.** The real run is manual and owner-approved, in a scratch project, with no real
     remote (entry 23). `origin` is a local bare repository in the scratch folder, and `gh` is a throwaway stand-in on
@@ -354,6 +356,156 @@ decision 7).
   the pull request) and `--mirror` and `--prune`, which delete remote branches and were not tried.
 - Nothing changes what a lead may run beyond the owner-approved narrowing, so nothing is escalated.
 
+## Permission modes (owner decisions 8 and 9)
+
+**Seen** (review notes, Slice runs 2 to 5): a launched lead learns its allow-list only from refusals. Run 5 stopped on a
+refused `git checkout <branch>` though `git switch` was allowed. The owner chose three presets (decision 8), then
+slice run 6 with `allow-all` (decision 9).
+
+**The input.** `launch <change> [<tier>] [<mode>]`. `MODES = ['default', 'allow-all', 'manual']`, a constant, and the
+default is `default`. It is checked with the other inputs, before anything is written or started. A bad mode gets "Not a
+mode (default, allow-all, manual): <value>. Nothing was started." and exit 2. A mode needs the tier before it; the skill
+always passes both. The mode is only a key. It picks constants (an allow string, a prompt line, the program to start),
+and its text never reaches an argument. Each run record gains `mode`, and a record with no `mode` reads as `default`.
+`status` shows `mode: <m>` in the row.
+- *Rejected:* a `--mode` flag (a parser for one input); tier and mode in either order (two ways to say one thing).
+
+**Argument lists** (`P` = the prompt, `S` = the status folder `<root>/.director/status`, `U` = the session id):
+- `default`: unchanged: `spawn('claude', ['-p', P, '--model', tier, '--session-id', U, '--max-budget-usd', '15',
+  '--output-format', 'json', '--permission-mode', 'dontAsk', '--allowedTools', ALLOW, '--disallowedTools', ...DENY,
+  '--add-dir', S])`. The existing exact-list test must pass unchanged.
+- `allow-all`: the same list, with `ALLOW_ALL = 'Read Edit Write Glob Grep Skill Agent Bash'` in place of `ALLOW`.
+  The same `DENY`, `dontAsk`, cap, output and result file. Never `bypassPermissions` or
+  `--dangerously-skip-permissions` (the managed policy here disables both anyway). Protected paths (`.claude/`, `.git/`)
+  stay refused, as in `default`.
+- `manual`: `spawn('gnome-terminal', ['--working-directory', cwd, '--', 'claude', P, '--model', tier, '--session-id', U,
+  '--permission-mode', 'manual', '--allowedTools', ALLOW, '--disallowedTools', ...DENY, '--add-dir', S], { cwd,
+  shell: false, detached: true, stdio: ['ignore', 'ignore', err fd] })`, then `unref()`. `cwd` is the checked worktree
+  realpath, the same value `default` uses as its spawn cwd. The fields after `--` are an ordinary interactive `claude`
+  with the prompt as its positional argument, where `-p` used to sit. No `-p`, no `--max-budget-usd` and no
+  `--output-format`: `claude --help` says those two work only with `--print`. `--permission-mode manual` is the asking
+  mode in this CLI's list (`acceptEdits, auto, bypassPermissions, manual, dontAsk, plan`). It is fixed so a user
+  setting cannot pick another mode. `ALLOW` and `DENY` stay, so the owner is asked only about commands off the list,
+  and the push guard holds. gnome-terminal runs everything after `--` as an argument vector, with no shell. stderr goes
+  to `results/<U>.err` (for "cannot open display"). No result `.json` file is opened.
+  - **`gnome-terminal`, not `x-terminal-emulator`:** here the latter is a Perl wrapper (`gnome-terminal.wrapper`) that
+    rewrites its arguments, and it points at a different program on each machine. The launcher's argument contract
+    would then depend on a script it does not own. A missing `gnome-terminal` gets "Could not start gnome-terminal ..."
+    and no run is recorded, as a missing `claude` does today.
+  - **`--working-directory` as well as the spawn cwd:** the lead must start in its worktree, not on `main`. This
+    session does not confirm that gnome-terminal hands the client's cwd to the new tab, so the folder is passed
+    explicitly. It is the checked path, not new input.
+
+**The prompt: one constant line per mode, still 10 lines.** Line 1 becomes `You are team-lead for the change
+\`<change>\`. Run the change from where its notes stand.` (today's lines 1 and 2, with "started with no window" moved
+into the mode line). Line 2 is `MODE_LINE[mode]`:
+- `default`: "Mode default: started with no window; no one answers prompts; only a fixed list of single commands is
+  allowed. Use git switch <branch> to change branch and git switch -c <new> to create one (not git checkout), git fetch
+  to read the remote, git merge to bring main in, and Glob, Read or Grep, not ls, cat or grep."
+- `allow-all`: "Mode allow-all: started with no window; no one answers prompts; any single shell command is allowed
+  except forced and delete pushes."
+- `manual`: "Mode manual: the owner watches this terminal and answers permission prompts; wait for the answer, never
+  route around a refusal."
+
+Lines 3 to 10 are today's lines 3 to 10, unchanged. No mode line says "claude", which the existing test checks. The
+count is unchanged: prompt 10 and skill 30, so 40 of the owner's 40 (decision 4). The owner need not raise it.
+*Rejected:* listing the whole allow-list in the prompt, which would take three or more lines and copy `ALLOW` a second
+time. Also rejected: a line only in `default`, which would leave the other modes with the old "no one answers prompts"
+line 1, false in `manual`.
+
+**The skill (still 30 lines).** Lines 13 to 18 are rewritten in place. The text, for the Engineer to wrap at 120:
+"**Launch:** run `git worktree add ...` from the project root, then `node .claude/team/director.mjs launch <change>
+<tier> <mode>`, the model as the tier (`haiku`, `sonnet`, `opus`). Mode, only as the owner says: `default` (fixed list),
+`allow-all` (any one command but forced pushes) or `manual` (a window; the owner answers prompts; no cap; cost from the
+usage reader). It refuses a bad input, a missing worktree, or a change running or that it cannot check. The project's
+own Claude Code settings still apply on top: tell the owner so; add no rule. Forced and delete pushes are not fully
+blocked: first confirm branch protection on all branches." Every phrase the skill test asserts is kept.
+
+**Manual mode: the pid, `status` and the kill check.**
+- **The spawned pid is not the lead.** `gnome-terminal` is a client. It asks `gnome-terminal-server` (a D-Bus service)
+  for a tab and exits. The command runs as the server's child. This session's own process tree shows it: `claude` ->
+  `bash` -> `/usr/libexec/gnome-terminal-server` -> `systemd --user`. So "the terminal's child" cannot be read from the
+  spawned pid, even with `--wait`: the client is never the lead's parent. Recording the spawned pid would point at a
+  process that is gone within a second, which a later process could reuse.
+- **Picked: find the pid by the session id, then record it.** A new exported `findSession(session, proc = '/proc')`
+  reads every numeric `<proc>/<pid>/`. It keeps a process only if all three hold:
+  - the folder's owner uid is `process.getuid()`, so on a shared machine another user's process is never picked;
+  - its `cmdline`, split on NUL, has `--session-id` followed by the recorded uuid (the `checkPid` test);
+  - no `--` element comes before that `--session-id`. This leaves out the gnome-terminal client (`gnome-terminal ...
+    -- claude ...`) while it is alive.
+
+  If exactly one process remains, its pid is returned. Zero or several return null, and nothing is guessed. `launch`
+  polls `findSession` every 0.5 s for up to `FIND_WAIT = 10` s. It records `{ session, pid, tier, mode: 'manual', cap:
+  null, started }`, with `pid` null if nothing was found, and prints which case happened. If `pid` is still null,
+  `status` calls `findSession` again and writes the pid it finds into the run record (one write, like `ended`).
+  `sessionsOf` keeps a `manual` record whose `pid` is null. `launchRefusal` resolves a null pid the same way before
+  it decides.
+- **The kill check is unchanged and still honest.** Once recorded, the pid goes through the same `checkPid(pid,
+  session)` before every liveness answer and before the one SIGTERM at archive, as in `default`. A reused pid would
+  need `--session-id <our uuid>` to pass, and the uuid is generated inside the script. The lookup uses an exact uuid
+  in a fixed position, not a name or pattern. It only finds a candidate, and the kill still needs the check on a
+  recorded pid. With no `/proc`, `findSession` returns null and `checkPid` returns `no-proc`. Nothing is ended, as
+  today.
+- **What `status` can know of a manual session:** the status file (step, waiting on, state, last moved, stalled) and
+  liveness from the found pid, as before. **No result JSON:** no cost, tokens, refusal count or "spend cap" state. The
+  row's cost covers only the sessions that have a result. For each manual session the existing note prints, marked
+  `(manual)`: "no result file; in the worktree run: `node .claude/skills/team-usage/usage.mjs <id>`". While the pid is
+  null, the row shows the status file's state and adds "manual: no claude process found for session <id> (none, or
+  more than one)". It is never shown as alive. At archive, `status` ends a found, checked manual session as it ends any
+  other. The window then closes, which the owner sees.
+- **No spend cap in `manual`.** `--max-budget-usd` works only with `--print`, so an interactive session has no cap. The
+  owner watches the window. Decision 8 makes it an ordinary interactive session, and the cap cannot be kept there. The
+  record says `cap: null`, and the skill says "no cap". It is logged for the owner to confirm.
+- *Rejected:* the spawned (client) pid (gone at once; not the lead). Reading the terminal pid's `children` (empty for
+  gnome-terminal for the same reason; works only for xterm-style terminals, and none is installed). A wrapper that
+  writes its pid and then execs `claude`: it needs `sh -c`, a shell, or a Node wrapper, which cannot exec, so its pid
+  is not the lead's. Not tracking manual sessions at all: honest, but every manual row would read "environment dead".
+  It stays the fallback: when the lookup cannot decide, nothing is recorded or ended.
+
+**Profile exception line (replaces the current one).** "**Exception (owner, 2026-12-23):**
+`layers/director/.claude/team/director.mjs` may start `claude` with no shell, from fixed arguments whose only inputs
+are a change name that matches a fixed pattern and names an existing worktree, a model tier from a fixed list, a
+permission mode from a fixed list (`default`, `allow-all`, `manual`), and a generated session id. In `manual` it starts
+`gnome-terminal` with fixed arguments that run that `claude` directly. It ends a process only by its recorded pid (in
+`manual`, found by that session id among the user's own processes), after checking that the pid is still that session.
+Security reviews every change to it."
+
+**Risks (for Security; not fixed here):**
+- `allow-all` admits any command. That includes ways round `DENY`, which matches command text: `bash -c 'git push
+  -f'`, `git -c alias.p=push p --force`, `env git push --force`. It also admits network calls, writes outside the
+  project, and `gh` with the owner's token (`gh api`, `gh repo`). Branch protection (decision 7) bounds the remote
+  branches only if the token cannot change protection, and an admin token can. Each `allow-all` launch is the owner's
+  word. Logged as an open question.
+- In slice run 6, the scratch `PATH` puts the `gh` stand-in first, but under `allow-all` a lead could still run a real
+  `gh` by its full path.
+- Under `allow-all`, `dontAsk` may still refuse some commands that Claude Code treats as needing a prompt. If it does,
+  the slice records them under `permission_denials`.
+
+**Tests** (`scripts/director.test.mjs`, failing first; no real `claude` or terminal):
+- New stand-in `scripts/fixtures/director/gnome-terminal` on the test `PATH`, a Node script. It logs argv, cwd and its
+  own pid. It finds the first `--` and spawns the argv after it with `shell: false`, detached and unref'd, so the
+  stand-in `claude` is not its waited child. Then it exits, as the real client does. An environment variable picks
+  `stay` (the stand-in terminal sleeps until killed, so two processes hold the uuid) or `none` (no child: a window that
+  never opened).
+- Mode refusals: `launch x sonnet bogus`, `launch x sonnet ''` and `launch x sonnet default extra` are each refused,
+  with an empty log and no run record. `launch x` and `launch x sonnet default` give exactly today's list, and the
+  record says `mode: 'default'`.
+- `allow-all`: today's list with `ALLOW_ALL` as the `--allowedTools` value, the same `DENY` elements and `dontAsk`,
+  and no `bypassPermissions` or `--dangerously-skip-permissions` anywhere in argv or source.
+- `manual`: the terminal's argv is exactly the list above, and its cwd and `--working-directory` are the worktree. The
+  claude stand-in's argv has no `-p`, `--max-budget-usd` or `--output-format`, and the prompt is its first argument.
+  The recorded pid is the claude stand-in's pid, not the terminal's. With `stay`, it is still the claude stand-in's
+  (the `--` rule). With `none`, the pid is null after the wait, `status` adds the "no claude process found" note, and
+  nothing is ended. No `results/<U>.json` exists.
+- Prompt: for each mode, at most 10 lines; line 2 is that mode's constant; the `default` line holds `git switch`;
+  `manual` does not hold "no one answers prompts"; every existing prompt assertion still holds in all three modes.
+- Kill check (Linux; skipped elsewhere): a manual session with status `archived` is ended through `checkPid`, and the
+  `stay` terminal stand-in is left alive. A manual record whose pid is null is resolved by `status` and written back.
+  `findSession` with two matching stand-ins returns null. `findSession` with a missing proc folder returns null.
+- Skill: at most 30 lines; holds `launch <change> <tier> <mode>`, the three mode names and "no cap"; the existing
+  assertions hold.
+
 ## Open Questions
 
 Entry 25, in the review notes: the owner's yes for at most +40 net lines in the new layer's text (principle 9).
+Group 8 keeps it at 40 (prompt 10, skill 30).
