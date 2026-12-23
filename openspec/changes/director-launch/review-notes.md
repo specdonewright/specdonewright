@@ -100,4 +100,13 @@ Architect, proposal review, round 1.
 
 ## Owner decisions
 
+1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
+   the installer writes (the installer learns the `director` layer name).
+2. (2026-12-23, Q2) The launcher is a script: Node spawn, no shell, fixed arguments, checked inputs (change name naming
+   an existing worktree, a tier from the profile, a generated session id), the prompt, allow-list, `dontAsk` mode and
+   spend cap fixed in it, and a kill only after checking the pid is still its session. Accepted as a named exception
+   to the hard stop.
+3. (2026-12-23, on 1 and 2 together) The exception covers the shipped launcher in `layers/director/`: it joins the
+   profile's production-code list and Security reviews every change to it.
+
 Rounds: 1
