@@ -585,3 +585,21 @@ test('a lead started by hand writes none: the status rule lives only in the laun
     }
   }
 });
+
+// the Director's skill
+
+test('the skill: at most 30 lines, holds the launch, status and relaunch rules', () => {
+  const text = readFileSync(join(REAL_ROOT, 'layers/director/.claude/skills/team-director/SKILL.md'), 'utf8');
+  assert.ok(text.trimEnd().split('\n').length <= 30);
+  assert.ok(text.includes('git worktree add .claude/worktrees/<change> -b change/<change>'));
+  assert.match(text, /model it names for `team-lead`/);
+  assert.match(text, /director\.mjs launch <change> <tier>/);
+  assert.match(text, /director\.mjs status/);
+  assert.match(text, /project's own Claude Code settings still apply/);
+  assert.match(text, /Only on the owner's word|only on the owner's word/);
+  assert.match(text, /Never on your own/);
+  for (const row of ['running', 'waiting', 'stalled', 'spend cap', 'environment dead', 'archived, ended', 'refusals']) {
+    assert.ok(text.includes(row), row);
+  }
+  assert.doesNotMatch(text, /director\.mjs end|kill/i, 'the skill ends no process itself');
+});

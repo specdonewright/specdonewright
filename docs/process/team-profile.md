@@ -60,11 +60,17 @@ Also read when relevant: [findings](../findings/) (input, never requirements), [
 ## Security scope
 
 **Production code** is `scripts/install.mjs`, `scripts/semver.mjs`, `layers/planning/.claude/team/check.mjs`,
-`layers/delivery/.claude/team/gate.mjs` and `layers/delivery/.claude/skills/team-usage/usage.mjs`: they
+`layers/delivery/.claude/team/gate.mjs`, `layers/delivery/.claude/skills/team-usage/usage.mjs` and
+`layers/director/.claude/team/director.mjs`: they
 write into, or run inside, other people's projects. Security reviews a pull request that changes them.
 
 **Hard stops:** an install that writes or deletes outside its target; running anything but `git`, or a shell, with
 arguments built from input; a layer file telling an installed agent to send a project's content outside the project.
+
+**Exception (owner, 2026-12-23):** `layers/director/.claude/team/director.mjs` may start `claude` with no shell, from
+fixed arguments whose only inputs are a change name that matches a fixed pattern and names an existing worktree, a
+model tier from a fixed list, and a generated session id. It ends a process only by its recorded pid, after checking
+that the pid is still that session. Security reviews every change to it.
 
 **Not a finding:** what a role or skill advises, and the tests' temporary folders.
 

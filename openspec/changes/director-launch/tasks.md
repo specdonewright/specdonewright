@@ -27,11 +27,11 @@ Production code: Security reviews this pull request.
 
 Within the owner's yes (decision 4): at most 40 net lines in the layer's skill and launch prompt; 0 in `layers/planning` and `layers/delivery`.
 
-- [ ] 3.1 Write `layers/director/.claude/skills/team-director/SKILL.md`, at most 30 lines: creates the worktree with `git worktree add .claude/worktrees/<change> -b change/<change>`, reads the profile's model for `team-lead` and passes it as the tier, runs `launch` and `status`, says the project's own settings still apply, shows the owner what each row means, and relaunches only on the owner's word.
-- [ ] 3.2 Confirm the launch prompt in `director.mjs` is at most 10 lines (group 1.8 guards it) and count the net lines of the skill and prompt; report the count in the pull request. If above 40, stop for the owner.
-- [ ] 3.3 Edit `docs/process/team-profile.md` Security scope: add `layers/director/.claude/team/director.mjs` to the production list's sentence and add the exception line of design decision 9 after the hard stops.
-- [ ] 3.4 Add a `director` bullet and a short "Adding the director layer" note to `README.md` (requires delivery; opt-in; the launcher's rules in one line).
-- [ ] 3.5 Run `npm test` and `npm run team:check` and confirm they pass; confirm `git diff --stat` shows no change under `layers/planning` or `layers/delivery`.
+- [x] 3.1 Write `layers/director/.claude/skills/team-director/SKILL.md`, at most 30 lines: creates the worktree with `git worktree add .claude/worktrees/<change> -b change/<change>`, reads the profile's model for `team-lead` and passes it as the tier, runs `launch` and `status`, says the project's own settings still apply, shows the owner what each row means, and relaunches only on the owner's word.
+- [x] 3.2 Confirm the launch prompt in `director.mjs` is at most 10 lines (group 1.8 guards it) and count the net lines of the skill and prompt; report the count in the pull request. If above 40, stop for the owner.
+- [x] 3.3 Edit `docs/process/team-profile.md` Security scope: add `layers/director/.claude/team/director.mjs` to the production list's sentence and add the exception line of design decision 9 after the hard stops.
+- [x] 3.4 Add a `director` bullet and a short "Adding the director layer" note to `README.md` (requires delivery; opt-in; the launcher's rules in one line).
+- [x] 3.5 Run `npm test` and `npm run team:check` and confirm they pass; confirm `git diff --stat` shows no change under `layers/planning` or `layers/delivery`.
 
 ## 4. The slice: scratch project preparation [agent: team-engineer]
 
