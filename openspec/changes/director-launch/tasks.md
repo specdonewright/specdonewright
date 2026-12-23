@@ -57,9 +57,9 @@ Slice rerun, after group 5 merges: reinstall the scratch project from `main` wit
 
 Production code: Security reviews this pull request (`ALLOW` changes; inputs, mode and cap unchanged). Design "Fix after slice run 3".
 
-- [ ] 6.1 Failing tests first in `scripts/director.test.mjs`: the argument list's `--allowedTools` value carries `Bash(git checkout -b:*)`, `Bash(git fetch:*)`, `Bash(git pull --ff-only:*)`, `Bash(git mv:*)` and `Bash(git rm:*)` after `Bash(git rev-parse:*)` and holds no bare `Bash(git checkout`, `git restore`, `git rebase`, `git stash`, `git reset`, `git clean` or `gh pr merge` rule and no bare `Bash` or `Bash(git:*)`; the prompt is still at most 10 lines and holds the sentence "A refused command is not a ban on Bash; use Glob or Read to list files." Run them and confirm they fail.
-- [ ] 6.2 Edit `layers/director/.claude/team/director.mjs`: the five rules in `ALLOW`, and the sentence added to the one-command prompt line (no new line). Nothing else.
-- [ ] 6.3 Update the spec's allow-list wording and test-plan row only if they name the list; run `node --test scripts/director.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass; confirm `git diff --stat` shows no change under `layers/planning`, `layers/delivery` or the skill.
+- [x] 6.1 Failing tests first in `scripts/director.test.mjs`: the argument list's `--allowedTools` value carries `Bash(git checkout -b:*)`, `Bash(git fetch:*)`, `Bash(git pull --ff-only:*)`, `Bash(git mv:*)` and `Bash(git rm:*)` after `Bash(git rev-parse:*)` and holds no bare `Bash(git checkout`, `git restore`, `git rebase`, `git stash`, `git reset`, `git clean` or `gh pr merge` rule and no bare `Bash` or `Bash(git:*)`; the prompt is still at most 10 lines and holds the sentence "A refused command is not a ban on Bash; use Glob or Read to list files." Run them and confirm they fail.
+- [x] 6.2 Edit `layers/director/.claude/team/director.mjs`: the five rules in `ALLOW`, and the sentence added to the one-command prompt line (no new line). Nothing else.
+- [x] 6.3 Update the spec's allow-list wording and test-plan row only if they name the list; run `node --test scripts/director.test.mjs`, then `npm test` and `npm run team:check`, and confirm they pass; confirm `git diff --stat` shows no change under `layers/planning`, `layers/delivery` or the skill.
 
 Slice run 4, after group 6 merges: relaunch and record the result as in Slice run 1 [manual: owner].
 

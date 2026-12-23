@@ -19,8 +19,10 @@ const PROC = existsSync('/proc/self/cmdline');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const ALLOW = 'Read Edit Write Glob Grep Skill Agent Bash(git status:*) Bash(git diff:*) Bash(git log:*) '
   + 'Bash(git show:*) Bash(git add:*) Bash(git commit:*) Bash(git switch:*) Bash(git branch:*) Bash(git merge:*) '
-  + 'Bash(git push:*) Bash(git worktree:*) Bash(git rev-parse:*) Bash(gh pr create:*) Bash(gh pr view:*) '
-  + 'Bash(gh pr checks:*) Bash(npm test:*) Bash(npm run team:check:*) Bash(npm run team:gate:*) Bash(openspec:*) '
+  + 'Bash(git push:*) Bash(git worktree:*) Bash(git rev-parse:*) Bash(git checkout -b:*) '
+  + 'Bash(git fetch:*) Bash(git pull --ff-only:*) Bash(git mv:*) Bash(git rm:*) Bash(gh pr create:*) '
+  + 'Bash(gh pr view:*) Bash(gh pr checks:*) Bash(npm test:*) Bash(npm run team:check:*) '
+  + 'Bash(npm run team:gate:*) Bash(openspec:*) '
   + 'Bash(node .claude/skills/team-usage/usage.mjs:*)';
 
 const started = []; // [{ pid, label }] every process a test started, ended by pid in after()
@@ -584,6 +586,29 @@ test('the launch prompt: at most 10 lines, names change, session and status path
   assert.match(prompt, /usage/i);
   const bare = prompt.replaceAll(join(w.root, '.director/status/x.json'), '<file>');
   assert.doesNotMatch(bare, /claude/i, 'the status file rule names no tool');
+});
+
+test('the allow list: five everyday git rules after rev-parse, no discarding or broad rule', async () => {
+  const w = world();
+  await launched(w, 'x');
+  const argv = logLines(w)[0].argv;
+  const allow = argv[argv.indexOf('--allowedTools') + 1];
+  assert.ok(allow.includes('Bash(git rev-parse:*) Bash(git checkout -b:*) Bash(git fetch:*) '
+    + 'Bash(git pull --ff-only:*) Bash(git mv:*) Bash(git rm:*) '));
+  const rules = allow.split(/ (?=Bash\()/);
+  for (const bad of ['Bash', 'Bash(git:*)', 'Bash(git checkout:*)', 'Bash(git restore:*)', 'Bash(git rebase:*)',
+    'Bash(git stash:*)', 'Bash(git reset:*)', 'Bash(git clean:*)', 'Bash(gh pr merge:*)']) {
+    assert.ok(!rules.includes(bad), bad);
+  }
+  assert.ok(!allow.split(' ').includes('Bash'));
+});
+
+test('the launch prompt tells the lead a refused command is not a ban on Bash', async () => {
+  const w = world();
+  await launched(w, 'x');
+  const prompt = logLines(w)[0].argv[1];
+  assert.ok(prompt.split('\n').length <= 10);
+  assert.ok(prompt.includes('A refused command is not a ban on Bash; use Glob or Read to list files.'));
 });
 
 test('a lead started by hand writes none: the status rule lives only in the launcher, not in the shared layers', () => {
