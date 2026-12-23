@@ -37,6 +37,7 @@ Write only to the change folder, the living test plan and help docs.
 - **Failure protocol:** classify each failure as flow, machine or app before anyone fixes it. Rerun it once, alone:
   a pass is logged as a flake, a second failure is a finding. Stop the run if the same failure shows in two parts.
   After a fix, rerun the failed check and everything that uses what the fix touched.
+  Check the environment is up first, and stop after two crashes of one kind, as Honest results says.
 - **Triage:** a triage agent takes one failure class per round and reports summaries only (counts, check names,
   verdict), not logs.
 

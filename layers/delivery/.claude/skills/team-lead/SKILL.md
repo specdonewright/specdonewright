@@ -68,6 +68,6 @@ human as for a change.
 ## Done when
 
 The change is archived and its retro drafted, or stopped at a checkpoint with its state clear. Check what agents claim
-where you can: a report can be empty or say more than was done. Give the human a short report: what was done,
-what is open, and the token totals by role. If this run is a trial, add it to the trials log the profile names, and
-leave the scores the human must give blank.
+where you can, as `delivery.md`'s Honest results says: a report can be empty or say more than was done. Give the
+human a short report: what was done, what is open, and the token totals by role. If this run is a trial, add it to the
+trials log the profile names, and leave the scores the human must give blank.

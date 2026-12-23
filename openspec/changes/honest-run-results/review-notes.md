@@ -23,6 +23,8 @@
 
 - SQE, test plan round 3 (blockers and high only): **none**. Every scenario has a test phrase or the staged check and a task; design wording keeps every asserted phrase. Medium, noted in the plan: "A count with a second source that agrees" is only partly text-testable.
 
+- Engineer review, PR #35 groups 1-3, round 4 (blockers and high only): **none**. Wording matches design Decision 1 verbatim; every spec requirement is carried; the 7 new tests fail (7 of 7) on `main`'s layers and pass on the branch; net layer lines +10 (delivery.md +9, team-sqe +1, team-lead 0 by rewrap); no added line over 120; one home, skills only point; no clash with Slow checks or Shared machine; nothing sends content outside the project. `npm test` 304 pass, 0 fail, 2 skipped; `team:check` passed. **non-issue**
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -34,4 +36,4 @@
 
 ## Owner decisions
 
-Rounds: 3
+Rounds: 4
