@@ -11,9 +11,15 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | 4 | Product | proposal | How is the exit test (owner holds a port; run outlives an interrupted shell) verified at merge? | non-issue | The roadmap's M4 exit test already names the staged run, and Slow checks and Manual steps already say how it is run and marked (`[manual: owner]`, after merge, unverified at merge). SQE plans it. |
 | 5 | Product | proposal | Should the rule be enforced (hook, sandbox, allow-list), not only guidance? | defer to roadmap | Owner: R42 (per-role allow-lists of single commands). Out of scope here. |
 | 6 | Product | proposal | Does the Director's launcher in R42 need more than "kill by recorded pid only"? | non-issue | The spike ([2026-12-22-spike-director-launch.md](../../../docs/planning/2026-12-22-spike-director-launch.md)) already uses recorded pid and `claude stop`; this rule matches it. |
+| 7 | Architect | proposal | Review round 1, blockers and high only: none found. The proposal is one change, needs no script, schema or installer change (verified in design), and its staged check is already covered by Slow checks and Manual steps. | non-issue | No blocker or high finding; design written. |
 
 ## Lead notes
 
+- Started 2026-12-22 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
+  bed"), in the same long session as R41, with the main session on Opus: two deviations from the profile's "Main
+  session" rule. Provisional decisions go to `docs/process/owner-queue.md`.
+- The lead confirms Product's rating below (the rating is the lead's). Product has no shell: the lead committed its
+  proposal and notes as written.
 - Complexity (from the drafted proposal): not Complex. Delivery layer only; no installer, schema or handoff change; open
   questions are all assumed. Architect on Sonnet; re-rate if design adds a script. Security is not called unless a
   production file changes.
@@ -24,4 +30,4 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 (None yet.)
 
-Rounds: 0
+Rounds: 1
