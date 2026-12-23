@@ -15,6 +15,7 @@ archive, after its own check. What a lead writes is its report, never the owner'
 a bad name or tier, a missing worktree, or a change already running or that it cannot check, and starts nothing
 then. The lead gets the launcher's fixed allow-list, and the project's own Claude Code settings still apply on top.
 Tell the owner so; add no rule of your own.
+Forced and delete pushes are not fully blocked: before launching, confirm branch protection covers all branches.
 
 **Watch:** run `node .claude/team/director.mjs status`, one row per change. Tell the owner what each row means:
 - **running:** working; **last moved** is its last status write, or the launch. **stalled:** alive, silent too long.

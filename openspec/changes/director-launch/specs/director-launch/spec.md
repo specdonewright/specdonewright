@@ -36,11 +36,11 @@ The launcher SHALL refuse to start a lead for a change whose run record names a 
 - **AND** starts nothing
 
 ### Requirement: The lead starts with no shell, no window and fixed arguments
-The launcher SHALL start `claude` with Node's process start and no shell, in the change's worktree, detached so that the lead outlives the launcher, with no window. The arguments SHALL be constants except the three checked inputs: the prompt (a constant template into which only the change name, the session id and the status file path go), the model tier, the session id, the spend cap, JSON output, the `dontAsk` permission mode, the allow-list, and the status folder as an added directory. The launcher SHALL NOT take a prompt, an allow-list, a permission mode or a spend cap as input.
+The launcher SHALL start `claude` with Node's process start and no shell, in the change's worktree, detached so that the lead outlives the launcher, with no window. The arguments SHALL be constants except the three checked inputs: the prompt (a constant template into which only the change name, the session id and the status file path go), the model tier, the session id, the spend cap, JSON output, the `dontAsk` permission mode, the allow-list, the deny list, and the status folder as an added directory. The launcher SHALL NOT take a prompt, an allow-list, a permission mode or a spend cap as input.
 
 #### Scenario: What a launch passes
 - **WHEN** the launcher starts a lead
-- **THEN** `claude` receives exactly the fixed argument list, with the prompt as one argument, a UUID session id, and the cap, mode, allow-list and added directory as the script's constants
+- **THEN** `claude` receives exactly the fixed argument list, with the prompt as one argument, a UUID session id, and the cap, mode, allow-list, deny list (one argument per rule) and added directory as the script's constants
 - **AND** its working folder is the change's worktree
 - **AND** no shell is involved
 

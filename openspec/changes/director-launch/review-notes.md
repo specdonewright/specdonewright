@@ -252,6 +252,17 @@ Design rework after slice run 1, round 10 (Architect):
     `--disallowedTools` (constants, no new input; deny wins over allow and project settings), patterns tested on a
     launched session first; branch protection on the remote stays the real bound. Owner decision 6. Triage: **fix in
     this change**, group 7, before slice run 4.
+49. **[Architect, design revise, round 14; triage: Engineer, group 7; in scope]** Entry 48's design. Deny list: the
+    experiment's seven rules, one argument each. `branch -D` and `branch -f` **not added** (local, disposable worktree,
+    reflog, untried patterns; reconsider if a run loses work). Colon form: (a) narrowing the push rule **cannot be done**
+    (a prefix admits extra arguments such as ` :main`); **(b) recommended**: known risk bounded by branch protection, one
+    skill line for the owner to confirm it. Same bound covers `origin <branch>:main`, `--mirror` and `--prune`
+    (untried). **[assumed]** the owner's yes to (b): it adds no lead permission and is one skill line, so not escalated;
+    say so if you want the choice put to the owner. Nothing escalated.
+50. **[Group 7 reviews, round 15, PR #45; the lead records them]** Engineer: no blockers or high. Security: the deny
+    list is placed and passed correctly; **high:** force forms the experiment never tried may pass. Experiment 2
+    confirmed it. Owner decision 7: keep the list as a partial guard and require branch protection on all branches.
+    The lead reworded the skill line (still 30 lines) and corrected the design's "caught by `--force*`" claim.
 
 ## Lead notes
 
@@ -337,6 +348,21 @@ Design rework after slice run 1, round 10 (Architect):
   `gh pr merge` under the project's settings, archive and the end of the session, `--max-budget-usd` and agents.
   Owner: "Fix the list, run 4".
 
+- Deny-pattern experiment (lead, 2026-12-23, Haiku, about $0.04; scratch repository with a local bare origin; each
+  session allowed `Bash(git push:*)` and denied the list under test with `--disallowedTools`, one rule an argument):
+  **refused:** `git push --force origin main`, `git push origin --force main`, `git push origin +main`,
+  `git push origin --delete tmp2`, `git push -f origin main` (rules `Bash(git push --force:*)`, `Bash(git push -f:*)`,
+  `Bash(git push --delete:*)`, `Bash(git push * --force*)`, `Bash(git push * -f*)`, `Bash(git push * +*)`,
+  `Bash(git push * --delete*)`); **allowed, as wanted:** `git push origin main`, `git push origin main:tmp3`.
+  **Not blockable:** `git push origin :tmp` (deletes the remote branch) passed every rule tried:
+  `Bash(git push * :*)`, `Bash(git push *:*)` and even `Bash(git push origin :*)`; a colon inside a rule's command
+  seems not to work. The remote branch was really deleted (scratch only). So the deny list covers six of seven
+  forms; the colon form needs another bound (branch protection on the remote, or a narrower push allow rule).
+- Deny-pattern experiment 2 (lead, after Security's round 15 finding; Haiku, a few cents): with the seven `DENY` rules,
+  and again with three more (`Bash(git push --force*:*)`, `Bash(git push -*f*:*)`, `Bash(git push * -*f*)`), these
+  were **allowed** (the push ran and failed only on a missing local branch): `--force-with-lease`,
+  `--force-if-includes`, `-fu`, `-uf`. Plain `-u` pushes stayed allowed. No rule set tried covers every force form.
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
@@ -358,4 +384,7 @@ Design rework after slice run 1, round 10 (Architect):
 6. (2026-12-23, entry 48) Yes to a fixed deny list passed with `--disallowedTools`, added before slice run 4: one more
    fixed argument in the launcher, which narrows what a lead may run.
 
-Rounds: 13
+7. (2026-12-23, entry 50) Keep the deny list as a partial guard; before launching, the owner confirms the remote
+   protects all branches from forced and delete pushes; the skill says so.
+
+Rounds: 15

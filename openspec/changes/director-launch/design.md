@@ -64,7 +64,8 @@ kill support (see decision 5).
    **Fixed arguments:** `spawn('claude', [...], { cwd: worktree, shell: false, detached: true, stdio: ['ignore', result
    fd, err fd] })`, then `unref()`, so the lead outlives the launcher. The arguments are `-p <prompt>`,
    `--model <tier>`, `--session-id <uuid>`, `--max-budget-usd <CAP>`, `--output-format json`,
-   `--permission-mode dontAsk`, `--allowedTools <ALLOW>` and `--add-dir <root>/.director/status`. The prompt is a
+   `--permission-mode dontAsk`, `--allowedTools <ALLOW>`, `--disallowedTools <DENY...>` (the fixed deny list, one argument
+   per rule; see "Fix after slice run 3, Security") and `--add-dir <root>/.director/status`. The prompt is a
    constant template. Only the checked change name, the session id and the status path go into it. Each launch appends
    `{ session, pid, tier, cap, started }` to `runs/<change>.json`. A relaunch, after the owner answers an escalation,
    gets a new session, and the change's cost is the sum over its sessions.
@@ -313,12 +314,45 @@ discarding forms out.
   `git clean` (destroy work; no prefix keeps `--hard` out); `gh pr merge` (the project's settings decide it, as above).
 - **Prompt:** the one-command line gains a sentence, "A refused command is not a ban on Bash; use Glob or Read to list
   files." The prompt stays 10 lines; the skill is unchanged.
-- **Known, not fixed here:** the existing `git push`, `git branch` and `git merge` rules also admit `--force`, `-D` and
-  `--abort`-style forms, because a prefix rule cannot exclude a flag. A deny rule would be a new argument, so it is for
-  Security to weigh in review, not added here. Inputs, mode and cap are unchanged, and no permission is skipped.
+- **Known, fixed below:** the existing `git push`, `git branch` and `git merge` rules also admit `--force`, `-D` and
+  `--abort`-style forms, because a prefix rule cannot exclude a flag. A deny rule would be a new argument, so it was
+  for Security to weigh (entry 48; owner decision 6; see "Fix after slice run 3, Security"). Inputs, mode and cap are unchanged, and no permission is skipped.
 
 *Rejected:* a broad `Bash(git:*)` (admits every destructive form); telling the lead to use `git switch -c` in the
 prompt (relies on the model; the rule is cheaper than another failed run).
+
+## Fix after slice run 3, Security (entry 48, owner decision 6)
+
+**Seen:** `Bash(git push:*)` also admits `--force`, `-f`, `+branch`, `--delete` and `origin :branch`. Deny beats allow
+and project settings, and a deny list is constants, so no new input.
+
+**The list** (`DENY`, a constant array in `director.mjs`; the seven rules the lead's experiment proved on a launched
+session, review notes "Deny-pattern experiment"): `Bash(git push --force:*)`, `Bash(git push -f:*)`,
+`Bash(git push --delete:*)`, `Bash(git push * --force*)`, `Bash(git push * -f*)`, `Bash(git push * +*)`,
+`Bash(git push * --delete*)`. Plain `git push origin main` and `origin main:tmp3` stay allowed. Not caught, a second
+experiment found (review notes "Deny-pattern experiment 2"): `--force-with-lease`, `--force-if-includes`, `-fu`, `-uf`,
+even with extra rules; so the list is a partial guard and the bound is branch protection on all branches (owner
+decision 7).
+- **Passed as one argument per rule:** `'--disallowedTools', ...DENY`, so each rule is its own element of `argv`.
+  Spawned with no shell, nothing splits or joins them. The experiment's mistake (one space-joined string) cannot be
+  built: `DENY` is an array, and the test compares the elements. `--add-dir` follows, so the variadic flag cannot
+  swallow it.
+- **Not added:** `Bash(git branch -D:*)` and `Bash(git branch -f:*)`. They act on local branches only, in a disposable
+  worktree, and git refuses to delete the checked-out branch; the commits stay in the reflog. Their patterns were not
+  tried on a launched session, and the owner's yes was for the tested list. Worth reconsidering only if a run shows a
+  lead losing work. `branch -d` (safe delete) stays allowed.
+
+**The colon form `git push origin :branch` (deletes a remote branch)** passed every deny rule tried.
+- (a) *Narrow the push allow rule.* **Cannot be done honestly.** An allow rule is a prefix, so
+  `Bash(git push -u origin change/<name>:*)` also admits `git push -u origin change/<name> :main`, since extra
+  arguments follow any prefix; a per-change rule would also make `ALLOW` depend on the name and break the lead's plain
+  `git push` forms. Rejected.
+- (b) **Recommended, chosen for review:** record it as a known risk bounded by branch protection on the remote. One
+  line in the director skill tells the owner to confirm protection is on for the default branch (no deletion, no
+  force push, pull request required) before launching. It adds 1 line to the skill, inside the 40 the owner approved.
+  Protection also bounds what the deny list cannot: `git push origin <branch>:main` (a fast-forward of main that skips
+  the pull request) and `--mirror` and `--prune`, which delete remote branches and were not tried.
+- Nothing changes what a lead may run beyond the owner-approved narrowing, so nothing is escalated.
 
 ## Open Questions
 
