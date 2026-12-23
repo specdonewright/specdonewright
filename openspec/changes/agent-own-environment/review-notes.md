@@ -12,6 +12,7 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | 5 | Product | proposal | Should the rule be enforced (hook, sandbox, allow-list), not only guidance? | defer to roadmap | Owner: R42 (per-role allow-lists of single commands). Out of scope here. |
 | 6 | Product | proposal | Does the Director's launcher in R42 need more than "kill by recorded pid only"? | non-issue | The spike ([2026-12-22-spike-director-launch.md](../../../docs/planning/2026-12-22-spike-director-launch.md)) already uses recorded pid and `claude stop`; this rule matches it. |
 | 7 | Architect | proposal | Review round 1, blockers and high only: none found. The proposal is one change, needs no script, schema or installer change (verified in design), and its staged check is already covered by Slow checks and Manual steps. | non-issue | No blocker or high finding; design written. |
+| 8 | Architect | specs | Review round 2, blockers and high only: none found. Specs are testable, describe behaviour, and match design decisions 1 to 4 (one Shared machine section, pointers in engineer and lead skills, staged check after merge). | non-issue | No blocker or high finding; tasks written. |
 
 ## Lead notes
 
@@ -30,4 +31,4 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 (None yet.)
 
-Rounds: 1
+Rounds: 2
