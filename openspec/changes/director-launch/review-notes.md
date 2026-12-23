@@ -238,6 +238,13 @@ Design rework after slice run 1, round 10 (Architect):
     entry 36's deferred path-scoping. Engineer: no blockers or high; no `.claude/director` left in code, tests,
     README, specs or test plan; the new test fails if the old path returns.
 
+47. **[Architect, high; triaged: Engineer, tasks group 6, design "Fix after slice run 3"; in scope]** Slice run 3's
+    refused `git checkout -b` (and run 2's `ls` read as a ban on Bash). Added to `ALLOW`: `git checkout -b`,
+    `git fetch`, `git pull --ff-only`, `git mv`, `git rm`; left out: bare `git checkout`, `restore`, `rebase`, `stash`,
+    `reset`, `clean`, `gh pr merge`. One sentence in the prompt line, still 10 lines. Within the owner's decisions (no
+    new input, no permission skip). Security to weigh, not fixed here: prefix rules also admit `push --force` and
+    `branch -D`; a deny rule would be a new argument.
+
 ## Lead notes
 
 - Started 2026-12-23 at the owner's word, run unattended overnight ("Recommended and don't wait for me. I'm going to
@@ -340,4 +347,4 @@ Design rework after slice run 1, round 10 (Architect):
    where its notes stand, and the change's cost is the sum over its sessions. The Director does not relaunch on its own:
    the owner decides, so the cap still stops a runaway. An automatic relaunch is not in R42.
 
-Rounds: 11
+Rounds: 12
