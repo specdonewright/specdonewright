@@ -102,6 +102,7 @@ Opt in with all three layers: `install --layers planning,delivery,director` (it 
 `.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.director/`, which a
 reinstall leaves alone. The launcher runs no shell, from fixed arguments and a fixed allow-list, with a spend cap
 per launch, and ends a lead only by its recorded pid after checking it. Run `/team-director` to use it.
+A launch takes a mode: `default` (fixed list), `allow-all` (any command; owner's risk) or `manual` (a window; no cap).
 
 ## Adding the delivery layer
 

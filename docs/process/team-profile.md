@@ -69,8 +69,10 @@ arguments built from input; a layer file telling an installed agent to send a pr
 
 **Exception (owner, 2026-12-23):** `layers/director/.claude/team/director.mjs` may start `claude` with no shell, from
 fixed arguments whose only inputs are a change name that matches a fixed pattern and names an existing worktree, a
-model tier from a fixed list, and a generated session id. It ends a process only by its recorded pid, after checking
-that the pid is still that session. Security reviews every change to it.
+model tier from a fixed list, a permission mode from a fixed list (`default`, `allow-all`, `manual`), and a generated
+session id. In `manual` it starts `gnome-terminal` with fixed arguments that run that `claude` directly. It ends a
+process only by its recorded pid (in `manual`, found by that session id among the user's own processes), after
+checking that the pid is still that session. Security reviews every change to it.
 
 **Not a finding:** what a role or skill advises, and the tests' temporary folders.
 

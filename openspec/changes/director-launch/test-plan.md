@@ -25,6 +25,11 @@ Stand-in = the fixture on `PATH`; it logs argv and cwd, so "nothing started" mea
 | The change is already live | Auto: live stand-in recorded, second launch refused "already running"; log shows one start only. Also: record whose pid is alive but not that session does not block a launch | 1.2, 1.7 |
 | What a launch passes | Auto: argv equals the fixed list; prompt is one argument; session id matches the UUID pattern; cap `15`, `dontAsk`, the allow-list, the deny list (seven rules, one element each, between the allow-list and the add-dir) and the add-dir equal the script's constants; stand-in's cwd is the worktree; `shell` is false (the script source holds no `shell: true`, `exec(` or `execSync`) | 1.3 |
 | The launcher ends, the lead continues | Auto: stand-in sleeps; launcher process exits; stand-in pid still alive after | 1.3 |
+| A bad mode | Auto: `bogus`, empty, `Manual`, a fourth argument: exit 2, stand-in and terminal logs empty, no run record | 8.2 |
+| No mode given | Auto: `launch x` and `launch x sonnet default` give today's exact list; record `mode: default` | 8.2 |
+| Allow-all | Auto: `ALLOW_ALL` as the allow value, same `DENY` and `dontAsk`; no skip in argv or source. Under real `dontAsk`: **slice run 6 only** | 8.2, run 6 |
+| Manual | Auto: terminal stand-in's exact argv and cwd; claude stand-in has no `-p`, cap or output flag; pid is the claude stand-in's (also with `stay`), null with `none`; no result file; prompt per mode. A real terminal and `PATH`: **unverified** | 8.2 |
+| Manual pid lookup and kill check | Auto (Linux): `findSession` one match, two matches, no proc, `--` before the id; null pid resolved by `status`; archived manual session ended through `checkPid`, `stay` terminal left alive | 8.2 |
 | A command outside the list | Auto asserts only the `dontAsk` and allow-list arguments. That a real `claude` refuses and does not prompt: **real run only**, read from `permission_denials` | 1.3, 4 / after merge |
 | A project that lets its lead do more | Auto asserts only that the launcher adds no rule beyond its list. That the project's settings (`gh pr merge`) apply in `dontAsk`: **real run only** | 1.3, 4.2 / after merge |
 | First launch | Auto: run record holds one session with pid; `.director/.gitignore` holds `*` | 1.4 |
