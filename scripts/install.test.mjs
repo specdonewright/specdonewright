@@ -1255,14 +1255,14 @@ test('An edited installed director.mjs fails the check and names it', () => {
   assert.match(r.out, /director\.mjs/);
 });
 
-test('Reinstalls leave .claude/director/ alone; one without director removes both files and keeps the data', () => {
+test('Reinstalls leave .director/ alone; one without director removes both files and keeps the data', () => {
   const clone = directorClone();
   const project = makeProject();
   assert.equal(withDirector(clone, project).status, 0);
-  write(project, '.claude/director/a-change.json', '{"sessions":[]}\n');
-  write(project, '.claude/director/.gitignore', '*\n');
+  write(project, '.director/a-change.json', '{"sessions":[]}\n');
+  write(project, '.director/.gitignore', '*\n');
   const keep = () => ({
-    j: read(project, '.claude/director/a-change.json'), g: read(project, '.claude/director/.gitignore'),
+    j: read(project, '.director/a-change.json'), g: read(project, '.director/.gitignore'),
   });
   const before = keep();
   assert.equal(withDirector(clone, project).status, 0);

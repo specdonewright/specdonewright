@@ -53,7 +53,7 @@ function world() {
   mkdirSync(join(root, '.claude/worktrees'), { recursive: true });
   const script = join(root, '.claude/team/director.mjs');
   if (existsSync(SOURCE)) copyFileSync(SOURCE, script);
-  return { top, root, script, log: join(top, 'claude.log'), dir: join(root, '.claude/director') };
+  return { top, root, script, log: join(top, 'claude.log'), dir: join(root, '.director') };
 }
 function worktree(w, name) {
   const p = join(w.root, '.claude/worktrees', name);
@@ -136,7 +136,7 @@ test('the script is run from a copy in a temp root, so nothing lands in layers/'
   const w = world();
   assert.equal(existsSync(w.script), true, 'layers/director/.claude/team/director.mjs exists');
   assert.ok(w.script.startsWith(w.top));
-  assert.deepEqual(listFiles(join(REAL_ROOT, 'layers/director')).filter((p) => p.startsWith('.claude/director/')), []);
+  assert.deepEqual(listFiles(join(REAL_ROOT, 'layers/director')).filter((p) => p.startsWith('.director/')), []);
 });
 
 for (const bad of ['../x', 'A', 'a b', '-rf', '', 'x'.repeat(64), '-x', 'x_y']) {
@@ -256,7 +256,7 @@ test('a launch passes exactly the fixed argument list, in the worktree, with no 
   const prompt = entry.argv[1];
   assert.deepEqual(entry.argv, ['-p', prompt, '--model', 'sonnet', '--session-id', s.session, '--max-budget-usd', '15',
     '--output-format', 'json', '--permission-mode', 'dontAsk', '--allowedTools', ALLOW,
-    '--add-dir', join(w.root, '.claude/director/status')]);
+    '--add-dir', join(w.root, '.director/status')]);
   assert.equal(typeof prompt, 'string');
   assert.equal(entry.cwd, realpathSync(wt));
   const src = readFileSync(SOURCE, 'utf8');
@@ -275,7 +275,7 @@ test('the lead outlives the launcher', { skip: !PROC }, async () => {
   assert.equal(alive(s.pid), true);
 });
 
-test('the first launch records pid and session and writes .claude/director/.gitignore holding *', async () => {
+test('the first launch records pid and session and writes .director/.gitignore holding *', async () => {
   const w = world();
   const s = await launched(w, 'x');
   assert.equal(readFileSync(join(w.dir, '.gitignore'), 'utf8').trim(), '*');
@@ -287,6 +287,14 @@ test('the first launch records pid and session and writes .claude/director/.giti
   assert.equal(s.cap, 15);
   assert.ok(Number.isFinite(Date.parse(s.started)));
   assert.equal(readdirSync(join(w.dir, 'results')).some((f) => f.startsWith(s.session)), true);
+});
+
+test('launch and status write nothing under <root>/.claude/ outside the worktrees', async () => {
+  const w = world();
+  await launched(w, 'x');
+  status(w);
+  const files = listFiles(join(w.root, '.claude')).filter((p) => !p.startsWith('worktrees/'));
+  assert.deepEqual(files, ['team/director.mjs']);
 });
 
 test('a live change refuses a launch; after it ends a relaunch appends', { skip: !PROC }, async () => {
@@ -543,7 +551,7 @@ test('launch refuses a recorded session it cannot check, and says how to clear i
   setRec(w, 'x', [await goneSession()]);
   const msg = mod.launchRefusal('x', join(w.top, 'no-such-proc'));
   assert.match(msg, /cannot check this process here; nothing started/);
-  assert.ok(msg.includes('.claude/director/runs/x.json'), msg);
+  assert.ok(msg.includes('.director/runs/x.json'), msg);
   assert.match(msg, /remove/);
   assert.equal(mod.launchRefusal('y', join(w.top, 'no-such-proc')), null, 'no record, no refusal');
   assert.equal(logLines(w).length, 0);
@@ -566,7 +574,7 @@ test('the launch prompt: at most 10 lines, names change, session and status path
   assert.ok(prompt.includes('team-lead'));
   assert.ok(prompt.includes(' x') || prompt.includes('`x`'));
   assert.ok(prompt.includes(s.session));
-  assert.ok(prompt.includes(join(w.root, '.claude/director/status/x.json')));
+  assert.ok(prompt.includes(join(w.root, '.director/status/x.json')));
   assert.match(prompt, /\{change, step, waiting_on, state, reason\}/);
   assert.match(prompt, /JSON/);
   for (const state of ['running', 'waiting', 'unfinished', 'archived']) assert.ok(prompt.includes(state), state);
@@ -574,7 +582,7 @@ test('the launch prompt: at most 10 lines, names change, session and status path
   assert.match(prompt, /one shell command per call/i);
   assert.match(prompt, /never chain/i);
   assert.match(prompt, /usage/i);
-  const bare = prompt.replaceAll(join(w.root, '.claude/director/status/x.json'), '<file>');
+  const bare = prompt.replaceAll(join(w.root, '.director/status/x.json'), '<file>');
   assert.doesNotMatch(bare, /claude/i, 'the status file rule names no tool');
 });
 

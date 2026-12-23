@@ -4,7 +4,8 @@
 // Inputs: a change name that matches a fixed pattern and names a worktree, a tier from a fixed list, and a session
 // id it generates itself. It starts `claude` with no shell and fixed arguments. It ends a process only by its
 // recorded pid, after checking that the pid's command line still holds `--session-id <recorded id>`.
-// Data goes in <root>/.claude/director/: runs/<change>.json, results/<session>.{json,err}, status/<change>.json.
+// Data goes in <root>/.director/, not under .claude/ (Claude Code refuses writes there):
+// runs/<change>.json, results/<session>.{json,err}, status/<change>.json.
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, statSync,
@@ -76,7 +77,7 @@ export function endSession(pid, session, proc = '/proc') {
 
 const paths = () => {
   const r = root();
-  const d = join(r, '.claude', 'director');
+  const d = join(r, '.director');
   return { root: r, dir: d, runs: join(d, 'runs'), results: join(d, 'results'), status: join(d, 'status'),
     worktrees: join(r, '.claude', 'worktrees') };
 };
@@ -112,7 +113,7 @@ export function launchRefusal(change, proc = '/proc') {
     if (c === 'ours') return `${change} is already running (session ${s.session}). Nothing was started.`;
     if (c === 'no-proc') {
       return 'cannot check this process here; nothing started. Once you have checked that the old lead is gone, '
-        + `remove .claude/director/runs/${change}.json (its cost history goes with it) and launch again.`;
+        + `remove .director/runs/${change}.json (its cost history goes with it) and launch again.`;
     }
   }
   return null;

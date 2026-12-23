@@ -27,9 +27,9 @@ Stand-in = the fixture on `PATH`; it logs argv and cwd, so "nothing started" mea
 | The launcher ends, the lead continues | Auto: stand-in sleeps; launcher process exits; stand-in pid still alive after | 1.3 |
 | A command outside the list | Auto asserts only the `dontAsk` and allow-list arguments. That a real `claude` refuses and does not prompt: **real run only**, read from `permission_denials` | 1.3, 4 / after merge |
 | A project that lets its lead do more | Auto asserts only that the launcher adds no rule beyond its list. That the project's settings (`gh pr merge`) apply in `dontAsk`: **real run only** | 1.3, 4.2 / after merge |
-| First launch | Auto: run record holds one session with pid; `.claude/director/.gitignore` holds `*` | 1.4 |
+| First launch | Auto: run record holds one session with pid; `.director/.gitignore` holds `*` | 1.4 |
 | Relaunch after a stop | Auto: earlier stand-in exited; a second launch appends a new session id; record holds two | 1.4 |
-| A reinstall | Auto: reinstall with and without `director` leaves `.claude/director/` files byte-identical | 2.2 |
+| A reinstall | Auto: reinstall with and without `director` leaves `.director/` files byte-identical | 2.2 |
 | A running change | Auto: live stand-in, status file `running`, fresh mtime: row shows change, step, `running` | 1.5 |
 | A change waiting on the owner | Auto: live stand-in, status `waiting` with `waiting_on`: row shows both | 1.5 |
 | A stalled run | Auto: live, mtime set back 61 minutes with `utimesSync`: `stalled`; at 59 minutes: not stalled | 1.5 |
@@ -60,7 +60,7 @@ Stand-in = the fixture on `PATH`; it logs argv and cwd, so "nothing started" mea
 | The layer is asked for | Auto: both files exist at their install paths | 2.2 |
 | A plain install | Auto: `planning,delivery` file list equals the list before this change (compared with the list at `main`) | 2.2 |
 | A drifted launcher | Auto: edit installed `director.mjs`; `team:check` fails and names it | 2.2 |
-| Dropping the layer | Auto: reinstall `planning,delivery`: the two files gone, `.claude/director/` and its contents remain | 2.2 |
+| Dropping the layer | Auto: reinstall `planning,delivery`: the two files gone, `.director/` and its contents remain | 2.2 |
 
 ### lead-status
 
