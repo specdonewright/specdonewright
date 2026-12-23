@@ -337,6 +337,17 @@ Design rework after slice run 1, round 10 (Architect):
   `gh pr merge` under the project's settings, archive and the end of the session, `--max-budget-usd` and agents.
   Owner: "Fix the list, run 4".
 
+- Deny-pattern experiment (lead, 2026-12-23, Haiku, about $0.04; scratch repository with a local bare origin; each
+  session allowed `Bash(git push:*)` and denied the list under test with `--disallowedTools`, one rule an argument):
+  **refused:** `git push --force origin main`, `git push origin --force main`, `git push origin +main`,
+  `git push origin --delete tmp2`, `git push -f origin main` (rules `Bash(git push --force:*)`, `Bash(git push -f:*)`,
+  `Bash(git push --delete:*)`, `Bash(git push * --force*)`, `Bash(git push * -f*)`, `Bash(git push * +*)`,
+  `Bash(git push * --delete*)`); **allowed, as wanted:** `git push origin main`, `git push origin main:tmp3`.
+  **Not blockable:** `git push origin :tmp` (deletes the remote branch) passed every rule tried:
+  `Bash(git push * :*)`, `Bash(git push *:*)` and even `Bash(git push origin :*)`; a colon inside a rule's command
+  seems not to work. The remote branch was really deleted (scratch only). So the deny list covers six of seven
+  forms; the colon form needs another bound (branch protection on the remote, or a narrower push allow rule).
+
 ## Owner decisions
 
 1. (2026-12-23, Q1) The Director ships as a new `director` layer, not repository-only: the owner's yes to changing what
