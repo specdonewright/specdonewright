@@ -57,6 +57,7 @@ needs them.
 7. **Pre-archive review.** Architect, in review mode, checks the change against every project doc. A docs-only gap
    is fixed. A gap that needs code gets the scope question: if this change needs it, it becomes new tasks and the cycle
    repeats; if not, it goes to the roadmap.
+   It writes the **Knowledge to promote** items in `review-notes.md` to the knowledge pages, as the README says.
 8. **Test plan and findings.** SQE promotes the marked entries to the living test plan and updates help. The pre-archive
    review lists roadmap edits; Product joins only when vision or strategy may change. The human decides.
 9. **Archive.** `openspec archive` moves the folder one level deeper; repoint its links. If the profile names a command for it,
@@ -102,6 +103,23 @@ it. A flow fault is ordinary work, no roadmap row. The Architect judges an app f
 real, Product proposes a row, a fix in that area's next change or a decline; the owner decides, at once if it blocks
 use, else at the next roadmap review.
 
+## Shared machine
+
+Before starting a server, an emulator or a test that writes data, take a port, device and data folder nothing else uses,
+never the human's real data. If it is held, use another; if none is free, stop and report. Record the pid at launch;
+stop only by that pid, never by name or pattern (`pkill`); never stop one you did not start. A server or emulator left
+running between commands, or a run over Slow checks' long-run limit, starts detached with a log file and a recorded pid,
+so the lead resumes from the pid and log if its shell is interrupted. Specifics: the project's device-testing doc.
+
+## Honest results
+
+When a run's checks fail, first ask whether what they ran against is still up. If not, report the run unfinished with
+no pass or fail counts, and say what stopped. Any run, an agent's or the lead's, may retry a crash once, alone; a
+second crash of the same kind (same class and cause) ends it, unfinished, the kind named. Before the lead calls a run
+passed or clean, it checks something the count or exit code does not come from: the output, the refusal list
+(`permission_denials` in a headless session), whether the environment is up. Exit 0 or 0 failures is never enough. A
+report says what was and was not checked; unfinished is never a pass. Method: the project's device-testing doc.
+
 ## Spikes
 
 In a spike's run (`planning.md`), Security reads only code that could reach a hard stop, and raises only that.
@@ -113,6 +131,7 @@ file under `.claude/` or `openspec/`, and no code, test, config or path the prof
 The lead builds a typo or a status-doc edit; Engineer or Product, a larger edit. Another role reads the diff, except
 for a status-doc edit the owner asked for or that follows a merge. The lead merges it as a change's pull request and
 lists the merge. No notes file: one line in the pull request body says what and why. The next change's retro lists it.
+A knowledge capture outside a change (README) is a chore the session builds; the Architect reads the diff.
 
 ## Handoff
 

@@ -47,11 +47,25 @@ The skills refer to docs by role; the profile maps each role to files.
 | ux | UX guidelines: principles, formats, visual tokens, accessibility floor | Product, with the human |
 | planning-notes | The folder for planning runs' dated notes files; `docs/planning/` if the profile names none | Product and Architect write; the human decides |
 | trials | The trials log: each trial run and its rubric scores, when the profile has a Trial section | The main session writes; the human scores |
+| knowledge | Lasting facts about how the product works, each linked to its source | Architect; Product reviews |
 
 **One home per fact.** A status, a decision or a next step lives in one doc; the others link to it. Repeats are what go
 stale. A row or decision records what it is, whom it serves, its owner and state, and a decision's date and owner in one
 clause; history stays in the notes file and the archive, linked. Shared docs state the decision and link to detail; the
 roadmap review flags what grows past it.
+
+**Knowledge pages.** A page holds a fact only if it is lasting, a future session needs it, no code, spec or evidence
+record (a trial log, a finding, a change's notes) already holds it, and it links to its source. Method, run narrative,
+dated logs, commands and one change's reasoning stay in the change, linked; nothing is dropped. **Soft size limit:**
+about 250 lines a page; a profile may set another number. Before adding a line: (a) it passes the test above and is
+worth a future session's tokens; (b) it belongs here, not in the architecture doc (a line may point to architecture or
+an OpenSpec change for detail); (c) read the page, and remove or shorten what is stale or no longer earns its place.
+A page over the limit may not grow.
+
+**Capturing knowledge.** When a piece of work wraps up or the user says they are done, and something learned passes
+the test above, list it, one line an item naming its page (a new one, with its doc-map row, if none fits) and its
+source, and ask once; one yes applies the list. Inside a change, the items go in the change's notes file under
+**Knowledge to promote**; outside one, they are a docs edit in its own pull request. If nothing passes, say nothing.
 
 ## What to read
 
