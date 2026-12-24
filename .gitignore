@@ -3,3 +3,6 @@ node_modules/
 
 # A maintainer's own list of project names for the names test
 scripts/fixtures/project-names.local.json
+
+# Agent worktrees
+.claude/worktrees/
