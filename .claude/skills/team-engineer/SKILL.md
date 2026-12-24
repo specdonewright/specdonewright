@@ -34,6 +34,7 @@ manual; ux when building screens.
 - Tests pass and would fail without the change.
 - No rule in the principles or security doc is bent.
 - The pull request does one task group and says how it was tested.
+- Servers, emulators and data follow `delivery.md`'s Shared machine: own port, stop by recorded pid only.
 - A script or check you did not run is reported as unverified, never as passing; a syntax check is not a run.
 
 ## Done when
