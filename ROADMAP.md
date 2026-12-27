@@ -35,12 +35,12 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | ID | Item | Serves | Owner | State |
 |----|------|--------|-------|-------|
 | **M3** | | | | |
-| R16 | The M3 exit run on `v0.1.0`: a new scratch project, from install to its first archived change | S4, S5 | owner | `next` |
+| R16 | The M3 exit run on `v0.1.0`: a new scratch project, from install to its first archived change | S4, S5 | owner | `done` |
 | **M4** | | | | |
 | R30 | Agents get their own ports, devices and data, never use what the human is using, never kill by pattern, and run long jobs detached from the lead's shell | S5 | team | `done` |
 | R29 | A run checks its environment is alive before counting failures, any run stops after two crashes of one kind, and the lead trusts no count or exit code alone | S5, S4 | team | `done` |
 | R31 | A new screen is built as a thin slice first; Product reviews it and the human tries it (a manual step) before the rest, neither ever pending. A profile may waive the try where Product reviews screenshots instead | S5 | team | `next` |
-| R33 | M4 release (a release needs the owner); waits for the M3 exit run | S4, S5 | owner | `blocked by R16` |
+| R33 | M4 release (a release needs the owner) | S4, S5 | owner | `next` |
 | **M5** | | | | |
 | R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? ([findings](docs/planning/2026-12-22-spike-director-launch.md#findings)) | S9 | team (Architect briefs, owner approves) | `done` |
 | R42 | First Director build: an opt-in `director` layer whose launcher starts a headless team-lead session per change (known session id, recorded pid), with one allow-list plus a deny list and three modes (`default`, `allow-all`, `manual`); status files in `.director/`; usage per session ([notes](openspec/changes/archive/2026-12-23-director-launch/review-notes.md)) | S9 | team | `done` |
@@ -77,7 +77,7 @@ A holding place for ideas with no place yet; each line links to a doc under `doc
 ## Ready list
 
 1. R43 (team): the Director's owner queue and briefing.
-2. R16 (M3 exit run, owner).
+2. R33 (M4 release, owner).
 3. R36 (team): Copilot users run the roles.
 4. R45 (team): cost across changes.
 5. R31 (team): an early look at a new screen.
