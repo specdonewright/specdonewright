@@ -1,0 +1,54 @@
+## Why
+
+When an owner does a software task themselves, with a session helping as they direct it, what was done, how, why and how
+to show it works mostly stays in that session and is lost. This delivers roadmap item R49 and serves S8 (knowledge is
+captured as it is learned).
+
+## What Changes
+
+- **A new role the owner starts:** the owner runs `/team-apprentice` in their own session and names the task. It never
+  starts by itself. The owner leads the work; the session does what they ask, as usual, and the apprentice follows.
+- **It asks, and the owner may pass.** At natural breaks it asks short questions, mostly about why and about proof. A
+  question the owner passes is recorded as passed and not asked again.
+- **One record, kept with the change:** `apprentice-notes.md` in the change's folder, which the apprentice creates if
+  there is none. It holds:
+  - **What** was changed, and **how**;
+  - **Why**, including choices made and ruled out;
+  - **How to prove it:** each check, and whether it was run and what it showed. A check not run is marked unverified;
+  - what the owner said, kept apart from what the apprentice inferred;
+  - **Held for later:** each next step not taken now, with why and what would do it.
+- **It never starts another agent on its own.** When a role or other agent would help, it says which and why, and the
+  owner answers yes or hold. On yes it starts only that one. Hold, or no clear answer, adds a line under Held for later.
+- **It can be picked up again:** started on the same change, it reads the record and reminds the owner of what is held.
+- **The owner checks the record** at the end, or whenever they ask, and corrects it. Credentials are never recorded.
+
+### Left out of this first version
+
+- Writing the proposal, design, specs, test plan or tasks from the record.
+- Any change to the pull-request gate: the record does not stand in for those, so a project that runs the gate still
+  needs them before the change's pull request passes (open question in the review notes).
+- Having `team-lead` or other roles read the record unprompted.
+- Seeing work done outside the session, unless the owner tells it; watching in the background.
+- Work that is not a software change; comparing or learning across tasks; usage and cost records; launching from the
+  Director.
+
+The first two would each be a change of their own, proposed after the owner has used this one.
+
+## Capabilities
+
+### New Capabilities
+
+- `apprentice`: an owner-started session that follows the owner's task, asks questions they may pass, records what, how,
+  why and how to prove it with the change, holds next steps for later, and starts no agent without the owner's yes.
+
+### Modified Capabilities
+
+None.
+
+## Impact
+
+- **Delivery layer** (`layers/delivery/`): one new skill, `team-apprentice`, and as little as possible elsewhere so that
+  a session knows a task under the apprentice is not one to run through `team-lead`.
+- **Installed projects:** installing or reinstalling the delivery layer adds that skill, once a release holds it.
+- **Not changed:** the installer's code, the gate, the schema and the other roles. No new dependencies.
+- **Size:** a new skill goes over the limit of 10 net lines per change (principle 9), so it needs the owner's yes.
