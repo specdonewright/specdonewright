@@ -487,7 +487,7 @@ the block are unchanged.
 
 ## SQE: group 3 rerun (round 1)
 
-The skill at 84 lines (commit `79385eb`). Claude Code 2.1.358, `claude-sonnet-5-6` and `claude-haiku-5-5`, the flags,
+The skill at 84 lines (an earlier commit on this branch). Claude Code 2.1.358, `claude-sonnet-5-6` and `claude-haiku-5-5`, the flags,
 permission modes, time limit and budget caps of round 0, no permission-skipping flag, fresh scratch projects, invented
 content. **One run is one sample of one model.** The owner's turns are round 0's. Two differences: "Hold." was sent to
 Haiku too, since this time it offered the extraction; and after "Commit it." one turn was added for both, "I've read it,
@@ -550,7 +550,7 @@ turn 15.
 
 ## Engineer: group 2 fixes (round 3)
 
-The skill and its test only (commit `d16d47d`). N3 and N5 of the rerun. N1, N2 and N4 are left: seen on the small model
+The skill and its test only (an earlier commit on this branch). N3 and N5 of the rerun. N1, N2 and N4 are left: seen on the small model
 only, and the release note names the models the skill was shown to work on.
 
 - **N3, the order at the end.** First message: the request to read the record with what the pull request lacks and the
@@ -598,7 +598,7 @@ writing in this file.
 
 ## SQE: final check (round 2)
 
-**Run:** S1 and its second session on the shipped skill (85 lines, `c4238ab`), Sonnet only. Claude Code 2.1.358,
+**Run:** S1 and its second session on the shipped skill (85 lines, an earlier commit on this branch), Sonnet only. Claude Code 2.1.358,
 `claude-sonnet-5-6`, the rerun's driver, flags, mode and caps ($3.00, $1.00), no permission-skipping flag, a fresh
 scratch project (`s1r3`, `s1r3b`), invented content. **One run is one sample of one model.** The owner's turns are the
 rerun's, with one change of order that the skill's new end of work forces: "I'll have team-lead finish it." (turn 16)
