@@ -20,12 +20,14 @@ captured as it is learned).
 - **It never starts another agent on its own.** When a role or other agent would help, it says which and why, and the
   owner answers yes or hold. On yes it starts only what was agreed to; `team-lead` it never runs itself, and the owner
   starts it in a fresh session. Hold, or no clear answer, adds a line under Held for later.
-- **It offers a pass over the record** when the work ends, or when the owner asks. On yes, Product reads it for domain
-  knowledge and roadmap items, and the Architect for architecture and technical knowledge. Their proposals are written in
-  the record, and the owner accepts or rejects each. The pass edits no roadmap, knowledge page or other doc.
+- **It offers the extraction** when the work ends, or when the owner asks: two roles read the record and propose what to
+  keep from it. On yes, Product reads it for domain knowledge and roadmap items, and the Architect for architecture and
+  technical knowledge. Their proposals are written in the record, and the owner accepts or rejects each. The extraction
+  edits no roadmap, knowledge page or other doc.
 - **It can be picked up again:** started on the same change, it reads the record and reminds the owner of what is held.
 - **The owner checks the record** at the end, or whenever they ask, and corrects it. It is committed with the change,
-  so credentials, personal data and customer data are never recorded, and the owner reads it before any commit.
+  so credentials, personal data and customer data are never recorded, and the owner reads it before any commit; asking
+  for the commit does not count as reading it.
 - **It says what the pull request still needs:** at the end, in a project that runs the pull-request gate, it names
   what the change still lacks, so a failing check is not a surprise.
 
@@ -48,8 +50,8 @@ The first two would each be a change of their own, proposed after the owner has 
 ### New Capabilities
 
 - `apprentice`: an owner-started session that follows the owner's task, asks questions they may pass, records what, how,
-  why and how to prove it with the change, holds next steps for later, offers a pass over the record for proposals, and
-  starts no agent without the owner's yes.
+  why and how to prove it with the change, holds next steps for later, offers the extraction of proposals from the record,
+  and starts no agent without the owner's yes.
 
 ### Modified Capabilities
 
@@ -68,5 +70,5 @@ The first two would each be a change of their own, proposed after the owner has 
   command of its own, taking no input, so that Claude Code asks the owner before its agent tool starts an agent. No skill
   here does that today. The owner has approved it, with a Security read.
 - **Not changed:** the installer's code, the gate, the schema and the other roles. No new dependencies.
-- **Size:** a new skill goes over the limit of 10 net lines per change (principle 9). The owner has allowed up to 65 net
-  lines in all.
+- **Size:** a new skill goes over the limit of 10 net lines per change (principle 9). The owner allowed up to 65 net
+  lines in all, and later more where a line adds value.

@@ -156,7 +156,7 @@ test('W7: what the pull request lacks and the three choices; never overrides or 
     /1\. \*\*If `package\.json` has a `team:gate` script.*2\. \*\*If there is a record, offer the extraction/);
 });
 
-test('W8: the pass, its two agents, what they are told, the marks, and nothing applied', () => {
+test('W8: the extraction, its two agents, what they are told, the marks, and nothing applied', () => {
   has(
     '**If there is a record, offer the extraction,** yes or hold',
     'Call it the extraction, never a pass, which is what the owner does to a question',

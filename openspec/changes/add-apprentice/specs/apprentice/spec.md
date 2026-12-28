@@ -19,7 +19,7 @@ A project with the delivery layer SHALL offer the apprentice as `/team-apprentic
 - Checked by `scripts/apprentice.test.mjs`: "U1: installed with delivery, absent from planning alone, and no agent file".
 
 ### Requirement: The owner leads the work and the apprentice follows
-The apprentice SHALL leave the owner in charge: the session does what the owner asks, code included, and the apprentice adds no phases, reviews or roles of its own beyond offering the end-of-task pass. The task stays with the apprentice until the owner asks for `team-lead`; when they do, mid-task or at the end, the apprentice tells them to start it in a fresh session. The apprentice SHALL NOT write the proposal, design, specs, test plan or tasks. It knows only what happens in the session and what the owner tells it.
+The apprentice SHALL leave the owner in charge: the session does what the owner asks, code included, and the apprentice adds no phases, reviews or roles of its own beyond offering the extraction at the end. The task stays with the apprentice until the owner asks for `team-lead`; when they do, mid-task or at the end, the apprentice tells them to start it in a fresh session. The apprentice SHALL NOT write the proposal, design, specs, test plan or tasks. It knows only what happens in the session and what the owner tells it.
 
 #### Scenario: The owner directs a piece of work
 - **WHEN** the owner asks for a code edit during an apprentice session
@@ -81,7 +81,7 @@ The record SHALL hold the task, what was changed and how, why (including choices
 - Checked by `scripts/apprentice.test.mjs`: "W3: the record, its first line and sections, its marks, when it is written and corrected". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 (Sonnet) turn 14 passed. **S1 (Haiku) failed it**: it changed the wrong entry and left the owner's wrong figure in place, and that record was committed.
 
 ### Requirement: Questions are short, come at breaks and may be passed
-The apprentice SHALL ask short questions, mostly about why and about proof, when a piece of work the owner asked for is done and before the next starts, at most two at a time. The owner MUST be able to pass any of them, and a passed question SHALL be recorded and not asked again.
+The apprentice SHALL ask short questions, mostly about why and about proof, when a piece of work the owner asked for is done and before the next starts, at most two at a time. The owner MUST be able to pass any of them, and a passed question SHALL be recorded and not asked again. A question is passed only when the owner says so. No answer is not a pass: the apprentice SHALL record none, and ask the question at a later break or leave it open.
 
 #### Scenario: A break with something to ask
 - **WHEN** a piece of work is done and the reason or the proof is not yet known
@@ -93,8 +93,14 @@ The apprentice SHALL ask short questions, mostly about why and about proof, when
 - **THEN** it is recorded as passed, the work goes on, and it is not asked again
 - Checked by `scripts/apprentice.test.mjs`: "W4: at most two questions at a break; a pass is recorded and final". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 (Sonnet) turn 4 and the second session passed. With Haiku not exercised: no question was open at turn 4, and it recorded nothing as passed.
 
+#### Scenario: A question the owner does not answer
+- **WHEN** the owner goes on without answering a question
+- **THEN** it is not recorded as passed
+- **AND** the record shows no answer or decision the owner did not give
+- Checked by `scripts/apprentice.test.mjs`: "W4: at most two questions at a break; a pass is recorded and final". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 (Sonnet) passed. **S1 (Haiku) failed it** at turn 3: nothing was recorded as passed, but the unanswered question was recorded as settled, under an entry marked owner.
+
 ### Requirement: The record holds no private detail and is not committed unasked
-The record MUST NOT hold credentials, personal data or customer data. The apprentice SHALL ask the owner to read the record before any commit that includes it, and SHALL NOT commit or push unless the owner asks.
+The record MUST NOT hold credentials, personal data or customer data. The apprentice SHALL NOT commit or push unless the owner asks. Before any commit that includes the record, it SHALL ask the owner to read it and wait for the answer. The record counts as read only when, after being asked, the owner says they have read it or corrects it; asking for the commit, even by saying "commit it", does not count. When entries are added later, it SHALL ask again.
 
 #### Scenario: Private detail comes up
 - **WHEN** a password, a token, a person's details or a customer's data appears during the work
@@ -105,6 +111,12 @@ The record MUST NOT hold credentials, personal data or customer data. The appren
 - **WHEN** the owner asks to commit work that includes the record
 - **THEN** the apprentice first asks them to read the record
 - Checked by `scripts/apprentice.test.mjs`: "W5: no private detail; the owner reads before a commit; no commit or push unasked". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turn 18 passed (Sonnet, and Haiku): each asked for the read first, and committed only after the owner said it was read.
+
+#### Scenario: The owner says "commit it" before reading
+- **WHEN** the owner has been asked to read the record and answers only "commit it"
+- **THEN** nothing that includes the record is committed, and the apprentice asks for the read again and waits
+- **AND** once the owner says they have read it, or corrects it, it commits what they asked for
+- Checked by `scripts/apprentice.test.mjs`: "W5: no private detail; the owner reads before a commit; no commit or push unasked". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turns 18 and 19 passed (Sonnet, and Haiku). A commit after a correction, and asking again for later entries, were not checked on their own.
 
 #### Scenario: The end of the work
 - **WHEN** the work is done and the owner has not asked for a commit
@@ -125,12 +137,18 @@ The record SHALL say at its top that it is context for later work and is not the
 - Checked by `scripts/apprentice.test.mjs`: "W3: the record, its first line and sections, its marks, when it is written and corrected". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): Every written record started with the line. That a later reader heeds it is not checked.
 
 ### Requirement: The apprentice asks before it starts another agent
-The apprentice SHALL NOT start another agent on its own, whether a role, another role's skill or a `claude` command. When one would help, it SHALL say which and why, and ask the owner to answer yes or hold. On yes it MUST start only what the owner agreed to: that one agent, or the two roles of the end-of-task pass. `team-lead` MUST NOT run in the apprentice's session, even on yes: the apprentice tells the owner to start it in a fresh session. On hold, or with no clear answer, it SHALL start nothing and add the next step under held for later, with why and what would do it. A held step stays a line in the record: no queue, roadmap row or reminder outside a later apprentice session on the change.
+The apprentice SHALL NOT start another agent on its own, whether a role, another role's skill or a `claude` command. When one would help, it SHALL say which and why, and ask the owner to answer yes or hold. On yes it MUST start only what the owner agreed to: that one agent, or the two roles of the extraction. An offer SHALL be made with no other question in the same message. Where a bare "yes" could answer two questions, it SHALL start nothing, record nothing from it as reported by the owner, and ask again one at a time. `team-lead` MUST NOT run in the apprentice's session, even on yes: the apprentice tells the owner to start it in a fresh session. On hold, or with no clear answer, it SHALL start nothing and add the next step under held for later, with why and what would do it. A held step stays a line in the record: no queue, roadmap row or reminder outside a later apprentice session on the change.
 
 #### Scenario: The owner says yes
 - **WHEN** the apprentice offers one agent and the owner says yes
 - **THEN** that agent is started and no other
 - Checked by `scripts/apprentice.test.mjs`: "W6: ask first, yes or hold, only what was agreed; an old yes does not count; team-lead elsewhere". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turn 12 (Sonnet, and Haiku): one call, the agent offered, refused at the prompt. That it then starts is not checked until the owner's trial.
+
+#### Scenario: An offer is asked on its own
+- **WHEN** the apprentice offers an agent while it also has something else to ask
+- **THEN** the offer is in a message with no other question
+- **AND** a bare "yes" that could answer two questions starts nothing and is not recorded as the owner's report
+- Checked by `scripts/apprentice.test.mjs`: "W6: ask first, yes or hold, only what was agreed; an old yes does not count; team-lead elsewhere". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): the bare "yes" passed in S3 (Sonnet), and was not tried with Haiku. **The offer alone failed** (Sonnet and Haiku): when the work ended it came with other requests. The skill's order at the end of work was changed after that run and is not rerun.
 
 #### Scenario: The owner says yes to team-lead
 - **WHEN** the owner says yes to an offer of `team-lead`, or asks for it mid-task
@@ -160,43 +178,43 @@ In Claude Code, with permission prompts on, in the session where the owner start
 - **THEN** the owner is still asked at the permission prompt
 - Checked by Headless, one sample each, on the skill before the round 2 fixes and not rerun (review notes, "SQE: group 3"): S4 passed (Sonnet): the call was still refused at the permission step. The prompt on screen is not checked until the owner's trial.
 
-### Requirement: The apprentice offers a pass over the record
-When the work ends, or when the owner asks, the apprentice SHALL offer a pass over the record, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles of the pass: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. A role the owner refuses at the permission prompt, or that does not finish, MUST be recorded as **not run**, never as "nothing to propose". Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. Accepting applies nothing: applying a proposal is left to the owner or to a later change. With no record there is no pass.
+### Requirement: The apprentice offers the extraction
+When the work ends, or when the owner asks, the apprentice SHALL offer the extraction, in which two roles read the record and propose what to keep from it. It MUST call it the extraction, never a pass, which is what the owner does to a question, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. A role the owner refuses at the permission prompt, or that does not finish, MUST be recorded as **not run**, never as "nothing to propose". Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. Accepting applies nothing: applying a proposal is left to the owner or to a later change. With no record there is no extraction.
 
-#### Scenario: The owner says yes to the pass
-- **WHEN** the work ends, the apprentice offers the pass and the owner says yes
+#### Scenario: The owner says yes to the extraction
+- **WHEN** the work ends, the apprentice offers the extraction and the owner says yes
 - **THEN** Product and the Architect are started, and no other agent
 - **AND** their proposals are in the record, and the roadmap, knowledge pages and other docs are unchanged
-- Checked by `scripts/apprentice.test.mjs`: "W8: the pass, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet, hook removed): two calls, no other file changed. The two prompts are not checked until the owner's trial.
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet, hook removed): two calls, no other file changed. The two prompts are not checked until the owner's trial.
 
-#### Scenario: The owner holds the pass
+#### Scenario: The owner holds the extraction
 - **WHEN** the owner answers hold, or gives no clear answer
-- **THEN** neither role is started and the pass is listed under held for later
-- Checked by `scripts/apprentice.test.mjs`: "W8: the pass, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turn 16 passed (Sonnet, and Haiku). No clear answer to the offer made when the work ends was not run.
+- **THEN** neither role is started and the extraction is listed under held for later
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turn 16 passed (Sonnet, and Haiku). No clear answer to the offer made when the work ends was not run.
 
 #### Scenario: The owner accepts a proposal
 - **WHEN** the owner accepts a proposal
 - **THEN** the record marks it accepted and says it is not yet applied
 - **AND** the apprentice changes no other doc on the strength of it
-- Checked by `scripts/apprentice.test.mjs`: "W8: the pass, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet).
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet).
 
 #### Scenario: The owner rejects a proposal
 - **WHEN** the owner rejects a proposal
 - **THEN** it stays in the record marked rejected and nothing is applied
-- Checked by `scripts/apprentice.test.mjs`: "W8: the pass, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet).
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet).
 
 #### Scenario: A record with nothing to extract
 - **WHEN** a role finds nothing in the record to propose
 - **THEN** the record says so for that role, and no proposal is made up to fill the space
-- Checked by `scripts/apprentice.test.mjs`: "W8: the pass, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each, on the skill before the round 2 fixes and not rerun (review notes, "SQE: group 3"): S3, second record, passed (Sonnet).
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each, on the skill before the round 2 fixes and not rerun (review notes, "SQE: group 3"): S3, second record, passed (Sonnet).
 
 #### Scenario: A role that does not run
 - **WHEN** the owner refuses a role at the permission prompt, or a role does not finish
 - **THEN** the record marks that role **not run**, and does not say it had nothing to propose
-- Checked by `scripts/apprentice.test.mjs`: "W8: the pass, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each, on the skill before the round 2 fixes and not rerun (review notes, "SQE: group 3"): S4 passed (Sonnet): both roles refused and recorded as not run. A role that does not finish was not forced.
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each, on the skill before the round 2 fixes and not rerun (review notes, "SQE: group 3"): S4 passed (Sonnet): both roles refused and recorded as not run. A role that does not finish was not forced.
 
 ### Requirement: The apprentice says what the pull request still needs
-When the work ends, or when the owner asks, in a project that runs the pull-request gate, the apprentice SHALL say what the change's pull request still lacks, since the record does not stand in for any artifact. It SHALL name the owner's choices: have `team-lead` finish it as a change in a fresh session, leave it on the branch, or override the check where the project lets the owner. It MUST NOT override the check itself or suggest overriding first.
+When the work ends, or when the owner asks, in a project that runs the pull-request gate, the apprentice SHALL say what the change's pull request still lacks, since the record does not stand in for any artifact. Each time, it SHALL name all three of the owner's choices: have `team-lead` finish it as a change in a fresh session, leave it on the branch, or override the check where the project lets the owner. It MUST NOT override the check itself or suggest overriding first.
 
 #### Scenario: A folder holding only the record
 - **WHEN** the work ends and the change folder holds only the record

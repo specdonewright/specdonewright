@@ -564,6 +564,23 @@ only, and the release note names the models the skill was shown to work on.
 - **Not run:** no headless session on this text. It shows the words are there, not that a model follows them.
 - **For SQE or Product:** test-plan.md still says 84 (U4's row and "Size").
 
+## Product: specs (round 3, revise)
+
+Recorded by the lead from Product's report; Product edited only the proposal and the specs, since an engineer was
+writing in this file.
+
+- Name: "the extraction" in the proposal and specs, as in the skill; "pass" is only what the owner does to a question.
+- "Read": the Engineer's reading confirmed and now in the requirement, with a scenario for "commit it" before reading.
+- Added to the specs: no answer is not a pass; an offer is asked alone and a bare "yes" to two questions starts
+  nothing; all three choices each time. Three new scenarios. The proposal's size line says the owner's later word.
+- **Done by the lead (a one-line fix):** test W8 renamed to "W8: the extraction, its two agents, what they are told,
+  the marks, and nothing applied", the name the specs' "Checked by" lines cite.
+- **assumed** (SQE): the "Checked by" lines for the three new scenarios come from the group 3 rerun's results; SQE
+  confirms them and adds them to the test plan.
+- For their owners: `design.md`, `tasks.md` and `test-plan.md` still say "pass" for the step in places.
+- **Lead's note on the round cap:** this is specs round 3, past the cap of 2. Each round followed evidence from real
+  runs, not a disagreement between roles, and no owner question is open; the lead let it run and says so here.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -605,4 +622,4 @@ Seeded by the lead before the first step, 2026-12-28.
   written as clearly as a model needs, and the count and what each added line buys are reported to the owner. The
   count after the staged runs' fixes is 84, reported to the owner on the same day.
 
-Rounds: proposal 1 · design 1 · specs 2 · test-plan 1 · tasks 1
+Rounds: proposal 1 · design 1 · specs 3 · test-plan 1 · tasks 1
