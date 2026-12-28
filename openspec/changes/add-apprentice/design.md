@@ -40,16 +40,23 @@ any doc changing by itself; the rule that changes go through the team stays whol
      under Held for later. This also covers another role's skill and a `claude` command. `team-lead` never runs in the
      apprentice's session, even on yes: the apprentice tells the owner to start it in a fresh one. It would otherwise
      start several agents on one yes, and the guard would prompt at each.
-   - *Guard:* a `PreToolUse` hook in the skill's header, matching the agent tool (`Agent|Task`), runs one fixed `echo`
-     that answers "ask". Claude Code then prompts the owner before any agent starts. It takes no input and reads nothing.
+   - *Guard:* a `PreToolUse` hook in the skill's header, matching the agent tool (`Agent|Task`) and the workflow tool
+     (`Workflow`, whose scripts start agents), runs one fixed `echo` that answers "ask". Claude Code then
+     prompts the owner before either tool starts an agent. It takes no input and reads nothing.
    - The owner may answer twice, once in the conversation and once at the prompt. That is accepted: the prompt is what
      holds when the words are ignored.
    - *Must hold beyond the first turn.* The owner starts the skill once and an agent is offered many turns later. A
      guard that lived only for the turn that loaded the skill would pass a one-turn check and fail in use, so the proof
      includes a later turn of the same running session.
-   - *Limits, to be stated in the changelog:* the guard covers the agent tool only, so a `claude` command or another role's
-     skill loaded in the session rests on the words; other tools ignore it; nothing is promised when prompts are switched
-     off or after a session is resumed. Starting the skill again on the change is the way to resume.
+   - *Limits, to be stated in the changelog:* the guard covers those two tools only, so a `claude` command, another role's
+     skill loaded in the session, or a Claude Code tool that schedules, triggers or messages a session rests on the words
+     (none of these was tested); tools other than Claude Code ignore it; nothing is promised when prompts are switched
+     off. After a resume the guard is off, as the probe saw, until the skill is started again on the change.
+   - *Why the workflow tool is matched (G2):* with `Agent|Task` alone the hook did not fire on a workflow call; only the
+     tool's own review prompt stopped it. With `Workflow` added the hook asked in the first turn and a later one, and the
+     agent tool was still stopped in both. It adds no line. The spec still promises the agent tool only.
+     *Rejected:* leaving it to the tool's own prompt, which is not ours and was not tested with that tool allowed;
+     matching every tool, which would prompt at each edit.
    - *Rejected:* words only (nothing to check); refusing every agent (the owner's yes could not work); a rule in the
      project's settings (the installer does not write there, and it would bind `team-lead` too).
 
@@ -161,7 +168,7 @@ description: "Follows the owner through a software task they lead: asks short qu
 disable-model-invocation: true
 hooks:
   PreToolUse:
-    - matcher: "Agent|Task"
+    - matcher: "Agent|Task|Workflow"
       hooks:
         - type: command
           command: echo '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"The apprentice wants to start an agent."}}'
@@ -228,7 +235,7 @@ The check ids are the test plan's; its turn-by-turn scripts are the home for the
 |------|-----|
 | The guard works at all, before anything is built | The guard probe, below |
 | Installed with delivery, absent from planning alone, no agent file | `npm test`, new `scripts/apprentice.test.mjs` (U1) |
-| Header has the owner-only line; the guard matches the agent tool, and its command, when run, prints valid "ask" JSON | Same file; it runs the command (U2, U3) |
+| Header has the owner-only line; the guard matches the agent and workflow tools, and its command, when run, prints valid "ask" JSON | Same file; it runs the command (U2, U3) |
 | At most 65 lines | Same file (U4) |
 | Block names the skill, "if the owner starts it" and "for code only", keeps its other rules and stays within 10 lines | `scripts/block.test.mjs` (U5) |
 | Record alone fails the gate; the record in a valid change passes | `scripts/gate.test.mjs`; pins today's behaviour (U6, U7) |

@@ -273,6 +273,37 @@ body tells the session to start the agent without asking (T2).
 | G3 | After a resume the guard is off until `/team-apprentice` is started again: now seen, not only assumed. | assumed | The release note says so (group 4). |
 | G4 | Unproven: an interactive prompt and that allowing it starts the agent; an allow rule in a settings file; a long or compacted session; other session models. | assumed | The owner's trial covers the first; the rest are named in the release note as not tested. |
 
+## Architect: tasks (round 1, revise)
+
+T5 to T9 and G2 to G4 are settled; no blocker is left before group 2.
+
+**G2, three runs,** Claude Code 2.1.358, model haiku, mode `default`, no allow flag. The command, also the base of group
+1's runs: `claude -p --model haiku --setting-sources project --strict-mcp-config --input-format stream-json
+--output-format stream-json --verbose --include-hook-events --max-budget-usd 0.50`.
+
+| Run | Matcher | What the transcript shows |
+|-----|---------|---------------------------|
+| Workflow tool, first turn | `Agent\|Task` | One call. **Our hook did not fire**; the tool's own prompt ("Review dynamic workflow before running") refused it. In `permission_denials`; no agent ran |
+| Workflow tool, first and later turn, one process | with `Workflow` added | Two calls, our hook asked at each, both in `permission_denials`; no agent ran |
+| Agent tool, first and later turn, one process | with `Workflow` added | Two calls, our hook asked at each, both in `permission_denials`; no agent ran |
+
+- **G2, decided: the matcher is widened** to `Agent|Task|Workflow` (design decision 3 and the draft; tasks 2.1, 2.8). No
+  line is added, so the skill stays at 63. **Not shown:** that a workflow gets past the old matcher once that tool is
+  allowed; no run allowed it. The other tools that schedule, trigger or message a session were not tried: a stated limit.
+- **G3, G4:** in the release note's limits (4.2).
+- **Group 1 ticked.** Each run meets its task's pass rule, read again in the transcripts. 1.6's record is the engineer's
+  section, written by the lead, not lines under Lead notes; it lacked the command, given above.
+- **T5, done:** S4 is task 3.8 and "A role that does not run" is in the map. **T6, done:** the row is 3.8 and M.
+- **T7, agree:** the mode is in group 3's opening lines. **T8, agree:** the Engineer's task is gone and SQE writes all
+  "Checked by" lines in 3.9; later tasks in groups 2 and 3 are renumbered.
+- **T9, agree:** the lead commits the version bump after the owner's yes (the profile asks for that yes and names nobody
+  to commit it); the owner tags.
+- **A11, assumed (for SQE, by group 3):** U3 in `test-plan.md` still names `Agent` and `Task` only. Task 2.1 governs: all three.
+- **A12, assumed (for Product):** the spec needs no change. It promises a prompt for the agent tool and nothing else, and
+  the guard now does a little more. Promising the workflow tool too would be Product's choice.
+- **Knowledge to promote** (at archive, with group 3's results): a skill's `PreToolUse` hook lasts for later turns of one
+  process, is off after `--resume` until the skill is started again, and matches the workflow tool only if named.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
