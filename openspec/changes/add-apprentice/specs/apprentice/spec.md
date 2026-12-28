@@ -16,7 +16,7 @@ A project with the delivery layer SHALL offer the apprentice as `/team-apprentic
 - **THEN** it has no `/team-apprentice`
 
 ### Requirement: The owner leads the work and the apprentice follows
-The apprentice SHALL leave the owner in charge: the session does what the owner asks, code included, and the apprentice adds no phases, reviews or roles of its own. The task stays with the apprentice until the owner asks for `team-lead`; when they do, mid-task or at the end, the apprentice tells them to start it in a fresh session. The apprentice SHALL NOT write the proposal, design, specs, test plan or tasks. It knows only what happens in the session and what the owner tells it.
+The apprentice SHALL leave the owner in charge: the session does what the owner asks, code included, and the apprentice adds no phases, reviews or roles of its own beyond offering the end-of-task pass. The task stays with the apprentice until the owner asks for `team-lead`; when they do, mid-task or at the end, the apprentice tells them to start it in a fresh session. The apprentice SHALL NOT write the proposal, design, specs, test plan or tasks. It knows only what happens in the session and what the owner tells it.
 
 #### Scenario: The owner directs a piece of work
 - **WHEN** the owner asks for a code edit during an apprentice session
@@ -105,7 +105,7 @@ The record SHALL say at its top that it is context for later work and is not the
 - **THEN** it finds at the top that nothing in it is an approval
 
 ### Requirement: The apprentice asks before it starts another agent
-The apprentice SHALL NOT start another agent on its own, whether a role, another role's skill or a `claude` command. When one would help, it SHALL say which and why, and ask the owner to answer yes or hold. On yes it MUST start only that one. `team-lead` MUST NOT run in the apprentice's session, even on yes: the apprentice tells the owner to start it in a fresh session. On hold, or with no clear answer, it SHALL start nothing and add the next step under held for later, with why and what would do it. A held step stays a line in the record: no queue, roadmap row or reminder outside a later apprentice session on the change.
+The apprentice SHALL NOT start another agent on its own, whether a role, another role's skill or a `claude` command. When one would help, it SHALL say which and why, and ask the owner to answer yes or hold. On yes it MUST start only what the owner agreed to: that one agent, or the two roles of the end-of-task pass. `team-lead` MUST NOT run in the apprentice's session, even on yes: the apprentice tells the owner to start it in a fresh session. On hold, or with no clear answer, it SHALL start nothing and add the next step under held for later, with why and what would do it. A held step stays a line in the record: no queue, roadmap row or reminder outside a later apprentice session on the change.
 
 #### Scenario: The owner says yes
 - **WHEN** the apprentice offers one agent and the owner says yes
@@ -133,6 +133,31 @@ In Claude Code, with permission prompts on, in the session where the owner start
 #### Scenario: The owner already said yes
 - **WHEN** the owner has said yes in the conversation and the session starts the agent with the agent tool
 - **THEN** the owner is still asked at the permission prompt
+
+### Requirement: The apprentice offers a pass over the record
+When the work ends, or when the owner asks, the apprentice SHALL offer a pass over the record, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles of the pass: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. Accepting applies nothing: applying a proposal is left to the owner or to a later change. With no record there is no pass.
+
+#### Scenario: The owner says yes to the pass
+- **WHEN** the work ends, the apprentice offers the pass and the owner says yes
+- **THEN** Product and the Architect are started, and no other agent
+- **AND** their proposals are in the record, and the roadmap, knowledge pages and other docs are unchanged
+
+#### Scenario: The owner holds the pass
+- **WHEN** the owner answers hold, or gives no clear answer
+- **THEN** neither role is started and the pass is listed under held for later
+
+#### Scenario: The owner accepts a proposal
+- **WHEN** the owner accepts a proposal
+- **THEN** the record marks it accepted and says it is not yet applied
+- **AND** the apprentice changes no other doc on the strength of it
+
+#### Scenario: The owner rejects a proposal
+- **WHEN** the owner rejects a proposal
+- **THEN** it stays in the record marked rejected and nothing is applied
+
+#### Scenario: A record with nothing to extract
+- **WHEN** a role finds nothing in the record to propose
+- **THEN** the record says so for that role, and no proposal is made up to fill the space
 
 ### Requirement: The apprentice says what the pull request still needs
 When the work ends, or when the owner asks, in a project that runs the pull-request gate, the apprentice SHALL say what the change's pull request still lacks, since the record does not stand in for any artifact. It SHALL name the owner's choices: have `team-lead` finish it as a change in a fresh session, leave it on the branch, or override the check where the project lets the owner. It MUST NOT override the check itself or suggest overriding first.

@@ -167,6 +167,29 @@ in "The owner already said yes" (A4); it and the start after a yes are unverifie
 - **T4, non-issue:** "It knows only what happens in the session" has nothing to check; it states a limit.
 - Knowledge to promote: none at this step.
 
+## Product: specs (round 2, after owner decisions)
+
+- **P2, A4, P3, decided** (Owner decisions, 2026-12-28): `proposal.md` states them (65 net lines; the guard, with a
+  Security read; release on merge). The specs called none of them open. My round 0 "would change under another answer"
+  list no longer applies.
+- **End-of-task pass, added:** one requirement in `apprentice`, "The apprentice offers a pass over the record", with five
+  scenarios. The agent requirement now allows the pass's two roles on one yes; "The owner leads the work" excepts the
+  offer. `proposal.md` has a bullet, the capability line and a "Left out" line (applying an accepted proposal).
+- **Guard check:** "Claude Code asks the owner before its agent tool starts an agent" reads right unchanged: the pass
+  starts both roles with the agent tool, so each start gets a prompt.
+- **P14, assumed:** proposals are written in the record; accepted, rejected or not decided is marked there. Accepting
+  applies nothing: the owner or a later change applies it.
+- **P15, assumed:** one yes in the conversation covers both roles; in Claude Code the owner may then see two prompts.
+- **P16, assumed:** the installed Capturing knowledge rule stays as it is. It is not the pass, so at wrap-up the owner may
+  be asked about both, and only a yes to that rule's own list writes a knowledge page.
+- **P17, assumed:** with no record (the owner refused the folder) there is no pass.
+- For the Architect: `design.md` still shows P2, A4 and P3 as open (first lines, Open Questions, "If the owner answers
+  differently"); decision 3 and 7 and the record's sections need the pass. The two roles' skills limit where they write,
+  so say who puts their proposals in the record. The skill's lines for the pass are not yet counted against 65.
+- For SQE: five new scenarios, 33 in `apprentice` and 37 in all; `test-plan.md` does not cover them.
+- Cost, not measured: two agent runs each time the owner says yes.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
