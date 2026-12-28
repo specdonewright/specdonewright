@@ -27,6 +27,26 @@
 - Q9 (assumed): a refused flag leaves required work that cannot fit reported as not done, never weakened; only the owner
   changes what is required.
 
+## Architect: proposal and specs (round 1)
+
+- Q11 **blocks this change** (blocker; owner: Product): `limit-flags` contradicts itself. A cap held in a test is a
+  limit that may be excepted, but "A firm rule in the way" says a check that would fail unless loosened holds and no
+  exception is asked, which is every test-held cap. Fix: in that requirement and scenario, after "passing checks" /
+  "the gate or a check", add "(a test that only holds a cap is a limit here, not a check)".
+- Q10 **ESCALATED** (blocker, blocks this change; owner decides, ask with Q8): the approved section, under Q8 (a) or
+  (b), does not state these requirements: trimming first, a limit that names its outcome, other work going on, a
+  refusal reported as not done, an owner-named limit, a test-held cap. Without the last, "the checks ... hold" reads
+  as forbidding any exception to a test-held cap. Options: (a) add the sentences in [design](design.md#decisions)
+  decision 1: core files +13 net, 3 over principle 9's 10; (b) add only the test-cap sentence and Product cuts the
+  other requirements; (c) add nothing and Product cuts them all. Recommend (a): the lines are the rule stated whole.
+- Q8 (high, supports (a)): under (b) a role could flag an approval or review rule as a "process rule" and, where a
+  profile lets the lead decide, have it waived. (a)'s closing sentence shuts that. No other wording found that reads
+  as leave to argue past the gate, apart from Q10's test-cap gap.
+- "Required work": clear enough to act on; undefined, so a role calling a behaviour optional is for review to catch.
+- Director restore (Q7): fits in 30 lines by rewrap with no word lost, but the launch command then breaks between
+  `node` and its path; a 31st line would keep it whole. Flag for the owner, not requested ([design](design.md#decisions)).
+- No findings on `director-launch`.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -63,4 +83,4 @@ Seeded by the lead before the first step, 2026-12-28.
   sentence and the README section as drafted; Q3, R50 in the next release and R51 unscheduled; and this change also
   restores the two sentences a look back found weakened on `main`, each with a test of its phrase.
 
-Rounds: proposal 0 · design 0 · specs 0 · test-plan 0 · tasks 0
+Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0

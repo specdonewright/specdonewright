@@ -73,5 +73,7 @@ using; only the shipped text and a check of the phrase are missing. The step 11 
   take over what the human is using.
 - Each restored phrase, and the new section, gets a test of its wording; `CHANGELOG.md` at release.
 - `docs/PRINCIPLES.md` principle 9 and `ROADMAP.md`.
+- Technical: three Markdown files under `layers/` and one new test, `scripts/limit-flags.test.mjs`. No script, schema
+  or production code changes, so no Security review. Counts and texts: [design](design.md#decisions).
 - No installer or profile change. The team working on this repository gets the shipped text only after a release and
   reinstall; principle 9 applies here once merged.
