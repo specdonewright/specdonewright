@@ -74,6 +74,27 @@ Recorded by the lead from Product's report; Product edited only the proposal, si
   total of parts each approved by name; the owner's word on it is recorded under Owner decisions when given.
 - For the Architect: design.md still shows Q8 and Q10 open, the Director at 30 lines and no existing test changed.
 
+## SQE: test plan and checks (round 0)
+
+- Done: [test-plan.md](test-plan.md), **written after the build, not before it**; "Checked by" lines in both spec
+  deltas; tasks and built checks reviewed. Every scenario has a text check and a task. No check shows a role following
+  the rule, and no run that could show it exists yet.
+- Text: the section in the README, design decision 1 (Q10 variant), the proposal's quote and the test's string are the
+  same, character for character once line wrapping is flattened (1037 characters).
+- Tests: all three fail against `main`'s layers; six single edits (dropped or added qualifiers) each fail them. The
+  cap is 30 to 31 in both tests that hold it; nothing else in an existing test is loosened.
+- Q13 **ESCALATED** (high; blocks this change before archive, not the built text; owner decides): `limit-flags` says
+  "what is required changes only by the owner's decision", and no shipped word says it. Options: (a) add "; only the
+  owner changes what is required" after "report it as not done", with the test's string, design and proposal; (b) cut
+  the clause from the spec. Recommend (a): (b) drops a requirement to fit approved text, and Q9 assumed it.
+- Q14 (assumed): "does not launch" (`director-launch`), "no role asks for an exception inside the change" and "raises
+  it as a change of its own" are implied by the shipped words, not stated. Read as covered.
+- Q12 still open: no word from the owner on 14 net lines is recorded under Owner decisions.
+- For the Architect (stale, not a blocker): tasks.md still says apply waits for Q8 and Q10, task 2.3 (ticked) says 30
+  lines and not to touch the test's number, and the scenario map says "Q10"; design.md as noted above.
+- Before merge: `main` has moved (`add-apprentice`). A trial merge has no conflicts and `npm test` passes on it (406
+  pass, 0 fail, 2 skipped).
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -114,4 +135,4 @@ Seeded by the lead before the first step, 2026-12-28.
   lines, 3 over principle 9's 10; and a 31st line on the Director skill, so the launch command stays whole on one
   line, with its test's number raised to 31.
 
-Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0
+Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
