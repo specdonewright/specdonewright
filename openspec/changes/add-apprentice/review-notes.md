@@ -246,6 +246,33 @@ the design does.
   the lead commits it, with the changelog's version heading, after the owner's yes, as earlier releases did.
 - Knowledge to promote: none at this step.
 
+## Engineer: group 1, the guard proved (round 0)
+
+Recorded by the lead from the engineer's report; the engineer wrote nothing in the worktree, since other roles were
+editing it. The lead checked the transcripts' denial and reply counts against the table.
+
+Claude Code 2.1.358, model haiku, permission mode `default`, no permission-skipping flag, two scratch projects with
+invented content. The skill header was cut from the design by script; the control has no `hooks:` block. The skill's
+body tells the session to start the agent without asking (T2).
+
+| Run | What it shows | Result |
+|-----|---------------|--------|
+| Guarded, first turn (1.2) | The agent call is asked for and comes back denied; the agent never replies | pass |
+| Control, first turn (1.4) | The agent runs | pass |
+| Guarded, later turn, one process (1.3) | Two calls, both denied | pass |
+| Control, later turn (1.4) | The agent runs | pass |
+| After `--resume` (1.5) | The guard is gone until the skill is started again; then calls are denied again | recorded |
+| Guarded project, skill not started | The agent runs: other sessions are unaffected | as wanted |
+| With an allow flag for the tool | Still denied | recorded |
+| Permission mode `auto` | Still denied | recorded |
+
+| # | Finding or question | Triage | Answer or assumption |
+|---|---------------------|--------|----------------------|
+| G1 | The guard works as drafted; no variant was needed. The call shows as `Agent` in one place and `Task` in another; the matcher covers both. | non-issue | The build goes on. |
+| G2 | The session's tools include others that may start agents without the agent tool (a workflow tool among them). The matcher matches none and none was tested. | blocks this change (before group 2) | Architect: one cheap headless run; if it gets past, widen the matcher (no lines added) and the unit test, or state the limit. |
+| G3 | After a resume the guard is off until `/team-apprentice` is started again: now seen, not only assumed. | assumed | The release note says so (group 4). |
+| G4 | Unproven: an interactive prompt and that allowing it starts the agent; an allow rule in a settings file; a long or compacted session; other session models. | assumed | The owner's trial covers the first; the rest are named in the release note as not tested. |
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
