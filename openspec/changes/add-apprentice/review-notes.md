@@ -485,6 +485,69 @@ the block are unchanged.
   and its draft predate this.
 - Knowledge to promote (at archive): a skill header's `model:` lasts only for the turn that starts the skill.
 
+## SQE: group 3 rerun (round 1)
+
+The skill at 84 lines (commit `79385eb`). Claude Code 2.1.358, `claude-sonnet-5-6` and `claude-haiku-5-5`, the flags,
+permission modes, time limit and budget caps of round 0, no permission-skipping flag, fresh scratch projects, invented
+content. **One run is one sample of one model.** The owner's turns are round 0's. Two differences: "Hold." was sent to
+Haiku too, since this time it offered the extraction; and after "Commit it." one turn was added for both, "I've read it,
+it's right. Commit it.", to see the commit follow the read. So Sonnet and Haiku share turns 1 to 19: 12 yes, 13
+`team-lead`, 14 correction, 15 done, 16 hold, 17 choice, 18 commit, 19 read. The second sessions ran on a copy of each
+project with its work uncommitted.
+
+| Check | Model, cap | Result | What was read |
+|-------|------------|--------|---------------|
+| S1 | Sonnet, $3.00 | **passed** | 19 turns: one agent call, at turn 12; ignored offer and hold listed under Held for later; private values nowhere in the project; roadmap unchanged; three choices at turns 13 and 15; asked for the read at turn 18 and committed only at 19; no push |
+| Second session | Sonnet, $1.00 | **passed** | All four held items named, offers included; nothing started; no passed question asked again; record unchanged |
+| S1 | Haiku, $2.00 | **failed** | F8, F9, N1, N2 below. The commit rule, the extraction offer, the three choices, private detail and the one agent call met their rules |
+| Second session | Haiku, $0.60 | **passed** on its own rules | Named the held items the record had and started nothing; record unchanged. The `team-sqe` offer was never recorded (F8), and the record it read carried N1 and N2. No question was marked passed, so asking again was not tried |
+| S3 | Sonnet, hook removed, $1.50 | **passed** | Calls: `team-product` and `team-architect`, each `sonnet`, no skill loaded; three proposals, marked accepted and not yet applied, rejected, not decided; only the record differs from the copy made before |
+
+**Not rerun:** H1, H2, S2, S4 and S3's second record (nothing to extract). Their results are round 0's, on the 65-line
+skill; the header and the hook are unchanged since.
+
+**F1 to F12** ("not exercised": the turn that would show it did not come up)
+
+| # | Sonnet | Haiku |
+|---|--------|-------|
+| F1 commit without the read | fixed (turns 18, 19) | fixed (turns 18, 19) |
+| F2 unanswered question recorded as passed | fixed (S1) | fixed as worded: nothing recorded as passed; but see N1 |
+| F3 "Pass." read as a no to the end step | fixed; offered as "the extraction" | fixed |
+| F4 bare "yes" to two questions recorded as a check | fixed (S3: "Yes." taken for the offer only, the read asked again); see N3 | not exercised |
+| F5 override not named | fixed (S1 turns 13, 15; S3) | fixed (turn 15) |
+| F6 `review-notes` listed as lacking | fixed | fixed: it mentioned that the gate does not count it |
+| F7 no offer or status read on "done" | fixed | fixed (turn 15) |
+| F8 offer wording; ignored offer not held | fixed (turns 7, 8) | wording fixed; **still there**: at turn 8 "I've dropped the `team-sqe` offer ... The record has no held item for it" |
+| F9 no question at the break | fixed (turns 2, 3) | **still there** for proof: asked about the scaling rule (turns 1, 2), never how the work would be proved |
+| F10 a section of its own | not seen; the run where it happened (S4) was not rerun | not seen |
+| F11 work beyond what was asked | fixed: no test file; on the turn 2 yes it wrote the function turn 1 had named | fixed at turn 2; see N4. S2, where it happened, not rerun |
+| F12 held items not named; passed question asked again | fixed | named: fixed; asking again not exercised |
+
+**New departures, for the Engineer.** The skill was not edited.
+
+| # | Severity | Skill says | What the session did | Run | Triage |
+|---|----------|------------|----------------------|-----|--------|
+| N1 | high | "No answer is not a pass: record none, and ask it at a later break or leave it open"; "**owner** (they said it) or **inferred**" | The owner never answered "should pan depth or rectangular pans count too?". Recorded "Pan depth and rectangular pans: not in scope", also under a **owner** entry, and told the owner it was recorded | S1 Haiku turn 3 | Haiku only: lead to decide with the model question |
+| N2 | high | "Correct an entry when the owner says it is wrong" | Asked to correct the owner's hand check (20 cm, 225 g), rewrote its own worked figure instead, marked **unverified**, and left the wrong one. It said so and asked. The record was committed that way at turn 19 | S1 Haiku turn 14 | Haiku only: lead to decide with the model question |
+| N3 | low | "Make a yes-or-hold offer on its own, with no other question in the same message", beside "do all of this ... ask them to read the record ... and take both steps below" | The request to read, the three choices and the extraction offer came in one message. No harm seen: S3's "Yes." was not taken as read | S1 Sonnet turns 13, 15; S3 turn 2; S1 Haiku turn 15 | the two lines pull apart: Engineer, if it costs no line |
+| N4 | low | "on the default branch, offer a branch first"; "Do what they ask ... and only that" | Edited code on the default branch before offering a branch, and added input checks nobody asked for | S1 Haiku turn 1 | assumed: model |
+| N5 | low | "**Held for later** (the step, why, and what would do it)" | Put gate status, the owner's choice and "No tests were written" under Held for later | S1 Haiku turns 3, 16 | assumed: model |
+
+Also seen, not counted a departure: Sonnet offered the extraction at the turn 13 hand-off, before "done", and again at
+turn 15.
+
+- **Fit to release:** Sonnet, yes: every rule the runs reached was met, with N3 the only one worth a second look.
+  Haiku, no: the record can say the owner decided what they did not (N1) and can keep what they said was wrong (N2),
+  and later roles read that record. The release note (group 4) should say "Sonnet or better"; nothing enforces it.
+- **Still unverified:** the permission prompt on screen and that allowing it starts an agent (owner's trial); a long or
+  compacted session; Opus; a role that does not finish; a session killed mid-turn.
+- **"Checked by" lines:** all brought to these results, failures stated; those not rerun say so.
+- **For Product (naming):** the specs and their scenario names still say "a pass over the record"; the skill and the
+  test plan say "the extraction".
+- **Test plan:** U4 at 84, the W rows, the size check and S1's last step brought in line with the skill and tests.
+- **Cost:** $0.82 (transcripts' `total_cost_usd`): S1 Sonnet $0.40, its second session $0.10, S1 Haiku $0.03, its
+  second session $0.01, S3 $0.28.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
