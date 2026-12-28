@@ -344,6 +344,22 @@ be said in the pull request is here.
   run:** `npm test`, or any Claude Code session: what the hook does in one rests on the Engineer's and Architect's runs.
 - Knowledge to promote: none at this step.
 
+## Engineer: review of group 2 (round 1)
+
+Recorded by the lead from the reviewing engineer's report (a second engineer, not the builder). `npm test` once: 403
+passed, 0 failed, 2 skipped. No blocker.
+
+| # | Severity | Finding | Triage | Answer or assumption |
+|---|----------|---------|--------|----------------------|
+| V1 | high | The skill says "the gate will fail" without condition and reads the gap from `openspec status`, which names the wrong gap on a complete folder, cannot see an unticked task group, and errors with no folder. | blocks this change | Engineer rewords: it fails only where artifacts are missing or no task group is ticked; check `tasks.md` too; nothing to read when there is no folder. |
+| V2 | high | "Write only the change's code and the record, no other artifact" is wider than the specs, which forbid only the five artifacts: a session could refuse a docs or config edit the owner asks for. | blocks this change | Engineer names the five artifacts, keeping that a held step makes no roadmap row, queue or reminder. |
+| V3 | high | U5 passes with "Never write an artifact or a change's code outside a role" deleted from the block line this change rewrote. | blocks this change | Engineer asserts the whole line. |
+| V4 | medium | Answers to the questions at a break are never told to be written, so the record the owner reads at the end can lack the last reason; "a piece of work is done" lost "the owner asked for". | blocks this change | Engineer rewords within the limit. |
+| V5 | medium | Read-before-commit sits only under "When the work ends", though the specs say before any commit. | blocks this change | Engineer moves it to the record section. |
+| V6 | medium | The profile's Security scope names the header's command; the design and task 2.7 say the header. | blocks this change | Engineer: "the header". |
+| V7 | low | A yes to one role of the pass leaves the other with no mark; W3, W1 and U3 pass on some wrong texts (first line moved, "say so at the start" gone, `type: command` gone). | blocks this change, where it costs no line | Engineer tightens the three tests; the declined role is marked **not run**. |
+| V8 | note | Text tests show the phrases are there; an added contradicting clause passes them. | non-issue | Known limit; the staged runs and the owner's trial are the check. |
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
