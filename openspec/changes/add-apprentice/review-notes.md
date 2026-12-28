@@ -133,6 +133,26 @@ Verdict: close. The 48 lines can hold every requirement (a trial draft came to e
   counts), and the checks: two rows, the staged conversation, a fuller owner's trial.
 - **Knowledge to promote:** none yet.
 
+## Product: specs (round 1, revise)
+
+- **S1, settled:** the requirement and its title now cover only Claude Code's agent tool, in the session where the owner
+  started the apprentice; everything else rests on the instructions. Both its scenarios name the agent tool.
+- **S2, settled:** `team-lead` never runs in the apprentice's session. The agent requirement says so and gains a scenario;
+  "The owner leads the work" covers asking mid-task; `proposal.md` says it in the agent bullet.
+- **S3, settled (answers P11):** "for a change's code only, not for its artifacts" added to the MODIFIED requirement's new
+  sentence and new scenario. Base sentences and scenarios untouched.
+- **S4, done:** a sentence and a scenario under "The record has a home with the change".
+- **S5, done (answers P13):** the first requirement says what is enforced in Claude Code and what is words only; the
+  scenario says "cannot invoke".
+- **S7, done:** `proposal.md`, Impact, marked as waiting for A4.
+- **P1:** decided (a). `proposal.md` no longer calls it open; my round 0 line "none is decided" now holds only for P2 and
+  A4. For the Architect: `design.md` (its first lines and Open Questions) still lists P1 as open.
+- **Ready for the owner's extraction question (not decided, not in the specs):** it would add one requirement: at the end
+  the apprentice offers a pass for domain knowledge, technical knowledge and roadmap items, starts it only on a yes, and
+  the result is proposals the owner accepts or rejects. Cost: a few skill lines over a 48 with no slack (my estimate, so
+  a higher limit or a cut), and the agents' tokens each time it runs, not measured.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.

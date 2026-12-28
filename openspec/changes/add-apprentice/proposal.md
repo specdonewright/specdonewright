@@ -18,7 +18,8 @@ captured as it is learned).
   - what the owner said, kept apart from what the apprentice inferred;
   - **Held for later:** each next step not taken now, with why and what would do it.
 - **It never starts another agent on its own.** When a role or other agent would help, it says which and why, and the
-  owner answers yes or hold. On yes it starts only that one. Hold, or no clear answer, adds a line under Held for later.
+  owner answers yes or hold. On yes it starts only that one; `team-lead` it never runs itself, and the owner starts it
+  in a fresh session. Hold, or no clear answer, adds a line under Held for later.
 - **It can be picked up again:** started on the same change, it reads the record and reminds the owner of what is held.
 - **The owner checks the record** at the end, or whenever they ask, and corrects it. It is committed with the change,
   so credentials, personal data and customer data are never recorded, and the owner reads it before any commit.
@@ -28,8 +29,8 @@ captured as it is learned).
 ### Left out of this first version
 
 - Writing the proposal, design, specs, test plan or tasks from the record.
-- Any change to the pull-request gate: the record does not stand in for those, so a project that runs the gate still
-  needs them before the change's pull request passes (open question in the review notes).
+- Any change to the pull-request gate. The owner has decided that the record is extra: a project that runs the gate
+  still needs those artifacts before the change's pull request passes.
 - Having `team-lead` or other roles read the record unprompted.
 - Seeing work done outside the session, unless the owner tells it; watching in the background.
 - Work that is not a software change; comparing or learning across tasks; usage and cost records; launching from the
@@ -56,5 +57,8 @@ The first two would each be a change of their own, proposed after the owner has 
 - **Technical:** one line of the `AGENTS.md` block is reworded (no line added); the tests in `scripts/` gain a file for
   the skill and small additions beside it.
 - **Installed projects:** installing or reinstalling the delivery layer adds that skill, once a release holds it.
+- **A command the skill runs by itself (waiting for the owner's answer, A4 in the review notes):** in other projects,
+  once the owner has started it, the skill would run one fixed command of its own, taking no input, so that Claude Code
+  asks the owner before its agent tool starts an agent. No skill here does that today.
 - **Not changed:** the installer's code, the gate, the schema and the other roles. No new dependencies.
 - **Size:** a new skill goes over the limit of 10 net lines per change (principle 9), so it needs the owner's yes.
