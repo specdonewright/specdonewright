@@ -304,6 +304,25 @@ T5 to T9 and G2 to G4 are settled; no blocker is left before group 2.
 - **Knowledge to promote** (at archive, with group 3's results): a skill's `PreToolUse` hook lasts for later turns of one
   process, is off after `--resume` until the skill is started again, and matches the workflow tool only if named.
 
+## Engineer: group 2 (round 0)
+
+2.1 to 2.10 done; 2.11 (Security's read) is open. No pull request opened and nothing pushed, so what 2.8 and 2.9 ask to
+be said in the pull request is here.
+
+- **Seen failing (2.4):** before any layer edit U1 to U5 and W1 to W8 failed (13); U6 and U7 passed.
+- **Can fail (2.8):** 60 mutations of the written skill, each run against its own test, none survived: the matcher
+  without `Workflow` and without `Agent`, a 66th line, each W phrase removed, a third `team-` agent named. Skill restored.
+- **Lines (2.9):** `git diff --numstat main...HEAD`: skill +64 -0, block +1 -1, so **64 net** of 65 (design: 63). The
+  profile clause (+2 -1) is a project doc, not skill or core text, and is not counted; counted, the total is 65.
+- **E1, assumed (Architect, pre-archive):** the skill differs from the design's draft in step 2 of "When the work ends"
+  only. Added "never by loading their skills" (the spec's requirement; test plan W8). "a role that did not finish: not
+  run" became "A role refused at the prompt or unfinished is not run" (the spec's requirement; S4 checks it). One line
+  longer. `design.md` still shows the draft and 63.
+- **E2, blocks the merge (lead, Security):** `team:gate` fails while 2.11 is open ("group 2 is only partly ticked").
+  Whoever records Security's read ticks it in the same commit.
+- **Not checked:** no headless run of the shipped skill (group 3); a text test does not show a model follows the text.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
