@@ -520,5 +520,10 @@ Seeded by the lead before the first step, 2026-12-28.
   domain knowledge and roadmap items, the Architect for architecture and technical knowledge; each writes proposals
   for the owner and edits no roadmap or knowledge page on its own); P2: up to 65 net lines in all; A4: (a), the guard,
   with a Security read; P3: (a), release as soon as this merges, the tag and the reinstall staying the owner's.
+- 2026-12-28 (the line limit, after a fix was made weaker to fit 65 lines): "If adding more lines adds value, then do
+  it." And: "process for the sake of process is bad. Process serves the team - it is ok to challange a process or rule
+  if it is blocking something actually valuable. Though it should be flagged." The lead reads this as: the skill is
+  written as clearly as a model needs, and the count and what each added line buys are reported to the owner. The
+  count after the staged runs' fixes is 84, reported to the owner on the same day.
 
 Rounds: proposal 1 · design 1 · specs 2 · test-plan 1 · tasks 1
