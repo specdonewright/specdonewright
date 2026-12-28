@@ -28,7 +28,7 @@ not merged. Install tests read the committed `HEAD`, so commit before running th
 - [x] 2.8 Show that the tests can fail once the skill exists: U3 with the matcher narrowed (once without `Workflow`), U4 with a 66th line, and each W test with its phrase removed. Put the skill back and say so in the pull request.
 - [x] 2.9 Count the net lines in skills and core files with `git diff --numstat` and give the count in the pull request (design: 63). Above 65, stop: cut, or ask the owner.
 - [x] 2.10 Run `npm test`, `npm run team:check` and `npx openspec validate add-apprentice --strict`, and confirm they pass; confirm that the gate, the installer, the schema and the other skills are unchanged.
-- [ ] 2.11 Before the merge, Security's read of the header is recorded in `review-notes.md`: the command is fixed, takes no input, reads and sends nothing, and only asks.
+- [x] 2.11 Before the merge, Security's read of the header is recorded in `review-notes.md`: the command is fixed, takes no input, reads and sends nothing, and only asks.
 
 ## 3. Headless and staged runs of the shipped skill [agent: team-sqe]
 

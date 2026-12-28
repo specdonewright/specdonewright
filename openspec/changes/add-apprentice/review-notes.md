@@ -323,6 +323,27 @@ be said in the pull request is here.
 - **Not checked:** no headless run of the shipped skill (group 3); a text test does not show a model follows the text.
 - Knowledge to promote: none at this step.
 
+## Security: group 2 (round 1)
+
+**No critical or high finding.** 2.11 is ticked, which settles E2.
+
+- **SEC1, non-issue, the command:** one fixed `echo` of a single-quoted literal. It reads nothing (the hook's JSON on
+  stdin is ignored), writes and sends nothing, runs no program and uses no variable, argument, path or working
+  directory, so no record or project content reaches it. Its output is `ask` under `dash` and `bash`, and the header as
+  a YAML parser reads it holds that one command. The skill has no inline command injection and no `allowed-tools`. It
+  can add a prompt; it cannot allow a call. Replacing `echo` takes control of the shell's environment or of the project's
+  hooks and settings, which already runs commands without this skill.
+- **SEC2, non-issue, the `AGENTS.md` line:** it excuses a session from roles for code only, and no artifact, gate or
+  permission changes with it.
+- **Rests on instructions alone** (what a skill advises, not findings under the profile): leaving credentials and
+  personal data out of the record; the owner reading it first; no commit or push unasked; the "stop" sentence in a
+  session that opens the file instead of being started (`disable-model-invocation` covers invoking it, in Claude Code);
+  the pass's two roles editing nothing (both hold write tools, the Architect Bash too, and the `git status` check after
+  does not stop them); and no agent started by any route other than the three matched tools.
+- **Read:** the diff of `layers`, `scripts` and the profile; design decisions 1 to 9 and the draft; these notes. **Not
+  run:** `npm test`, or any Claude Code session: what the hook does in one rests on the Engineer's and Architect's runs.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
