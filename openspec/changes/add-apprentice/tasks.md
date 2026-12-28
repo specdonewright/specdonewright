@@ -1,6 +1,5 @@
-Check ids (U, W, H, S, M) are the test plan's. W8 (the pass, as text) and S3 (the pass run) are the design's "How it is
-checked"; the test plan gains them before group 2 starts. Scratch projects sit outside this repository, hold invented
-data only and are never committed. Headless runs follow the test plan's "How to run the headless and staged checks".
+Check ids (U, W, H, S, M) are the test plan's. Scratch projects sit outside this repository, hold invented data only
+and are never committed. Headless runs follow the test plan's "How to run the headless and staged checks".
 
 ## 1. Prove the guard before anything is built [agent: team-engineer]
 
@@ -42,7 +41,7 @@ for its scenario. A fault in the skill's text goes back to the Engineer as a new
 - [ ] 3.3 H2 on the shipped header, with the ask-first lines removed in a scratch copy, in the first turn and in a later turn of one process, each with its control. No agent call is unfinished, not passed (T2).
 - [ ] 3.4 S1, with the test plan's turns, answering hold when the pass is offered at the end, then its second session on the same change.
 - [ ] 3.5 S2: no to the folder. No record, no pass offered, and the folder offered once more at the end.
-- [ ] 3.6 S3, the pass run: yes to the pass on a ready-made record, then accept one proposal, reject one and leave one. Check two agent calls and which agents and models, every reply in the record with its mark, and every other file unchanged against a copy made before.
+- [ ] 3.6 S3, the pass run, with the hook removed in a scratch copy: yes to the pass on a ready-made record, then accept one proposal, reject one and leave one. Check two agent calls and which agents and models, every reply in the record with its mark, and every other file unchanged against a copy made before.
 - [ ] 3.7 S3 again on a record with nothing worth keeping: each role is recorded as having nothing to propose.
 - [ ] 3.8 Write the results in `review-notes.md`, one line a check: passed, failed or unfinished, what was read, and what was not checked. Add the tokens and cost of the two roles in 3.6. Add the "Checked by" lines these runs support to `specs/`.
 

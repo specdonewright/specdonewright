@@ -224,6 +224,28 @@ Verdict: no blocker for Product, so `tasks.md` (round 0) is written. The skill i
 - **Not checked at this step:** nothing was run in Claude Code; whether the guard works is group 1's to show.
 - **Knowledge to promote:** none yet; what group 1 shows about a skill's hook in a headless session, once seen.
 
+## SQE: test plan (round 1) and tasks (round 1)
+
+Test plan revised: 38 of 38 scenarios mapped (34 `apprentice`, 4 `any-session-rules`), 22 checks (U1 to U7, W1 to W8,
+H1, H2, S1 to S4, M). A7 and A8 are done. Nothing has been run.
+
+Tasks: group 1's proof and its unfinished rule are as T2 asked; the two owner steps are marked. 37 of 38 scenarios are
+in the map. Wording fixed in `tasks.md`: the header's stale line on W8 and S3, and 3.6 now says the hook is removed, as
+the design does.
+
+- **T5, blocks the tasks (Architect):** "A role that does not run" (S9) has no row in the scenario map, and only W8's
+  mark (2.2) touches it. Add the row, and a task for **S4** (test plan): the shipped skill, hook kept, one process, yes
+  to the pass; both calls refused, both roles recorded **not run**. A role that does not finish stays text only.
+- **T6, blocks the tasks (Architect):** the map has "The owner already said yes" as M only, leaving to the owner what S4
+  also shows: the permission is still required after a yes. Change the row to S4 and M; the prompt on screen stays M.
+- **T7, assumed (Architect):** no task says which permission mode the staged and pass runs use. The test plan now does
+  (edits accepted, never prompts skipped): without it S3's "nothing else edited" would pass with no edit possible.
+- **T8, assumed (Architect):** 2.10 has the Engineer edit `specs/`, which T3 left to Product or SQE. Assumed: 2.10
+  moves into 3.8, which already adds "Checked by" lines.
+- **T9, assumed (Architect):** the release step says "approve the version bump", and no line says who makes it. Assumed:
+  the lead commits it, with the changelog's version heading, after the owner's yes, as earlier releases did.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -260,4 +282,4 @@ Seeded by the lead before the first step, 2026-12-28.
   for the owner and edits no roadmap or knowledge page on its own); P2: up to 65 net lines in all; A4: (a), the guard,
   with a Security read; P3: (a), release as soon as this merges, the tag and the reinstall staying the owner's.
 
-Rounds: proposal 1 · design 1 · specs 2 · test-plan 0 · tasks 0
+Rounds: proposal 1 · design 1 · specs 2 · test-plan 1 · tasks 1

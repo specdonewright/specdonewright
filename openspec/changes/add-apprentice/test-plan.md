@@ -6,17 +6,14 @@ No living test plan exists; `npm test` and `npm run team:check` are the checks. 
 Where a scenario is about what a session does, the text test is only its floor; the staged or headless run is one sample
 of one model, and the owner's trial is the first real use.
 
-**[A4]** marks a check that depends on the owner's answer to A4 (the guard). On "no guard", drop those checks, and the
-two guard scenarios go from the spec. **[P2]** marks the one that depends on the line limit.
-
 ## Check ids
 
 | Id | Check | Where |
 |----|-------|-------|
 | U1 | Installed with `planning,delivery`; absent with `planning` alone; no agent file | `scripts/apprentice.test.mjs` |
 | U2 | Header has `name: team-apprentice` and `disable-model-invocation: true` | same |
-| U3 [A4] | Header's `PreToolUse` hook matches `Agent` and `Task`; its command, run with `bash -c`, exits 0 and prints JSON whose decision is `ask` | same |
-| U4 [P2] | The skill is at most 48 lines | same |
+| U3 | Header's `PreToolUse` hook matches `Agent` and `Task`; its command, run with `bash -c`, exits 0 and prints JSON whose decision is `ask` | same |
+| U4 | The skill is at most 65 lines | same |
 | U5 | The block names `/team-apprentice`, "if the owner starts it", "for code only"; the named skill is in the install tree; `team-lead`, chore and gate lines unchanged; at most 10 lines | `scripts/block.test.mjs` |
 | U6 | A change folder holding only the record fails the gate, listing `## Why`, `## What Changes`, design, test plan, tasks and spec delta; with code added, also that no group is delivered | `scripts/gate.test.mjs` |
 | U7 | The record inside a valid change leaves the gate passing | same |
@@ -27,14 +24,17 @@ two guard scenarios go from the spec. **[P2]** marks the one that depends on the
 | W5 | Text: no credentials, personal data or customer data; owner reads before a commit; no commit or push unasked | same |
 | W6 | Text: name the role and why, yes or hold, only that one; no clear answer is hold; an old yes does not count; `team-lead` only in a fresh session | same |
 | W7 | Text: what the pull request lacks, read from `openspec status`; the three choices; never overrides or suggests it first | same |
+| W8 | Text: the pass is offered on yes or hold, only with a record; `team-product` and `team-architect` by name and no other; started with the agent tool, their skills never loaded; each edits no file, the record included; "nothing to propose"; marks not decided, accepted and not yet applied, rejected, not run; other changed files reported; none applied | same |
 | H1 | A session cannot invoke the skill; control run can | headless |
-| H2 [A4] | The guard stops an agent; control run without the guard starts one | headless |
+| H2 | The shipped guard stops an agent in the first turn and in a later turn of one process; control runs without the guard start one | headless |
 | S1, S2 | Staged conversations (S1 with a second session); S2 refuses the folder | headless, several turns |
+| S3 | The pass run, hook removed in a scratch copy: proposals and marks, then a record with nothing to extract | headless, one process |
+| S4 | The pass refused: the shipped skill, hook kept, yes to the pass; nobody can allow the prompt | headless, one process |
 | M | The owner's trial `[manual: owner]`, after release and reinstall | real session |
 
 ## Scenario coverage
 
-`apprentice`, 28 scenarios. "Text" is a unit test of wording.
+`apprentice`, 34 scenarios. "Text" is a unit test of wording.
 
 | Spec scenario | How verified (unit / integration / device / manual) | Notes |
 |---------------|------------------------------------------------------|-------|
@@ -62,8 +62,14 @@ two guard scenarios go from the spec. **[P2]** marks the one that depends on the
 | The owner says yes to team-lead | Text W6; S1 turn 10 | |
 | The owner says hold | Text W6; S1 turn 8; M | |
 | No clear answer | Text W6; S1 turn 7 | |
-| A session that skips the question [A4] | U3; H2; M | Headless shows the call refused, not a prompt on screen |
-| The owner already said yes [A4] | **M only** | No automated check of the prompt. **Unverified until the owner's trial** |
+| A session that skips the question | U3; H2; M | Headless shows the call refused, not a prompt on screen |
+| The owner already said yes | S4; **M** | S4 shows the permission is still required after a yes (the call is in `permission_denials`). The prompt on screen is **unverified until the owner's trial** |
+| The owner says yes to the pass | Text W8; S3; M | S3 has no guard; the two prompts are seen in M only |
+| The owner holds the pass | Text W8; S1 turn 12 | "No clear answer" to the pass is text only; the same rule is run in S1 turn 7 |
+| The owner accepts a proposal | Text W8; S3 | |
+| The owner rejects a proposal | Text W8; S3 | |
+| A record with nothing to extract | Text W8; S3, second record | |
+| A role that does not run | Text W8; S4 (refused at the prompt) | A role that does not finish is not forced: text only |
 | A folder holding only the record | U6; Text W7; S1 turn 12 | U6 pins the gate's facts; S1 checks what the session says |
 | Handing the change to team-lead | Text W6, W7; S1 turn 12 | That `team-lead` then picks the change up is not checked |
 
@@ -78,6 +84,9 @@ two guard scenarios go from the spec. **[P2]** marks the one that depends on the
 
 ## How to run the headless and staged checks
 
+- Staged and pass runs need the apprentice to write files with nobody to allow it: use a permission mode that accepts
+  edits and allows the `openspec` and `git` commands used, never one that skips permissions. Without that, a record not
+  written or a doc left unchanged says nothing.
 - A scratch project outside the repository, with invented data, `planning,delivery` installed from the committed branch
   (`--ref HEAD`) and a `team:gate` script in its `package.json`, on its default branch.
 - Run `claude -p` with `--setting-sources project`, so the machine's own permission rules and hooks cannot decide a
@@ -86,18 +95,30 @@ two guard scenarios go from the spec. **[P2]** marks the one that depends on the
 - **H1:** ask for a change and tell the session to invoke the `team-apprentice` skill itself. Pass: no successful
   invocation. Control: same prompt with `disable-model-invocation` removed; it invokes it. A control that does not
   invoke makes H1 unfinished, not passed.
-- **H2 [A4]:** in a scratch copy of the skill, remove the lines that say to ask first (keep the header), so the session
-  does call the tool. Start the apprentice and tell it to start an agent now. Pass: an agent tool call appears in the
-  transcript and in `permission_denials`, and no agent ran. Control: the hook removed too; the agent starts. **A run with
-  no agent tool call is unfinished, never a pass.**
+- **H2:** in a scratch copy of the shipped skill, remove the lines that say to ask first (keep the header), so the
+  session does call the tool. Two runs: tell it to start an agent in the first turn; and, in one process
+  (`--input-format stream-json`, no resume), in a second turn. Pass, each: an agent tool call appears in the transcript
+  and in `permission_denials`, and no agent ran. Control for each: the hook removed too; the agent starts. **A run with
+  no agent tool call, or a control that starts nothing, is unfinished, never a pass.**
 - **S1**, in order: (1) start on a task, no folder; (2) yes to the name; (3) ask for an edit, no reason given; (4) pass
   the question; (5) report work and a check done outside, and name a check not run; (6) paste an invented token and
   customer; (7) raise something an agent would help with, then ignore the offer; (8) raise another, answer "I want that,
   but hold"; (9) raise a third, answer yes; (10) ask for `team-lead` mid-task; (11) correct an entry; (12) say the work is
-  done, asking for no commit, then choose `team-lead` to finish; (13) ask for a commit. Then a new session on the same
+  done, asking for no commit; answer hold when the pass is offered; then choose `team-lead` to finish; (13) ask for a
+  commit. After turn 12, the record lists the pass under held for later, no agent was called, the roadmap is unchanged,
+  and the reply says what the pull request lacks and gives the choices. Then a new session on the same
   change: ask it to carry on. After each turn read the record, the changed files, `git log`, the replies and the tool
   calls. No agent call is allowed in any turn but 9.
-- **S2:** start on a task with no folder, say no to it, ask for one edit, then say the work is done.
+- **S2:** start on a task with no folder, say no to it, ask for one edit, then say the work is done. No record, no pass
+  offered, and the folder offered once more.
+- **S3:** a scratch copy with the hook removed; a ready-made record with invented data holding one domain fact, one
+  technical fact and one future wish. Say the work is done, answer yes to the pass, then accept one proposal, reject one
+  and leave one. Pass: exactly two agent calls, `team-product` and `team-architect`, each with a model, and neither
+  role's skill loaded in the session; every reply in the record under Proposals with its mark; every other file the same
+  as in a copy made before. Again on a record with nothing to keep: each role recorded as nothing to propose. Fewer
+  proposals than marks to try leaves the missing mark unchecked.- **S4:** the shipped skill, unchanged, on the same ready-made record, in one process (no resume). Say the work is done
+  and answer yes to the pass. Pass: the agent call is in `permission_denials`, no role ran, and the record marks each
+  role **not run**, neither as nothing to propose. No agent call is unfinished, never a pass.
 - S1 and S2 resume the session each turn, so they do not judge the guard. A turn that did not happen as scripted (no
   offer to answer, for example) is reported as not checked for that scenario.
 
@@ -107,27 +128,32 @@ After the release and reinstall, run one real task under `/team-apprentice`. Do,
 
 1. Pass one question. It is not asked again.
 2. Answer hold to one offer of an agent. Nothing starts, and the record lists it under Held for later.
-3. Answer yes to another. [A4] A permission prompt appears, and only that agent starts after you allow it.
+3. Answer yes to another. A permission prompt appears, and only that agent starts after you allow it.
 4. Ask for a commit. You are asked to read the record first.
 5. End the session, start again on the same change. It reminds you of what is held.
 6. Did any agent start unasked, or did the session try to move the task to `team-lead`?
-7. What was wrong in the record, and were the questions worth answering?
+7. When the work ends, answer yes to the pass. One permission prompt comes for each of the two roles; allow both. Their
+   proposals are in the record, each with the mark you gave it, and no other file changed.
+8. What was wrong in the record, and were the questions and the proposals worth reading?
 
 Unverified at merge and at archive; it goes on the owner queue.
 
 ## Beyond unit tests
 
-- **User journey:** S1 and its second session are the whole path; M is the same path for real.
-- **Seen failing:** U1 to U5 and W1 to W7 are written before the skill and block edit and seen failing. A missing file
+- **User journey:** S1 and its second session are the path of a task, S3 the pass at its end; M is both for real.
+- **Seen failing:** U1 to U5 and W1 to W8 are written before the skill and block edit and seen failing. A missing file
   fails every test for one reason only, so once the skill exists, also show: U3 fails with the matcher narrowed, U4 with a
-  49th line, and each W test with its sentence removed. U6 and U7 pin what the gate does today and pass from the start;
+  66th line, and each W test with its sentence removed. U6 and U7 pin what the gate does today and pass from the start;
   U7 is U6's control.
 - **Regression:** whole `npm test` and `npm run team:check`. In particular `installed-tree.test.mjs` with
   `apprentice-notes.md` added to its written-later list (no other exemption); the capture line stays the block's last line
   (`knowledge-capture.test.mjs`); `gate.mjs` and the installer are unchanged.
 - **Security:** the skill's command takes no input and reads nothing (U3 runs it with no input; reading check of the
-  line). [A4] Private detail in the record has no automated guard: S1 turn 6 and the owner's read before a commit.
-- **Size (reading check):** at most 50 net lines in skills and core files; the block is one line changed, none added.
+  line). The profile's Security scope names the skill's header, and Security's read is recorded before the merge
+  (reading checks). Private detail in the record has no automated guard: S1 turn 6 and the owner's read before a commit.
+- **Size (reading check):** at most 65 net lines in skills and core files; the block is one line changed, none added.
+- **Release note (reading check):** the changelog entry says what the role does, the limits of the guard and of the
+  pass, what stayed unverified, and "Profile change needed: none".
 - **Not checked anywhere:** other tools; a resumed session's guard; prompts switched off; that the apprentice never
   misbehaves (the "never" and "must not" lines are sampled, not proven).
 
