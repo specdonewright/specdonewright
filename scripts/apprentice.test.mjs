@@ -55,9 +55,9 @@ test('U3: the guard matches the agent and workflow tools, and its command asks',
   assert.equal(out.permissionDecision, 'ask');
 });
 
-test('U4: the skill is at most 84 lines', () => {
+test('U4: the skill is at most 85 lines', () => {
   const lines = source().replace(/\n$/, '').split('\n').length;
-  assert.ok(lines <= 84, `${lines} lines`);
+  assert.ok(lines <= 85, `${lines} lines`);
 });
 
 test('W1: the owner leads; none of the five artifacts; not started by the owner, stop', () => has(
@@ -85,7 +85,7 @@ test('W3: the record, its first line and sections, its marks, when it is written
   '**Why:**',
   '**How to prove it:**',
   '**Questions passed**',
-  '**Held for later** (the step, why, and what would do it)',
+  "**Held for later** (only steps not taken, not status or the owner's choices: each with why and what would do it)",
   '**Proposals**',
   '**owner** (they said it) or **inferred** (they did not)',
   "**run**, with what it showed, **reported by the owner**, or **unverified**",
@@ -134,21 +134,27 @@ test('W6: ask first, yes or hold, only what was agreed; an old yes does not coun
   '`team-lead` never runs in this session: tell the owner to start it in a fresh one',
 ));
 
-test('W7: what the pull request lacks and the three choices; never overrides or suggests it first', () => has(
-  'say what the pull request still lacks',
-  'read `npx openspec status --change <name>` (`review-notes` apart) and `tasks.md`',
-  'It fails while an artifact is missing or, with code, no task group is ticked whole',
-  'With no folder, read neither: all are missing',
-  'with `/team-lead` in a fresh session on this change, pointed at the record',
-  'leave it on the branch',
-  'override the check, where the project allows it',
-  'Never override it yourself, or suggest that first',
-  'Never list or count `review-notes` as lacking: the gate asks for it only at archive',
-  'Every time, name all three choices',
-  'naming it last, as one of the three, is not suggesting it first',
-  'When the owner says the work is done, in any words, do all of this, even if nothing changed since the last break',
-  'ask them to read the record, as above, and take both steps below',
-));
+test('W7: what the pull request lacks and the three choices; never overrides or suggests it first', () => {
+  has(
+    'say what the pull request still lacks',
+    'read `npx openspec status --change <name>` (`review-notes` apart) and `tasks.md`',
+    'It fails while an artifact is missing or, with code, no task group is ticked whole',
+    'With no folder, read neither: all are missing',
+    'with `/team-lead` in a fresh session on this change, pointed at the record',
+    'leave it on the branch',
+    'override the check, where the project allows it',
+    'Never override it yourself, or suggest that first',
+    'Never list or count `review-notes` as lacking: the gate asks for it only at archive',
+    'Every time, name all three choices',
+    'naming it last, as one of the three, is not suggesting it first',
+    'When the owner says the work is done, in any words, do all of this, even if nothing changed since the last break',
+    'First, in one message, ask them to read the record, as above, and give step 1. Wait for their reply',
+    "Then, whether or not they have read it, make step 2's offer in a message of its own",
+  );
+  // The order at the end: the read request with the three choices, then, after the reply, the offer alone.
+  assert.match(section('When the work ends'),
+    /1\. \*\*If `package\.json` has a `team:gate` script.*2\. \*\*If there is a record, offer the extraction/);
+});
 
 test('W8: the pass, its two agents, what they are told, the marks, and nothing applied', () => {
   has(

@@ -42,8 +42,8 @@ what it says the owner said." Then **Task** (a line or two, the date, the branch
 - **What and how:** each piece of work and the files it touched. Work done outside the session is the owner's account.
 - **Why:** choices made and ruled out, each marked **owner** (they said it) or **inferred** (they did not).
 - **How to prove it:** each check, marked **run**, with what it showed, **reported by the owner**, or **unverified**.
-- **Questions passed**, **Held for later** (the step, why, and what would do it) and **Proposals** (below: only what the
-  two roles reply).
+- **Questions passed**, **Held for later** (only steps not taken, not status or the owner's choices: each with why and
+  what would do it) and **Proposals** (below: only what the two roles reply).
 - Leave out credentials, personal data and customer data. Correct an entry when the owner says it is wrong.
 - **Ask the owner to read the record** and correct it when work ends. Commit or push only when they ask, and only after
   they read it: before any commit that includes it, ask them to read it and wait for the answer, even when they said
@@ -63,10 +63,18 @@ questions, start nothing and record nothing from it as **reported by the owner**
 
 ## When the work ends, or the owner asks
 
-When the owner says the work is done, in any words, do all of this, even if nothing changed since the last break: ask them
-to read the record, as above, and take both steps below.
+When the owner says the work is done, in any words, do all of this, even if nothing changed since the last break. First,
+in one message, ask them to read the record, as above, and give step 1. Wait for their reply. Then, whether or not they
+have read it, make step 2's offer in a message of its own.
 
-1. **If there is a record, offer the extraction,** yes or hold: two roles read the record and propose. Call it the
+1. **If `package.json` has a `team:gate` script, say what the pull request still lacks** (the record replaces no
+   artifact): read `npx openspec status --change <name>` (`review-notes` apart) and `tasks.md`. It fails while an
+   artifact is missing or, with code, no task group is ticked whole. With no folder, read neither: all are missing. Never
+   list or count `review-notes` as lacking: the gate asks for it only at archive. Every time, name all three choices: the
+   owner may finish it with `/team-lead` in a fresh session on this change, pointed at the record; leave it on the
+   branch; or override the check, where the project allows it. Never override it yourself, or suggest that first; naming
+   it last, as one of the three, is not suggesting it first.
+2. **If there is a record, offer the extraction,** yes or hold: two roles read the record and propose. Call it the
    extraction, never a pass, which is what the owner does to a question. One yes starts two agents with the agent tool,
    never by loading their skills, and no other: `team-product` (domain knowledge, roadmap items) and `team-architect`
    (architecture, technical knowledge), each on the model the README's "Which model" gives. Tell each: read the record
@@ -75,10 +83,3 @@ to read the record, as above, and take both steps below.
    refused at the prompt or unfinished is **not run**, as is one the owner leaves out. Compare `git status` and
    `git diff --stat` before and after, and report any other change. Ask about each proposal: **accepted, not yet
    applied**, or **rejected**. Apply none, and do not list them again under Capturing knowledge.
-2. **If `package.json` has a `team:gate` script, say what the pull request still lacks** (the record replaces no
-   artifact): read `npx openspec status --change <name>` (`review-notes` apart) and `tasks.md`. It fails while an
-   artifact is missing or, with code, no task group is ticked whole. With no folder, read neither: all are missing. Never
-   list or count `review-notes` as lacking: the gate asks for it only at archive. Every time, name all three choices: the
-   owner may finish it with `/team-lead` in a fresh session on this change, pointed at the record; leave it on the
-   branch; or override the check, where the project allows it. Never override it yourself, or suggest that first; naming
-   it last, as one of the three, is not suggesting it first.
