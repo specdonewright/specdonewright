@@ -22,6 +22,17 @@ Seeded by the lead before the first step, 2026-12-28.
   say what they buy; do not shorten it to fit.
 - No role pushes; the lead pushes after the owner's yes.
 
+- **The look back (a read of the project's history by the lead's agent, 2026-12-28; the lead checked both against the
+  files).** Two required behaviours were weakened at exactly a line limit, with the owner not asked:
+  1. `layers/director/.claude/skills/team-director/SKILL.md`: "before launching, confirm branch protection covers all
+     branches" became "confirm branch protection first". The owner's decision was all branches; the test asserts only
+     the words "branch protection".
+  2. `layers/delivery/.claude/team/delivery.md`, the shared-machine rule: the design's "Never take over what the human
+     is using" is not in the shipped text; `openspec/specs/own-environment/spec.md` still requires it, and no test
+     checks the phrase.
+  Doubtful smaller cases from the same read (the Director skill's other shortenings, the dropped `killall` and `pgrep`
+  names) are for R51, not this change.
+
 ## Owner decisions
 
 - 2026-12-28: "process for the sake of process is bad. Process serves the team - it is ok to challange a process or
@@ -29,5 +40,9 @@ Seeded by the lead before the first step, 2026-12-28.
   a skill's wording: "If adding more lines adds value, then do it."
 - 2026-12-28: the amendment to principle 9 (a role that hits the cap flags what the cap costs, and does not weaken the
   work to fit) goes in the next release, with `add-apprentice`. A look back at earlier changes is wanted too.
+- 2026-12-28 (Q1, Q2, Q3 and the look back): "agree with recomendations. for principle 9 and lookback findings". As
+  the lead put them: Q1 (c), the rule covers every limit and process rule, the firm list held; Q2, the principle 9
+  sentence and the README section as drafted; Q3, R50 in the next release and R51 unscheduled; and this change also
+  restores the two sentences a look back found weakened on `main`, each with a test of its phrase.
 
 Rounds: proposal 0 · design 0 · specs 0 · test-plan 0 · tasks 0
