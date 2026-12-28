@@ -190,6 +190,39 @@ in "The owner already said yes" (A4); it and the start after a yes are unverifie
 - Cost, not measured: two agent runs each time the owner says yes.
 - Knowledge to promote: none at this step.
 
+## Architect: design (round 1) and specs (round 2)
+
+Verdict: no blocker for Product, so `tasks.md` (round 0) is written. The skill is drafted in full in `design.md` and is
+**63 lines**, counted; with the block at net 0 the change is 63 of the 65 allowed, with no behaviour cut.
+
+- **Design brought in line:** P1 (a), P2, A4 (a), P3 (a) and the pass are decisions; the "if the owner answers
+  differently" section is gone. New: decision 6 (the pass), 8 (the draft and count), 9 (Security scope). What earlier
+  entries call decision 6 (what the pull request lacks) is now 7, and 7 (line counts) is now 8.
+- **How the pass runs:** one yes, two calls of the agent tool to the installed `team-product` and `team-architect`, so the
+  guard prompts at each. They edit nothing and reply; the apprentice writes every reply into the record under Proposals.
+  Their own skills would let them write, the Architect even in project docs, so the prompt narrows that to no file.
+- **P14, agree:** marks are not decided, "accepted, not yet applied", rejected, plus "not run" (S9).
+- **P15, agree.** **P17, agree;** a yes to the folder at the end makes a record, and then a pass can be offered.
+- **P16, agree:** the rule stays. The skill adds that the session does not list again there what the pass proposed.
+- **T1, done:** the test plan's turns are the home for the staged conversation; the design points there. Tasks 3.4, 3.5.
+- **T2, done:** a run with no agent call is unfinished, in the probe (1.2 to 1.4) and on the shipped skill (3.3).
+- **Specs, round 2:** the new requirement is testable, fits the guard requirement and the design, and describes behaviour.
+  One gap:
+  - **S9, high, assumed (Product adds a sentence and a scenario before group 2):** the record must hold a role's proposals
+    or say it had nothing to propose. A role the owner refuses at the prompt, or that does not finish, is neither.
+    Assumed: the record says that role was not run, never that it had nothing to propose.
+- **A7, high, assumed (for SQE):** H2 as planned asks for the agent in the first turn only. A guard that lasts only for the
+  turn that loaded the skill would pass it and fail in real use. The probe and task 3.3 add a later turn in one process.
+- **A8, assumed (for SQE):** `test-plan.md` needs the five pass scenarios, W8, S3 (with the hook removed, since a headless
+  session cannot allow a prompt), hold on the pass in S1 turn 12, a yes to the pass in the owner's trial, U4 at 65 lines
+  (it says 48), "at most 50 net lines" as 65, and the [A4] and [P2] marks dropped as decided.
+- **A9, assumed:** nothing prevents a role from editing a file during the pass; it is told not to, and the apprentice
+  reports what changed. A role with no write tools would need a new agent file: later, if the trial shows the need.
+- **A10, assumed:** the profile's Security scope gains the skill's header as production code, so later edits to the guard
+  are read too (task 2.7). It only tightens the scope.
+- **Not checked at this step:** nothing was run in Claude Code; whether the guard works is group 1's to show.
+- **Knowledge to promote:** none yet; what group 1 shows about a skill's hook in a headless session, once seen.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -226,4 +259,4 @@ Seeded by the lead before the first step, 2026-12-28.
   for the owner and edits no roadmap or knowledge page on its own); P2: up to 65 net lines in all; A4: (a), the guard,
   with a Security read; P3: (a), release as soon as this merges, the tag and the reinstall staying the owner's.
 
-Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0
+Rounds: proposal 1 · design 1 · specs 2 · test-plan 0 · tasks 0
