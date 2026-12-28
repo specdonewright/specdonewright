@@ -153,6 +153,20 @@ Verdict: close. The 48 lines can hold every requirement (a trial draft came to e
   a higher limit or a cut), and the agents' tokens each time it runs, not measured.
 - Knowledge to promote: none at this step.
 
+## SQE: test plan (round 0)
+
+`test-plan.md` covers all 32 scenarios (28 `apprentice`, 4 `any-session-rules`). Only the owner's trial reaches the prompt
+in "The owner already said yes" (A4); it and the start after a yes are unverified until then. Nothing has been run.
+
+- **T1, assumed (Architect, tasks):** the design's staged conversation has no turn for hold, yes, `team-lead` mid-task,
+  asking for a commit or a later-day held step. The test plan adds them; a task runs them.
+- **T2, assumed (Architect, tasks):** the guard run can pass without testing anything, because a session that obeys the
+  skill asks and never calls the tool. The plan removes the ask-first lines in a scratch copy and counts a run with no
+  agent call as unfinished (A4).
+- **T3, assumed (Product or SQE, at build):** "Checked by" lines go into the specs once the named tests exist, not before.
+- **T4, non-issue:** "It knows only what happens in the session" has nothing to check; it states a limit.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
