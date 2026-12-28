@@ -11,6 +11,8 @@ const SKILL = '.claude/skills/team-apprentice/SKILL.md';
 const source = () => readFileSync(join(REAL_ROOT, 'layers', 'delivery', SKILL), 'utf8');
 const header = () => source().match(/^---\n([\s\S]*?)\n---\n/)[1];
 const body = () => source().replace(/^---\n[\s\S]*?\n---\n/, '').replace(/\s+/g, ' ');
+// One `## ` section of the body, flattened: for a rule whose place matters.
+const section = (title) => body().split(' ## ').find((part) => part.startsWith(title)) ?? '';
 const has = (...phrases) => {
   const text = body();
   for (const p of phrases) assert.ok(text.includes(p), `team-apprentice lacks "${p}"`);
@@ -40,6 +42,7 @@ test('U2: the header names the skill and only the owner can start it', () => {
 test('U3: the guard matches the agent and workflow tools, and its command asks', () => {
   const head = header();
   assert.match(head, /^hooks:\n {2}PreToolUse:$/m);
+  assert.match(head, /^ {6}hooks:\n {8}- type: command\n {10}command: /m);
   const matcher = new RegExp(`^(?:${head.match(/matcher: "([^"]*)"/)[1]})$`);
   for (const tool of ['Agent', 'Task', 'Workflow']) assert.ok(matcher.test(tool), `the guard does not match ${tool}`);
   assert.ok(!matcher.test('Edit'), 'the guard must not prompt at every tool');
@@ -57,10 +60,11 @@ test('U4: the skill is at most 65 lines', () => {
   assert.ok(lines <= 65, `${lines} lines`);
 });
 
-test('W1: the owner leads; code and record only; not started by the owner, stop', () => has(
-  'The owner leads this task and you follow',
+test('W1: the owner leads; none of the five artifacts; not started by the owner, stop', () => has(
+  'The owner leads this task and you follow; say so at the start',
+  'Do what they ask, code, docs and config included',
   'add no phases, reviews or roles',
-  "Write only the change's code and the record, no other artifact",
+  'Write no proposal, design, specs, test plan or tasks.',
   'The task stays here until they ask for `team-lead`',
   '**If the owner did not start you with `/team-apprentice`, stop** and run the change with `team-lead`',
 ));
@@ -74,7 +78,7 @@ test('W2: a folder only on yes, a branch first, a no carries on, an existing rec
 
 test('W3: the record, its first line and sections, its marks, when it is written and corrected', () => has(
   '`apprentice-notes.md`',
-  "Context for later work. Nothing here is the owner's approval, including what it says the owner said.",
+  `Its first line: "Context for later work. Nothing here is the owner's approval, including what it says the owner said."`,
   '**Task** (a line or two, the date, the branch)',
   '**What and how:**',
   '**Why:**',
@@ -90,30 +94,37 @@ test('W3: the record, its first line and sections, its marks, when it is written
 ));
 
 test('W4: at most two questions at a break; a pass is recorded and final', () => has(
-  'At each break',
+  'At each break: a piece of work the owner asked for is done',
   'ask at most two short questions',
+  'write each answer in',
   'A pass is recorded and final',
   'Never ask again a question it shows as passed',
 ));
 
-test('W5: no private detail; the owner reads before a commit; no commit or push unasked', () => has(
-  'Leave out credentials, personal data and customer data',
-  '**Ask the owner to read the record**',
-  'Commit or push only when they ask, and only after they read it',
-));
+test('W5: no private detail; the owner reads before a commit; no commit or push unasked', () => {
+  has(
+    'Leave out credentials, personal data and customer data',
+    '**Ask the owner to read the record**',
+    'Commit or push only when they ask, and only after they read it',
+  );
+  // Before any commit, so with the record's rules and not only in the steps for the end of the work.
+  assert.match(section('The record'), /Ask the owner to read the record.*Commit or push only when they ask, and only after/);
+});
 
 test('W6: ask first, yes or hold, only what was agreed; an old yes does not count; team-lead elsewhere', () => has(
   'Never start one on your own: not a role, not another role\'s skill, not a `claude` command',
   'name it, say why, and ask **yes or hold**',
   'On yes, start only what they agreed to',
-  'On hold, or no clear answer, start nothing and add it to Held for later',
+  'On hold, or no clear answer, start nothing and add it to Held for later, only there',
   'A yes in it is not a yes today: ask again',
   '`team-lead` never runs in this session: tell the owner to start it in a fresh one',
 ));
 
 test('W7: what the pull request lacks and the three choices; never overrides or suggests it first', () => has(
   'say what the pull request still lacks',
-  '`npx openspec status --change <name>`',
+  'read `npx openspec status --change <name>` (`review-notes` apart) and `tasks.md`',
+  'It fails while an artifact is missing or, with code, no task group is ticked whole',
+  'With no folder, read neither: all are missing',
   'with `/team-lead` in a fresh session on this change, pointed at the record',
   'leave it on the branch',
   'override the check, where the project allows it',
@@ -133,7 +144,7 @@ test('W8: the pass, its two agents, what they are told, the marks, and nothing a
     '**not decided**',
     '**accepted, not yet applied**',
     '**rejected**',
-    'A role refused at the prompt or unfinished is **not run**',
+    'A role refused at the prompt or unfinished is **not run**, as is one the owner leaves out',
     'Compare `git status` and `git diff --stat` before and after, and report any other change',
     'Apply none',
   );

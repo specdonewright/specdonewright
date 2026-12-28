@@ -62,7 +62,7 @@ Also read when relevant: [findings](../findings/) (input, never requirements), [
 **Production code** is `scripts/install.mjs`, `scripts/semver.mjs`, `layers/planning/.claude/team/check.mjs`,
 `layers/delivery/.claude/team/gate.mjs`, `layers/delivery/.claude/skills/team-usage/usage.mjs` and
 `layers/director/.claude/team/director.mjs`: they
-write into, or run inside, other people's projects, as does the command in the header of
+write into, or run inside, other people's projects, as does the header of
 `layers/delivery/.claude/skills/team-apprentice/SKILL.md`. Security reviews a pull request that changes them.
 
 **Hard stops:** an install that writes or deletes outside its target; running anything but `git`, or a shell, with

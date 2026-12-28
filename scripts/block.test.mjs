@@ -77,12 +77,14 @@ test('Every backticked path in the block exists in the delivery install tree', (
   }
 });
 
-test('U5: the block names the apprentice as a role for code only, if the owner starts it; its other rules are unchanged', () => {
+test('U5: the block names the apprentice as a role for code only, if the owner starts it; the other rules are unchanged', () => {
   const text = source('AGENTS.md');
   for (const phrase of ['`/team-apprentice`', 'if the owner starts it', 'for code only']) {
     assert.ok(text.includes(phrase), `the block lacks "${phrase}"`);
   }
+  // The line this change rewrote is held whole: its first rule must survive the clause added to it.
   for (const line of [
+    "- Never write an artifact or a change's code outside a role; `/team-apprentice`, if the owner starts it, is one for code only.",
     '- Run each change with `team-lead` and its role agents (`/team-lead` in Claude Code); `/opsx:*` does not replace it.',
     '- Only a chore needs no change (`.claude/team/delivery.md`, Chores); the rules are in `.claude/team/` and the profile.',
     '- Every pull request must pass `npm run team:gate`. Do not edit `.claude/team/` or weaken the step that runs the gate.',

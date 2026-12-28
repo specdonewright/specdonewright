@@ -360,6 +360,23 @@ passed, 0 failed, 2 skipped. No blocker.
 | V7 | low | A yes to one role of the pass leaves the other with no mark; W3, W1 and U3 pass on some wrong texts (first line moved, "say so at the start" gone, `type: command` gone). | blocks this change, where it costs no line | Engineer tightens the three tests; the declined role is marked **not run**. |
 | V8 | note | Text tests show the phrases are there; an added contradicting clause passes them. | non-issue | Known limit; the staged runs and the owner's trial are the check. |
 
+## Engineer: group 2 fixes (round 1)
+
+V1 to V7 done; the header, hook, matcher and `disable-model-invocation` are unchanged. The skill is 65 lines and the
+block nets 0, so 65 net.
+
+- **V1:** checked in a scratch project with `openspec status` 1.3.1. A complete folder prints "All artifacts complete!"
+  with every task unticked, a missing folder exits 1, and a record-only folder also lists `review-notes`, which the gate
+  asks for only at archive. The skill now says all three, and when the gate fails.
+- **V2:** the five artifacts are named. "No queue, roadmap row or reminder" is now "add it to Held for later, only
+  there": the longer wording did not fit.
+- **V3 to V7:** as triaged; V5's sentence moved to the record section, V7's declined role is "one the owner leaves out".
+- **Seen failing:** on the old skill, W1 and W4 to W8. On a mutated text: U5 (the role rule deleted), U3 (no
+  `type: command`), W1 (say-so gone, old sentence), W3 (first line moved), W4 (both), W5 (sentence back at the end),
+  W6, W7, W8.
+- **Left for their owners:** the test plan's U3, U5, W1, W4, W5 and W7 rows and the design's skill draft predate this
+  wording.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
