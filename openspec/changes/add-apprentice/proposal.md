@@ -20,7 +20,10 @@ captured as it is learned).
 - **It never starts another agent on its own.** When a role or other agent would help, it says which and why, and the
   owner answers yes or hold. On yes it starts only that one. Hold, or no clear answer, adds a line under Held for later.
 - **It can be picked up again:** started on the same change, it reads the record and reminds the owner of what is held.
-- **The owner checks the record** at the end, or whenever they ask, and corrects it. Credentials are never recorded.
+- **The owner checks the record** at the end, or whenever they ask, and corrects it. It is committed with the change,
+  so credentials, personal data and customer data are never recorded, and the owner reads it before any commit.
+- **It says what the pull request still needs:** at the end, in a project that runs the pull-request gate, it names
+  what the change still lacks, so a failing check is not a surprise.
 
 ### Left out of this first version
 
@@ -43,7 +46,8 @@ The first two would each be a change of their own, proposed after the owner has 
 
 ### Modified Capabilities
 
-None.
+- `any-session-rules`: the rules every session loads still forbid writing a change's code outside a role, and now say
+  that the apprentice, when the owner starts it, is such a role.
 
 ## Impact
 

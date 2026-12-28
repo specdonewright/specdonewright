@@ -55,6 +55,39 @@ Verdict: one change, the right size; P1 (a) and P2 (a) are workable, so `design.
   not before the build; the owner should know that is the trade. Principle 9 needs the yes in P2.
 - **Knowledge to promote:** none yet; how the guard behaves in a real session, once seen.
 
+## Product: proposal (round 1, revise)
+
+- **A1, settled:** `proposal.md` names `any-session-rules` under Modified Capabilities; the MODIFIED delta is in `specs/`.
+- **A2, done:** `proposal.md` and the specs rule out credentials, personal data and customer data, and have the owner read
+  the record before a commit.
+- **A3, done:** the specs require it (`apprentice`, "The apprentice says what the pull request still needs"), and
+  `proposal.md` says it in one bullet.
+
+## Product: specs (round 0)
+
+- Written: `specs/apprentice/spec.md` (new) and `specs/any-session-rules/spec.md` (MODIFIED, one requirement; its three
+  scenarios kept word for word, one added).
+- **Would change under another answer** (written for P1 (a), P2 (a), A4 (a); none is decided). Names are in
+  `apprentice` unless said:
+  - P1 (b): "The apprentice says what the pull request still needs" and both its scenarios shrink or go; the gate
+    requirement in `any-session-rules` also needs a MODIFIED delta.
+  - P1 (c): the same requirement, and in "The owner leads the work and the apprentice follows" the sentence that it writes
+    no proposal, design, specs, test plan or tasks.
+  - P2 (b): every requirement in both deltas is in doubt; 10 lines hold "The apprentice asks before it starts another
+    agent" or the record requirements, not both.
+  - A4 (b): "Claude Code asks the owner before any agent starts" and both its scenarios go; "The apprentice asks before
+    it starts another agent" and its three scenarios may promise only that the apprentice is told to ask.
+  - P3 changes nothing here.
+- **P11, assumed:** the exception for the apprentice covers a change's code and the record, not the other artifacts. The
+  block's reworded line (design, decision 4) reads wider, so the skill has to say it (for the Architect, within the 48
+  lines).
+- **P12, assumed:** A6 is visible to the owner as a line at the top of the record saying it is not approval (for the
+  Architect: design, decision 5 and the line counts).
+- **P13, assumed:** outside Claude Code, "only the owner starts it" and "asks before an agent starts" are words only.
+- For the Architect and SQE: the new scenarios name no test yet; the one added to `any-session-rules` names
+  `scripts/block.test.mjs` without a test name.
+- Knowledge to promote: none at this step.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
