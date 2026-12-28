@@ -196,5 +196,11 @@ Seeded by the lead before the first step, 2026-12-28.
   other agents to do a pass on all of that". The lead recommended an end-of-task pass, offered by the apprentice and
   started only on the owner's yes, whose output is proposals for the owner; asked, awaiting the answer. It does not
   fit the design's 48 lines as they stand (Architect, specs round 1, decision 7).
+- 2026-12-28 (the end-of-task pass, P2, A4, P3): "agree with recommendations for the apprentice changes (the four
+  questions with recommendations). I am ok with adding up to 65 lines." As the lead put them: the end-of-task pass is
+  in this first version (offered by the apprentice, started only on the owner's yes; Product reads the record for
+  domain knowledge and roadmap items, the Architect for architecture and technical knowledge; each writes proposals
+  for the owner and edits no roadmap or knowledge page on its own); P2: up to 65 net lines in all; A4: (a), the guard,
+  with a Security read; P3: (a), release as soon as this merges, the tag and the reinstall staying the owner's.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0
