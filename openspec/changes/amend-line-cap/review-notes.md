@@ -83,5 +83,9 @@ Seeded by the lead before the first step, 2026-12-28.
   the lead put them: Q1 (c), the rule covers every limit and process rule, the firm list held; Q2, the principle 9
   sentence and the README section as drafted; Q3, R50 in the next release and R51 unscheduled; and this change also
   restores the two sentences a look back found weakened on `main`, each with a test of its phrase.
+- 2026-12-28 (Q8, Q10 and the Director skill's line): "Approve all 3". As the lead put them: Q8 (a), the longer
+  closing sentence; Q10 (a), the sentences in design decision 1 are added, taking skills and core files to 13 net
+  lines, 3 over principle 9's 10; and a 31st line on the Director skill, so the launch command stays whole on one
+  line, with its test's number raised to 31.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0
