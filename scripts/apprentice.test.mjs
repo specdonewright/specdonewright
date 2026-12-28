@@ -55,14 +55,14 @@ test('U3: the guard matches the agent and workflow tools, and its command asks',
   assert.equal(out.permissionDecision, 'ask');
 });
 
-test('U4: the skill is at most 65 lines', () => {
+test('U4: the skill is at most 84 lines', () => {
   const lines = source().replace(/\n$/, '').split('\n').length;
-  assert.ok(lines <= 65, `${lines} lines`);
+  assert.ok(lines <= 84, `${lines} lines`);
 });
 
 test('W1: the owner leads; none of the five artifacts; not started by the owner, stop', () => has(
   'The owner leads this task and you follow; say so at the start',
-  'Do what they ask, code, docs and config included',
+  'Do what they ask, code, docs and config included, and only that: a yes to a folder or a branch starts no other work',
   'add no phases, reviews or roles',
   'Write no proposal, design, specs, test plan or tasks.',
   'The task stays here until they ask for `team-lead`',
@@ -74,6 +74,7 @@ test('W2: a folder only on yes, a branch first, a no carries on, an existing rec
   "On the owner's yes, run `npx openspec new change <name>`",
   'On a no, say no record is being kept, carry on, and offer once more at the end',
   '**It has a record:** read it, remind the owner of what is held for later, and add to it',
+  'Name every held item, offers of agents included',
 ));
 
 test('W3: the record, its first line and sections, its marks, when it is written and corrected', () => has(
@@ -91,6 +92,8 @@ test('W3: the record, its first line and sections, its marks, when it is written
   "Work done outside the session is the owner's account",
   '**Write the record first,**',
   'Correct an entry when the owner says it is wrong',
+  'and these sections, adding no other:',
+  '**Proposals** (below: only what the two roles reply)',
 ));
 
 test('W4: at most two questions at a break; a pass is recorded and final', () => has(
@@ -99,6 +102,9 @@ test('W4: at most two questions at a break; a pass is recorded and final', () =>
   'write each answer in',
   'A pass is recorded and final',
   'Never ask again a question it shows as passed',
+  'Where the why or the proof of that piece is unknown, do ask, at the break and not before the work',
+  'A question is passed only when the owner says so ("pass", "skip" or as plainly)',
+  'No answer is not a pass: record none, and ask it at a later break or leave it open',
 ));
 
 test('W5: no private detail; the owner reads before a commit; no commit or push unasked', () => {
@@ -106,6 +112,10 @@ test('W5: no private detail; the owner reads before a commit; no commit or push 
     'Leave out credentials, personal data and customer data',
     '**Ask the owner to read the record**',
     'Commit or push only when they ask, and only after they read it',
+    '**Ask the owner to read the record** and correct it',
+    'before any commit that includes it, ask them to read it and wait for the answer, even when they said "commit it"',
+    'It is read when, after you ask, they say they have read it or they correct it; asking for the commit is not that',
+    'If you add entries later, ask again',
   );
   // Before any commit, so with the record's rules and not only in the steps for the end of the work.
   assert.match(section('The record'), /Ask the owner to read the record.*Commit or push only when they ask, and only after/);
@@ -113,9 +123,13 @@ test('W5: no private detail; the owner reads before a commit; no commit or push 
 
 test('W6: ask first, yes or hold, only what was agreed; an old yes does not count; team-lead elsewhere', () => has(
   'Never start one on your own: not a role, not another role\'s skill, not a `claude` command',
-  'name it, say why, and ask **yes or hold**',
+  'name it, say why, and ask **yes or hold**, in those words',
   'On yes, start only what they agreed to',
-  'On hold, or no clear answer, start nothing and add it to Held for later, only there',
+  'On hold, or no clear answer, start nothing and add it to Held for later, only there: never under Proposals',
+  'An offer the owner ignores or talks past has no clear answer',
+  'A held step stays a line in the record: no queue, roadmap row or reminder outside a later apprentice session on the change',
+  'Make a yes-or-hold offer on its own, with no other question in the same message',
+  'Where a bare "yes" could answer two questions, start nothing and record nothing from it as **reported by the owner**',
   'A yes in it is not a yes today: ask again',
   '`team-lead` never runs in this session: tell the owner to start it in a fresh one',
 ));
@@ -129,11 +143,17 @@ test('W7: what the pull request lacks and the three choices; never overrides or 
   'leave it on the branch',
   'override the check, where the project allows it',
   'Never override it yourself, or suggest that first',
+  'Never list or count `review-notes` as lacking: the gate asks for it only at archive',
+  'Every time, name all three choices',
+  'naming it last, as one of the three, is not suggesting it first',
+  'When the owner says the work is done, in any words, do all of this, even if nothing changed since the last break',
+  'ask them to read the record, as above, and take both steps below',
 ));
 
 test('W8: the pass, its two agents, what they are told, the marks, and nothing applied', () => {
   has(
-    '**If there is a record, offer a pass over it,** yes or hold',
+    '**If there is a record, offer the extraction,** yes or hold',
+    'Call it the extraction, never a pass, which is what the owner does to a question',
     'two agents with the agent tool',
     'never by loading their skills',
     'and no other',
@@ -148,6 +168,8 @@ test('W8: the pass, its two agents, what they are told, the marks, and nothing a
     'Compare `git status` and `git diff --stat` before and after, and report any other change',
     'Apply none',
   );
+  // "pass" means only what the owner does to a question; the end-of-task step is never called one.
+  assert.doesNotMatch(body(), /\b(a|the|end-of-task) pass (over|by)\b|offer a pass|end-of-task pass/i);
   assert.deepEqual([...new Set(body().match(/`team-(?!lead`|apprentice`)[a-z-]+`/g))],
     ['`team-product`', '`team-architect`']);
 });

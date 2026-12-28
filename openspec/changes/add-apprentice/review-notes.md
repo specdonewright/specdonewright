@@ -444,6 +444,47 @@ give no cost a role; the turn that ran the pass in 3.6 cost $0.19, the session's
 - Knowledge to promote (at archive): an untrusted scratch folder loads no `CLAUDE.md`, so a headless run of an installed
   project must hand the block over; allow-list rules must cover `npx --no-install openspec` too.
 
+## Engineer: group 2 fixes (round 2)
+
+F1 to F12 answered in the skill's words; F13 left (known limit). Header, hook, matcher, `disable-model-invocation` and
+the block are unchanged.
+
+- **Size:** skill 84, block 0, **84 net** (65 before; the profile's +1, a project doc, is not counted). The owner,
+  2026-12-28: "If adding more lines adds value, then do it." U4 now says at most 84, the one number that changed. Nothing
+  was shortened or blurred to fit. The 19 lines beyond 65:
+
+  | Lines | What they buy |
+  |-------|---------------|
+  | +3 | F2, F9: what passes a question, no answer is not a pass, ask at the break and not before the work |
+  | +3 | F1 and "correct it": ask before any commit that includes the record, even after "commit it"; what counts as read |
+  | +2 | The spec's held-step sentence restored; F8: offer in those words, never under Proposals, ignored is not clear |
+  | +3 | F4: an offer is asked alone; a bare "yes" to two questions records and starts nothing |
+  | +3 | F7: what to do when the owner says the work is done |
+  | +1 | F3: the extraction's name and why it is never a "pass" |
+  | +1 | F6: `review-notes` is never listed or counted as lacking |
+  | +1 | F5: all three choices every time; naming override last is not suggesting it |
+  | +1 | F11: a yes to a folder or branch starts no other work |
+  | +1 | F10: no section beyond those named; Proposals holds only the two roles' replies |
+
+  F12 (name every held item) fitted on an existing line.
+- **For Product (naming):** the specs say "a pass over the record"; the skill now says "the extraction" and tells the
+  session never to call it a pass. Behaviour is as the specs have it. The specs, the test plan, the design and W8's name
+  (cited in "Checked by" lines) still say "pass".
+- **Read into the specs, for Product to check:** "read" means that, after being asked, the owner says so or corrects the
+  record; entries added later are asked about again.
+- **Tests:** W1 to W8 tightened; no phrase removed but W8's "offer a pass over it", replaced by the new wording and a
+  check that the step is never called a pass. On the old skill W1 to W8 failed, and each of the 24 new phrases was
+  absent from it. `npm test` 403 passed, 0 failed, 2 skipped; `team:check` and `openspec validate --strict` passed. No
+  staged run: SQE reruns S1. A text test does not show that a model follows the text.
+- **For the Architect (model in the header), header not changed:** Claude Code 2.1.358 honours `model: sonnet` in a
+  skill's header, but only for the turn that starts it. Probe: a scratch project, `claude -p --model haiku`, a skill with
+  `disable-model-invocation: true` and `model: sonnet`, two turns: the first answered on `claude-sonnet-5-6`, the second
+  on `claude-haiku-5-5`, no refusal, $0.035. So it cannot require a model for a session: F1 happened at turn 17. Not
+  checked: an interactive session, other tools. The release note (group 4) stays the way to say "Sonnet or better".
+- **Left for their owners:** the test plan's U4, W rows and size check ("at most 65"), task 2.9 and design decision 8
+  and its draft predate this.
+- Knowledge to promote (at archive): a skill header's `model:` lasts only for the turn that starts the skill.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
