@@ -134,5 +134,9 @@ Seeded by the lead before the first step, 2026-12-28.
   closing sentence; Q10 (a), the sentences in design decision 1 are added, taking skills and core files to 13 net
   lines, 3 over principle 9's 10; and a 31st line on the Director skill, so the launch command stays whole on one
   line, with its test's number raised to 31.
+- 2026-12-28 (the second engineer's finding that the firm list left out security): "Agreed. Security stays firm."
+- 2026-12-28 (scope, said with it): "It may make more sense to apply the process rule to doc edits. Not development
+  flow". The lead reads this as a narrowing of Q1: the rule covers limits on written text, not the rules of the
+  development flow. **Asked back to the owner to confirm before any text changes**; Q12 (14 lines) and Q13 wait on it.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
