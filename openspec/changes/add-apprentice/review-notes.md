@@ -548,6 +548,22 @@ turn 15.
 - **Cost:** $0.82 (transcripts' `total_cost_usd`): S1 Sonnet $0.40, its second session $0.10, S1 Haiku $0.03, its
   second session $0.01, S3 $0.28.
 
+## Engineer: group 2 fixes (round 3)
+
+The skill and its test only (commit `d16d47d`). N3 and N5 of the rerun. N1, N2 and N4 are left: seen on the small model
+only, and the release note names the models the skill was shown to work on.
+
+- **N3, the order at the end.** First message: the request to read the record with what the pull request lacks and the
+  three choices. After the owner's reply, read or not, the extraction offer in a message of its own. The two steps
+  swapped places so their numbers are their order.
+- **N5.** Held for later: "only steps not taken, not status or the owner's choices".
+- **Count:** 84 to 85. The one line buys the order at the end; N5 cost none. U4 is at 85.
+- **Test:** W7 holds the new sentences and the order of the two steps; W3 the Held for later words. On the old skill W3
+  and W7 failed; with the new words and the old step order W7 failed. `npm test` 403 passed, 2 skipped;
+  `team:check` and `team:gate -- main` passed.
+- **Not run:** no headless session on this text. It shows the words are there, not that a model follows them.
+- **For SQE or Product:** test-plan.md still says 84 (U4's row and "Size").
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
