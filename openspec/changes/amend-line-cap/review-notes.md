@@ -63,6 +63,17 @@
 - Checks: `npm test` 391 pass, 0 fail, 2 skipped; `team:check` passed; `openspec validate --strict` valid. `team:gate`
   fails on the missing `test-plan.md` (SQE's delta, not an Engineer task).
 
+## Product: revise after owner decisions
+
+Recorded by the lead from Product's report; Product edited only the proposal, since an engineer was writing here.
+
+- Done: Q8 (a), Q10 (a) and the Director's 31st line written into the [proposal](proposal.md) as decided, with the final
+  README text, size and what the extra lines buy. Specs unchanged: both agree with the final text.
+- Q12 (Product and the Engineer both raised it): skills and core files total 14 net lines, not the 13 put to the
+  owner, because the approved 31st Director line adds 1. **Told to the owner by the lead on 2026-12-28** as a corrected
+  total of parts each approved by name; the owner's word on it is recorded under Owner decisions when given.
+- For the Architect: design.md still shows Q8 and Q10 open, the Director at 30 lines and no existing test changed.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
