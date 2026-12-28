@@ -581,6 +581,21 @@ writing in this file.
 - **Lead's note on the round cap:** this is specs round 3, past the cap of 2. Each round followed evidence from real
   runs, not a disagreement between roles, and no owner question is open; the lead let it run and says so here.
 
+## Architect: group 4 (round 0)
+
+- **Done:** the release note is under "Unreleased" in `CHANGELOG.md`; 4.1 and 4.2 ticked. `design.md` describes what
+  shipped (E1 closed): the draft is replaced by a pointer to the skill file, decision 8 has the count, new decision 10
+  the model finding. `tasks.md`: the names, the numbers and the three added scenarios in the map.
+- **assumed** (lead): the owner was told 84 lines; the 85th (the order at the end of work) is under their "if adding
+  more lines adds value", and the lead reports 85 to them.
+- **assumed** (SQE, before the pre-archive review): `test-plan.md` still disagrees with what shipped. U4 and "Size" say
+  84, and "Seen failing" an 85th line (now 85 and an 86th); the note at the top says the specs still say "a pass";
+  "34 scenarios" is 37, and the three new ones have no row (the Product round 3 entry asks SQE to add them); S1's turn
+  12 does not have the new order at the end (the read request with what is lacking first, then the extraction offer in
+  its own message); the W rows may lack round 3's words (W3 Held for later, W7 order).
+- **non-issue:** the proposal's size line says "more where a line adds value", which holds without a number.
+- **Knowledge to promote:** none beyond those listed above (the hook's behaviour, the header's `model:`).
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
