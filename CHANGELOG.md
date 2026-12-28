@@ -3,6 +3,52 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
+## Unreleased
+
+- **The apprentice (R49):** a new skill in the delivery layer, `team-apprentice`, for a task you do yourself with a
+  session helping. Start it with `/team-apprentice <task or change>`. You lead and it does what you ask. At breaks it
+  asks at most two short questions, on why and on how to prove it, which you may pass. It keeps a record with the change,
+  `openspec/changes/<name>/apprentice-notes.md`: what and how, why (what you said kept apart from what it inferred), how
+  to prove it (run, reported by you, or unverified) and steps held for later. It is to ask yes or hold before starting
+  another agent, and to leave `team-lead` to a fresh session. When the work ends it asks you to read the record, then
+  offers **the extraction**: on yes, `team-product` and `team-architect` read the record and propose what to keep from it
+  (two agent runs; about 15,000 and 17,000 tokens in one small test). You accept or reject each proposal, and none is
+  applied.
+- **The record replaces no artifact.** At the pull request, a project that runs the gate still needs the proposal, specs,
+  design, test plan and tasks, and with code a task group ticked whole, or the gate fails. The apprentice is to say what
+  is missing and give you three choices: finish it with `/team-lead` in a fresh session pointed at the record, leave it
+  on the branch, or override the check where your project allows it.
+- **Use Sonnet or better. Nothing enforces this.** The skill was shown to work on Sonnet in staged runs (Claude Code
+  2.1.358, `claude-sonnet-5-6`, one sample each, after fixes) and failed on Haiku, which recorded as the owner's decision
+  a question they never answered and left in a figure they had said was wrong. A skill can ask for a model only for the
+  turn that starts it, so this one asks for none: pick the model before you start it.
+- **The guard, and what it covers.** The skill's header runs one fixed `echo` command (no input; it reads and sends
+  nothing) that has Claude Code ask you before its **agent tool** or **workflow tool** starts anything, in a session
+  where you started the apprentice. In headless runs, where nobody can answer, the call was refused, in the first turn
+  and in a later one.
+- **The guard's limits.** It does not cover a `claude` command, another role's skill, or tools that schedule, trigger or
+  message a session (not tested). **After a resume it is off** until you start `/team-apprentice` again. Nothing is
+  promised with prompts switched off, or in tools other than Claude Code, where the whole skill is instructions only. Not
+  tested: an allow rule in a settings file, a long or compacted session, Opus. **Not yet seen: the prompt on screen, and
+  that allowing it starts the agent** (the owner's trial).
+- **Most of the behaviour is instructions to a model.** Claude Code itself enforces two things: the guard, and that a
+  session cannot invoke the skill by itself (it can still open the file and follow it). The rest rests on the model,
+  including asking you to read the record before a commit, keeping private detail out of it, and the two extraction roles
+  editing no file (they hold write tools; the session only compares `git status` and the diff afterwards). Read the
+  record before you commit it.
+- **What the tests show.** Unit tests show the words and the header are there, not that a model follows them. A staged
+  run is one sample, not proof; where the extraction's two agents did run, the guard had been removed, so that they could
+  start. Run only on an earlier text of the skill: Haiku, the guard, a session invoking the skill, saying no to a change folder, the
+  extraction's two agents and your marks on their proposals, refusing the extraction at the prompt, and an empty record. The
+  last edit (the order of messages when the work ends) has had one staged run and its second session, on Sonnet: the request
+  to read the record came with the three choices, and the extraction offer alone after the reply; the offer was held, so no
+  role ran. No clear answer to the extraction was seen once, to an offer made at the hand-off to `team-lead`.
+  Never tried: a role that does not finish, a session killed mid-turn, and a trusted
+  project loading the `AGENTS.md` block beside the skill (the runs handed the block to the session).
+- **Size:** 85 net lines of skill and core text, with the owner's yes.
+- **Reinstall to get it,** then start a new session. One line of the `AGENTS.md` block is reworded (still 10 lines).
+  **Profile change needed:** none.
+
 ## v0.1.7
 
 - **Director layer (R42):** a new opt-in layer, `--layers planning,delivery,director` (refused without delivery; a plain
