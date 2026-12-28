@@ -1,5 +1,14 @@
 # Review notes: amend-line-cap
 
+## Product: proposal (round 0)
+
+- Q1 **ESCALATED** (blocks this change): how wide is the rule? (a) the line cap only; (b) every limit; (c) every limit and process rule, with the firm list held. Recommend (c): the owner's words are "a process or rule". [proposal](proposal.md#what-changes)
+- Q2 **ESCALATED** (blocks this change; only the owner changes principles): approve the principle 9 addition and the core README text as drafted in the proposal? Options: as drafted; principle only; reword. Recommend as drafted.
+- Q3 **ESCALATED** (new milestone item): add R50 to M4, shipping with R33, and R51 as unscheduled `later`? Recommend yes to both. [rows](proposal.md#roadmap-rows-proposed)
+- Q4 (assumed): the lead decides only where a profile says so; no profile does today, and principle 9's line cap stays the owner's yes.
+- Q5 (assumed): a role does not halt the change; it flags, other work goes on, and nothing over a limit merges without the yes.
+- Q6 (defer to roadmap, R51; owner: lead): the look back at earlier changes is a read, not part of this change.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
