@@ -48,6 +48,21 @@
   `node` and its path; a 31st line would keep it whole. Flag for the owner, not requested ([design](design.md#decisions)).
 - No findings on `director-launch`.
 
+## Engineer: groups 1 and 2 (round 0)
+
+- Done: tasks 1.1 to 2.5. `scripts/limit-flags.test.mjs` adds three tests, all three failing before any layer edit
+  (commit 2d7b5bc), all passing after; the design's texts are in whole, the README section as the Q10 variant.
+- Cap changed by the owner's yes (Q8, Q10 and the Director line, 2026-12-28): the Director skill's 30 lines is now 31.
+  Two tests in `scripts/director.test.mjs` hold that one cap, not one, so both numbers changed, with the first test's
+  name and a comment giving the reason. No other existing test changed. Tasks 1.4 and 2.3 and design decisions 2 and 5
+  still say 30 lines; the owner decision supersedes them.
+- Net in skills and core files: README +12, `delivery.md` +1, Director skill +1 (the 31st line): **14**.
+- Q12 **ESCALATED** (before merge; build not held): the owner was given "13 net lines" and, separately, the 31st line;
+  13 counted the Director skill at 0, so together they are 14. Options: (a) confirm 14; (b) keep 13 by cutting a line
+  elsewhere. Recommend (a): (b) means shortening required text.
+- Checks: `npm test` 391 pass, 0 fail, 2 skipped; `team:check` passed; `openspec validate --strict` valid. `team:gate`
+  fails on the missing `test-plan.md` (SQE's delta, not an Engineer task).
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
