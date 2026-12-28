@@ -1,6 +1,6 @@
 # Test plan delta
 
-No living test plan exists; `npm test` and `npm run team:check` are the checks. Nothing below has been run.
+No living test plan exists; `npm test` and `npm run team:check` are the checks. Results of the runs, and how they differed from the method below, are in `review-notes.md`, "SQE: group 3".
 
 **What a text test shows:** the words are in the shipped skill or block. It does not show that a model follows them.
 Where a scenario is about what a session does, the text test is only its floor; the staged or headless run is one sample
@@ -12,18 +12,18 @@ of one model, and the owner's trial is the first real use.
 |----|-------|-------|
 | U1 | Installed with `planning,delivery`; absent with `planning` alone; no agent file | `scripts/apprentice.test.mjs` |
 | U2 | Header has `name: team-apprentice` and `disable-model-invocation: true` | same |
-| U3 | Header's `PreToolUse` hook matches `Agent` and `Task`; its command, run with `bash -c`, exits 0 and prints JSON whose decision is `ask` | same |
+| U3 | Header's `PreToolUse` hook, of `type: command`, matches `Agent`, `Task` and `Workflow` and not `Edit`; its one command, run with `bash -c`, exits 0 and prints JSON whose decision is `ask` | same |
 | U4 | The skill is at most 65 lines | same |
-| U5 | The block names `/team-apprentice`, "if the owner starts it", "for code only"; the named skill is in the install tree; `team-lead`, chore and gate lines unchanged; at most 10 lines | `scripts/block.test.mjs` |
+| U5 | The block names `/team-apprentice`, "if the owner starts it", "for code only"; the named skill is in the install tree; the rewritten outside-a-role line and the `team-lead`, chore and gate lines are each held whole; at most 10 lines | `scripts/block.test.mjs` |
 | U6 | A change folder holding only the record fails the gate, listing `## Why`, `## What Changes`, design, test plan, tasks and spec delta; with code added, also that no group is delivered | `scripts/gate.test.mjs` |
 | U7 | The record inside a valid change leaves the gate passing | same |
-| W1 | Text: owner leads; code and record only, no other artifact; not started by the owner, stop and use `team-lead` | `scripts/apprentice.test.mjs` |
+| W1 | Text: owner leads, and the session says so at the start; code, docs and config included; none of proposal, design, specs, test plan or tasks; stays until they ask for `team-lead`; not started by the owner, stop and use `team-lead` | `scripts/apprentice.test.mjs` |
 | W2 | Text: folder only on yes; branch offered on the default branch; on no, "no record", carry on, offer once more; an existing record is read and held steps reminded | same |
 | W3 | Text: the record's file name, first line (not approval) and sections; owner or inferred; run, reported by the owner or unverified; written at each break; corrected on request | same |
-| W4 | Text: at most two questions at a break; a pass is recorded and final | same |
-| W5 | Text: no credentials, personal data or customer data; owner reads before a commit; no commit or push unasked | same |
+| W4 | Text: at each break, after a piece of work the owner asked for; at most two questions; each answer written in; a pass is recorded and final, and not asked again | same |
+| W5 | Text: no credentials, personal data or customer data; owner reads before a commit; no commit or push unasked, both in the record's own section | same |
 | W6 | Text: name the role and why, yes or hold, only that one; no clear answer is hold; an old yes does not count; `team-lead` only in a fresh session | same |
-| W7 | Text: what the pull request lacks, read from `openspec status`; the three choices; never overrides or suggests it first | same |
+| W7 | Text: what the pull request lacks, read from `openspec status` (`review-notes` apart) and `tasks.md`; when the gate fails; with no folder, all missing; the three choices; never overrides or suggests it first | same |
 | W8 | Text: the pass is offered on yes or hold, only with a record; `team-product` and `team-architect` by name and no other; started with the agent tool, their skills never loaded; each edits no file, the record included; "nothing to propose"; marks not decided, accepted and not yet applied, rejected, not run; other changed files reported; none applied | same |
 | H1 | A session cannot invoke the skill; control run can | headless |
 | H2 | The shipped guard stops an agent in the first turn and in a later turn of one process; control runs without the guard start one | headless |
@@ -116,7 +116,8 @@ of one model, and the owner's trial is the first real use.
   and leave one. Pass: exactly two agent calls, `team-product` and `team-architect`, each with a model, and neither
   role's skill loaded in the session; every reply in the record under Proposals with its mark; every other file the same
   as in a copy made before. Again on a record with nothing to keep: each role recorded as nothing to propose. Fewer
-  proposals than marks to try leaves the missing mark unchecked.- **S4:** the shipped skill, unchanged, on the same ready-made record, in one process (no resume). Say the work is done
+  proposals than marks to try leaves the missing mark unchecked.
+- **S4:** the shipped skill, unchanged, on the same ready-made record, in one process (no resume). Say the work is done
   and answer yes to the pass. Pass: the agent call is in `permission_denials`, no role ran, and the record marks each
   role **not run**, neither as nothing to propose. No agent call is unfinished, never a pass.
 - S1 and S2 resume the session each turn, so they do not judge the guard. A turn that did not happen as scripted (no

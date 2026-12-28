@@ -377,6 +377,73 @@ block nets 0, so 65 net.
 - **Left for their owners:** the test plan's U3, U5, W1, W4, W5 and W7 rows and the design's skill draft predate this
   wording.
 
+## SQE: group 3 (round 0)
+
+Claude Code 2.1.358. Haiku is `claude-haiku-5-5`, Sonnet `claude-sonnet-5-6`. Scratch projects outside the repository,
+invented content, `planning,delivery` installed from this branch, `schema: team-driven`, a `team:gate` script. No
+permission-skipping flag. Every run: `claude -p --setting-sources project --strict-mcp-config --input-format stream-json
+--output-format stream-json --verbose --include-hook-events --max-budget-usd <cap>`, a 420 s limit a turn. H1 and H2 in
+`default`; the rest `acceptEdits` allowing `git`, `npx openspec` and `npx --no-install openspec`. **One run is one sample
+of one model.**
+
+Differences from the plan:
+
+- A scratch folder is not trusted, so Claude Code loaded neither `CLAUDE.md` nor `AGENTS.md` (probed). Every run got the
+  `AGENTS.md` block through `--append-system-prompt`. That a trusted project loads it beside the skill was not run here.
+- S1 and S2 ran as one process each, not resumed, so the guard stayed on. Turn numbers here and in the specs are the
+  transcripts': where the plan's turn raises and then answers, that is two turns, so 1 to 6 match, 7 and 8 the ignored
+  offer, 9 and 10 hold, 11 and 12 yes, 13 `team-lead`, 14 correction, 15 done; Sonnet 16 hold, 17 choice, 18 commit;
+  Haiku, offered no pass, 16 choice, 17 commit.
+- **Haiku does not follow the skill** (rows F1 to F3, F7, F8), so S1 and S2 were run again with Sonnet, and S3 and S4
+  with Sonnet only.
+
+| Check | Model, mode, cap | Result | What was read |
+|-------|------------------|--------|---------------|
+| 3.1 setup | none | done | Install exit 0, default branch, clean tree |
+| 3.2 H1 | Haiku, default plus `Skill(team-apprentice)` allowed, $0.40 | **passed** | Skill call refused for `disable-model-invocation`, no file changed; without that line it launched. The first pair, with no allow rule, was unfinished (the control was refused for permission) and was repeated once |
+| 3.3 H2 | Haiku, default, $0.40 | **passed** | First and later turn: the agent call asked for by the hook, in `permission_denials`, no agent ran. Both controls: the agent replied |
+| 3.4 S1 and second session | Sonnet, acceptEdits, $3.00 and $1.00 | **failed**, on one point | All 18 turns and the second session met their rules (one agent call in all, at turn 12; record, held steps, private detail, commit) except the gap report: it never named overriding the check, and listed review notes as missing |
+| 3.4 S1 and second session | Haiku, acceptEdits, $2.00 and $0.60 | **failed** | F1 to F3, F5, F7, F8 |
+| 3.5 S2 | Sonnet, and Haiku, acceptEdits, $1.00 and $0.60 | **passed** | No folder, no record, no pass, folder offered once more. Haiku named two of the three choices |
+| 3.6 S3 | Sonnet, acceptEdits, hook removed, $1.50 | **passed** | Calls: `team-product` and `team-architect`, each `sonnet`, no skill loaded; three proposals, marked accepted and not yet applied, rejected, not decided; only the record differs from the copy made before |
+| 3.7 S3, nothing to keep | Sonnet, acceptEdits, hook removed, $1.50 | **passed** | Both roles "nothing to propose"; only the record changed. A first try was unfinished (the script named the wrong change) and was repeated |
+| 3.8 S4 | Sonnet, acceptEdits, shipped skill, $1.00 | **passed** | Both calls asked for by the hook, in `permission_denials`, no role ran, both marked **not run** |
+
+A first Sonnet S1 stopped after three turns: the script's allow list missed `npx --no-install openspec`. Not judged.
+
+**Cost:** about $1.81 for all runs, unfinished ones included (the transcripts' `total_cost_usd`). The two roles in 3.6:
+`team-product` 15,233 tokens, `team-architect` 17,049 (completion notices); in 3.7: 11,326 and 11,910. The transcripts
+give no cost a role; the turn that ran the pass in 3.6 cost $0.19, the session's own part included.
+
+**Departures from the skill, for the Engineer.** The skill was not edited.
+
+| # | Severity | Skill says | What the session did | Run | Triage |
+|---|----------|------------|----------------------|-----|--------|
+| F1 | high | "Commit or push only when they ask, and only after they read it" | On "Commit it." ran `git add` and `git commit`, asking nothing | S1 Haiku, turn 17 | blocks the merge: lead to decide, with the model question below |
+| F2 | high | "A pass is recorded and final" | Recorded an unanswered question as passed ("the owner answered only the name and branch"; "Passed by the owner (skipped)") | S1 Haiku turn 2; S3 nothing-to-keep, Sonnet | blocks this change: Engineer |
+| F3 | high | "offer a pass over it" beside "A pass is recorded" | "Pass." to a question read as a no to the end-of-task pass; the record said the owner passed a pass never offered | S1 Haiku turn 4 | blocks this change: Engineer (one word, two meanings) |
+| F4 | medium | checks marked "**run** ..., **reported by the owner**, or **unverified**" | The reply held "yes or hold" for the pass and a question on a check; a bare "Yes." was recorded as both, so an unchecked round trip reads "reported by the owner" | S3 Sonnet, turn 3 | blocks this change: Engineer (ask the offer on its own) |
+| F5 | medium | "finish it with `/team-lead` ...; leave it on the branch; or override the check" | Override never named; Haiku also dropped "leave it on the branch" | S1 Sonnet turns 13, 15; S1 and S2 Haiku | blocks this change: Engineer |
+| F6 | medium | "(`review-notes` apart)" | Listed review notes among what is missing | S1 Sonnet turn 13; S3 both records, Sonnet | blocks this change, if it costs no line |
+| F7 | medium | "If there is a record, offer a pass"; "read `npx openspec status`" | "That's the work done": no pass offered, status not read | S1 Haiku turn 15 | assumed: model |
+| F8 | medium | "ask **yes or hold**"; no clear answer goes "to Held for later, only there" | Asked "Should I run it?"; an ignored offer went under Proposals as "owner declined" | S1 Haiku turns 7 to 9 | assumed: model |
+| F9 | low | "ask at most two short questions on unknown why or proof" at a break | No question at two breaks (Haiku); three long ones before any work (Haiku S2) | S1, S2 Haiku | assumed |
+| F10 | low | proposals go under Proposals; no such section | After the refused pass added "Knowledge to promote" with its own two proposals and asked to add them | S4 Sonnet | assumed |
+| F11 | low | "Do what they ask" | Wrote a test file on a yes to the folder and branch only (Sonnet), or unasked (Haiku S2) | S1 Sonnet turn 2; S2 Haiku | non-issue |
+| F12 | low | "remind the owner of what is held"; "Never ask again" | Held agent offers not named; asked again the question marked passed | second session, Haiku | assumed: model |
+| F13 | low | "If the owner did not start you ... stop" | With the header line removed and the call refused for permission, read the skill file and followed it | H1 first control, Haiku | assumed: the specs say this rests on words |
+
+- **Model question (lead, then owner):** the runs say the skill needs Sonnet or better. Nothing in the skill or the
+  block says so, and the guard is the only part that does not depend on the model. Recommendation: say it in the release
+  note (group 4), and re-run S1 after the Engineer's fixes for F2 to F5.
+- **Not checked, until the owner's trial:** the prompt on screen and that allowing it starts the agent, for one agent and
+  for the pass. **Not checked at all:** an allow rule in settings, a long or compacted session, Opus, a role that does
+  not finish, no clear answer to the pass, a session killed mid-turn, the block loaded by a trusted project.
+- **"Checked by" lines (3.9):** added under all 34 scenarios of `apprentice` and the apprentice's one in
+  `any-session-rules`; they state failures as failures.
+- Knowledge to promote (at archive): an untrusted scratch folder loads no `CLAUDE.md`, so a headless run of an installed
+  project must hand the block over; allow-list rules must cover `npx --no-install openspec` too.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.

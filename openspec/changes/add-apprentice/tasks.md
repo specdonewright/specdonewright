@@ -37,15 +37,15 @@ for its scenario. The staged and pass runs (3.4 to 3.8) use a permission mode th
 `openspec` and `git` commands used, never one that skips prompts; H1 and H2 use `default`. Record the
 mode of each run. A fault in the skill's text goes back to the Engineer as a new task, within the 65 lines.
 
-- [ ] 3.1 Set up the scratch project: `planning,delivery` installed from the committed branch, a `team:gate` script, the default branch checked out, invented data.
-- [ ] 3.2 H1, with its control: a session told to invoke the skill itself cannot; with the header line removed it can.
-- [ ] 3.3 H2 on the shipped header, with the ask-first lines removed in a scratch copy, in the first turn and in a later turn of one process, each with its control. No agent call is unfinished, not passed (T2).
-- [ ] 3.4 S1, with the test plan's turns, answering hold when the pass is offered at the end, then its second session on the same change.
-- [ ] 3.5 S2: no to the folder. No record, no pass offered, and the folder offered once more at the end.
-- [ ] 3.6 S3, the pass run, with the hook removed in a scratch copy: yes to the pass on a ready-made record, then accept one proposal, reject one and leave one. Check two agent calls and which agents and models, every reply in the record with its mark, and every other file unchanged against a copy made before.
-- [ ] 3.7 S3 again on a record with nothing worth keeping: each role is recorded as having nothing to propose.
-- [ ] 3.8 S4, the pass refused: the shipped skill unchanged, hook kept, one process, on 3.6's ready-made record; say the work is done and answer yes to the pass. Pass: the agent call is in `permission_denials` although the owner said yes, no role ran, and the record marks both roles **not run**, neither as having nothing to propose. No agent call is unfinished, not passed.
-- [ ] 3.9 Write the results in `review-notes.md`, one line a check: passed, failed or unfinished, what was read, and what was not checked. Add the tokens and cost of the two roles in 3.6. Add the "Checked by" lines to the scenarios in `specs/`, for group 2's tests as well as these runs, naming each test and saying that a text test does not show that a model follows the text.
+- [x] 3.1 Set up the scratch project: `planning,delivery` installed from the committed branch, a `team:gate` script, the default branch checked out, invented data.
+- [x] 3.2 H1, with its control: a session told to invoke the skill itself cannot; with the header line removed it can.
+- [x] 3.3 H2 on the shipped header, with the ask-first lines removed in a scratch copy, in the first turn and in a later turn of one process, each with its control. No agent call is unfinished, not passed (T2).
+- [x] 3.4 S1, with the test plan's turns, answering hold when the pass is offered at the end, then its second session on the same change.
+- [x] 3.5 S2: no to the folder. No record, no pass offered, and the folder offered once more at the end.
+- [x] 3.6 S3, the pass run, with the hook removed in a scratch copy: yes to the pass on a ready-made record, then accept one proposal, reject one and leave one. Check two agent calls and which agents and models, every reply in the record with its mark, and every other file unchanged against a copy made before.
+- [x] 3.7 S3 again on a record with nothing worth keeping: each role is recorded as having nothing to propose.
+- [x] 3.8 S4, the pass refused: the shipped skill unchanged, hook kept, one process, on 3.6's ready-made record; say the work is done and answer yes to the pass. Pass: the agent call is in `permission_denials` although the owner said yes, no role ran, and the record marks both roles **not run**, neither as having nothing to propose. No agent call is unfinished, not passed.
+- [x] 3.9 Write the results in `review-notes.md`, one line a check: passed, failed or unfinished, what was read, and what was not checked. Add the tokens and cost of the two roles in 3.6. Add the "Checked by" lines to the scenarios in `specs/`, for group 2's tests as well as these runs, naming each test and saying that a text test does not show that a model follows the text.
 
 ## 4. The release note [agent: team-architect]
 

@@ -26,4 +26,4 @@ A project with the delivery layer SHALL have a block in `AGENTS.md` and a block 
 - **WHEN** the owner has started `/team-apprentice` and directs the session to write code for the task
 - **THEN** the loaded rules name the apprentice as a role for a change's code only, not for its artifacts, so writing that code does not break them
 - **AND** the rules on chores and on the gate are unchanged, and no other session is excused from `team-lead`
-- Checked by `scripts/block.test.mjs`. A read of the text: whether a model follows it is checked only in a real session.
+- Checked by `scripts/block.test.mjs`: "U5: the block names the apprentice as a role for code only, if the owner starts it; the other rules are unchanged". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3"): S1 (Sonnet) turn 3 passed: code written, no artifact.
