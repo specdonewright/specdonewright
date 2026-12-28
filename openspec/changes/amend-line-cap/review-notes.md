@@ -26,6 +26,7 @@
   two points from the spec. Recommend (a), about one line more.
 - Q9 (assumed): a refused flag leaves required work that cannot fit reported as not done, never weakened; only the owner
   changes what is required.
+- Specs round 1: Q11 fixed as given, in the [limit-flags](specs/limit-flags/spec.md) firm-rules requirement and "A firm rule in the way"; Q8 and Q10 untouched.
 
 ## Architect: proposal and specs (round 1)
 

@@ -64,10 +64,10 @@ A yes SHALL apply to the case that was flagged and to nothing else. The rule its
 - **THEN** the number changes in the same change, with the reason beside it
 
 ### Requirement: A flag SHALL NOT open the firm rules
-The gate, passing checks, safety and security stops, credentials, what may be made public and who approves what SHALL hold, whatever a limit flag says. Changing one of them SHALL be the owner's decision, made as its own change, not argued during another.
+The gate, passing checks (a test that only holds a cap is a limit here, not a check), safety and security stops, credentials, what may be made public and who approves what SHALL hold, whatever a limit flag says. Changing one of them SHALL be the owner's decision, made as its own change, not argued during another.
 
 #### Scenario: A firm rule in the way
-- **WHEN** the gate or a check would fail unless it were loosened to let the work through
+- **WHEN** the gate or a check (a test that only holds a cap is a limit here, not a check) would fail unless it were loosened to let the work through
 - **THEN** it holds, and no role asks for an exception to it inside the change
 - **AND** a role that thinks the rule itself is wrong raises that with the owner as a change of its own
 
