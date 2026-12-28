@@ -40,6 +40,7 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R30 | Agents get their own ports, devices and data, never use what the human is using, never kill by pattern, and run long jobs detached from the lead's shell | S5 | team | `done` |
 | R29 | A run checks its environment is alive before counting failures, any run stops after two crashes of one kind, and the lead trusts no count or exit code alone | S5, S4 | team | `done` |
 | R31 | A new screen is built as a thin slice first; Product reviews it and the human tries it (a manual step) before the rest, neither ever pending. A profile may waive the try where Product reviews screenshots instead | S5 | team | `next` |
+| R50 | A limit or process rule that would weaken required work is flagged, never met by weakening it; principle 9 says so. Ships in the M4 release (R33) | S4, S5 | team | `next` |
 | R33 | M4 release (a release needs the owner) | S4, S5 | owner | `next` |
 | **M5** | | | | |
 | R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? ([findings](docs/planning/2026-12-22-spike-director-launch.md#findings)) | S9 | team (Architect briefs, owner approves) | `done` |
@@ -57,6 +58,7 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R28 | Settle where an isolated run's screen captures and full logs land, checked at the first adopting project's first after-merge run with screens | S4, S5, S6 | team | `later` |
 | R46 | First Visionary: the Visionary role and its Muse on Sonnet, one random draw and one assigned assumption a run, the lead merges repeats; run on request, no song or deck yet ([idea](docs/ideas/visionary-role.md)) | S10 | team | `blocked by owner answers` |
 | R47 | Visionary song and sayings: a song drawn by chance from documented songs redoes the steps; sayings are read only on a doubt; every saying's source checked before release | S10 | team | `later` |
+| R51 | Review whether the caps are set right (10 net lines a change, the 10-line always-loaded block, the gate's 320 lines), and name each test-held cap's reason beside its test; uses the look back at earlier changes | S4, S5 | team proposes, owner decides | `later` |
 | **Research (recurring, outside the milestones)** | | | | |
 | R12 | Research track, first item: define what to watch (new models, recommendations, tooling), how often, and where results land | S7 | team drafts, owner approves | `next` |
 | R13b | Tunable AI use per project beyond the per-role model override: budgets, re-evaluating choices as models change, tune the 60k apply-step number, a `check.mjs` warning when a profile has no model rule (production code: Security reviews it); waits for R12 | S7 | team | later |

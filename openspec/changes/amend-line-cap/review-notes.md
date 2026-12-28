@@ -2,12 +2,30 @@
 
 ## Product: proposal (round 0)
 
-- Q1 **ESCALATED** (blocks this change): how wide is the rule? (a) the line cap only; (b) every limit; (c) every limit and process rule, with the firm list held. Recommend (c): the owner's words are "a process or rule". [proposal](proposal.md#what-changes)
-- Q2 **ESCALATED** (blocks this change; only the owner changes principles): approve the principle 9 addition and the core README text as drafted in the proposal? Options: as drafted; principle only; reword. Recommend as drafted.
-- Q3 **ESCALATED** (new milestone item): add R50 to M4, shipping with R33, and R51 as unscheduled `later`? Recommend yes to both. [rows](proposal.md#roadmap-rows-proposed)
+- Q1 **decided** (c), see Owner decisions: how wide is the rule? (a) the line cap only; (b) every limit; (c) every limit and process rule, with the firm list held. Recommend (c): the owner's words are "a process or rule". [proposal](proposal.md#what-changes)
+- Q2 **decided** (as drafted), see Owner decisions: approve the principle 9 addition and the core README text as drafted in the proposal? Options: as drafted; principle only; reword. Recommend as drafted.
+- Q3 **decided** (yes to both), see Owner decisions: add R50 to M4, shipping with R33, and R51 as unscheduled `later`? Recommend yes to both. [rows](proposal.md#roadmap-rows-proposed)
 - Q4 (assumed): the lead decides only where a profile says so; no profile does today, and principle 9's line cap stays the owner's yes.
 - Q5 (assumed): a role does not halt the change; it flags, other work goes on, and nothing over a limit merges without the yes.
 - Q6 (defer to roadmap, R51; owner: lead): the look back at earlier changes is a read, not part of this change.
+
+## Product: proposal (round 1) and specs (round 0)
+
+- Done: Q1 to Q3 applied as decided; both restorations added to the [proposal](proposal.md#what-changes); R50 and R51
+  added to `ROADMAP.md`; specs [limit-flags](specs/limit-flags/spec.md) and
+  [director-launch](specs/director-launch/spec.md).
+- Restorations: the launch warning was required by no spec, so `director-launch` gets one ADDED requirement; the
+  shared-machine phrase is already required by `own-environment`, so it needs no delta, only the text and a test.
+- Q7 (assumed; Architect checks at design): the restored warning is written whole. The Director skill is at 30 lines, the
+  cap its tests hold, so it may need a 31st. If it does, and no rewrap with nothing lost avoids it, the lead asks the
+  owner before the test's number changes.
+- Q8 **ESCALATED** (blocks this change; only the drafted text's wording): the approved README section's firm list leaves
+  out "who approves what" and "changed only as its own change", both in the proposal and `limit-flags`. Options: (a) end
+  the section "This does not open the gate, the checks, safety, credentials, what may be made public or who approves
+  what: those hold, and changing one is the owner's call, in a change of its own."; (b) keep it as drafted and cut the
+  two points from the spec. Recommend (a), about one line more.
+- Q9 (assumed): a refused flag leaves required work that cannot fit reported as not done, never weakened; only the owner
+  changes what is required.
 
 ## Lead notes
 
