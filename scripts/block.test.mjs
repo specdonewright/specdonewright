@@ -77,6 +77,21 @@ test('Every backticked path in the block exists in the delivery install tree', (
   }
 });
 
+test('U5: the block names the apprentice as a role for code only, if the owner starts it; its other rules are unchanged', () => {
+  const text = source('AGENTS.md');
+  for (const phrase of ['`/team-apprentice`', 'if the owner starts it', 'for code only']) {
+    assert.ok(text.includes(phrase), `the block lacks "${phrase}"`);
+  }
+  for (const line of [
+    '- Run each change with `team-lead` and its role agents (`/team-lead` in Claude Code); `/opsx:*` does not replace it.',
+    '- Only a chore needs no change (`.claude/team/delivery.md`, Chores); the rules are in `.claude/team/` and the profile.',
+    '- Every pull request must pass `npm run team:gate`. Do not edit `.claude/team/` or weaken the step that runs the gate.',
+  ]) assert.ok(text.split('\n').includes(line), `a line changed: ${line}`);
+  assert.ok(lineCount(text) <= 10, `AGENTS.md block is ${lineCount(text)} lines`);
+  const project = installReal('planning,delivery');
+  assert.ok(existsSync(join(project, '.claude/skills/team-apprentice/SKILL.md')), 'the named skill is not installed');
+});
+
 test('A fresh delivery install puts the same block text in AGENTS.md as the layer source', () => {
   const project = installReal('planning,delivery');
   const agents = readFileSync(join(project, 'AGENTS.md'), 'utf8');

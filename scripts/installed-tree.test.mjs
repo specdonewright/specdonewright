@@ -47,7 +47,7 @@ const filesSaidOf = (text) => [...text.matchAll(/`([\w./-]+\.(?:md|mjs|yaml|json
 const TEAM_DIR = '.claude/team';
 
 // Files that a skill or the README names that are written later, or live in the project: not part of the tree.
-const PROJECT_OR_LATER = new Set(['manifest.json', 'package.json', 'config.yaml', 'review-notes.md', 'tasks.md']);
+const PROJECT_OR_LATER = new Set(['manifest.json', 'package.json', 'config.yaml', 'review-notes.md', 'tasks.md', 'apprentice-notes.md']);
 
 function unresolved(project, layers) {
   const bad = [];

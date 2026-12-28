@@ -1,0 +1,142 @@
+// The apprentice skill: installed with delivery, started only by the owner, a guard that asks before an agent starts, and
+// each rule in its text. A text test shows the words are there, not that a model follows them.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { test } from 'node:test';
+import { REAL_ROOT, makeProject } from './helpers.mjs';
+
+const SKILL = '.claude/skills/team-apprentice/SKILL.md';
+const source = () => readFileSync(join(REAL_ROOT, 'layers', 'delivery', SKILL), 'utf8');
+const header = () => source().match(/^---\n([\s\S]*?)\n---\n/)[1];
+const body = () => source().replace(/^---\n[\s\S]*?\n---\n/, '').replace(/\s+/g, ' ');
+const has = (...phrases) => {
+  const text = body();
+  for (const p of phrases) assert.ok(text.includes(p), `team-apprentice lacks "${p}"`);
+};
+
+function installReal(layers) {
+  const project = makeProject();
+  const script = join(REAL_ROOT, 'scripts', 'install.mjs');
+  const r = spawnSync(process.execPath, [script, 'install', '--target', project, '--layers', layers, '--ref', 'HEAD'],
+    { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  return project;
+}
+
+test('U1: installed with delivery, absent from planning alone, and no agent file', () => {
+  const both = installReal('planning,delivery');
+  assert.ok(existsSync(join(both, SKILL)), `${SKILL} is not installed`);
+  assert.ok(!existsSync(join(both, '.claude/agents/team-apprentice.md')), 'the apprentice is a skill only');
+  assert.ok(!existsSync(join(installReal('planning'), SKILL)), 'planning alone has no apprentice');
+});
+
+test('U2: the header names the skill and only the owner can start it', () => {
+  assert.match(header(), /^name: team-apprentice$/m);
+  assert.match(header(), /^disable-model-invocation: true$/m);
+});
+
+test('U3: the guard matches the agent and workflow tools, and its command asks', () => {
+  const head = header();
+  assert.match(head, /^hooks:\n {2}PreToolUse:$/m);
+  const matcher = new RegExp(`^(?:${head.match(/matcher: "([^"]*)"/)[1]})$`);
+  for (const tool of ['Agent', 'Task', 'Workflow']) assert.ok(matcher.test(tool), `the guard does not match ${tool}`);
+  assert.ok(!matcher.test('Edit'), 'the guard must not prompt at every tool');
+  const commands = [...head.matchAll(/^\s*command: (.*)$/gm)].map((m) => m[1]);
+  assert.equal(commands.length, 1);
+  const r = spawnSync('bash', ['-c', commands[0]], { encoding: 'utf8', input: '' });
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout).hookSpecificOutput;
+  assert.equal(out.hookEventName, 'PreToolUse');
+  assert.equal(out.permissionDecision, 'ask');
+});
+
+test('U4: the skill is at most 65 lines', () => {
+  const lines = source().replace(/\n$/, '').split('\n').length;
+  assert.ok(lines <= 65, `${lines} lines`);
+});
+
+test('W1: the owner leads; code and record only; not started by the owner, stop', () => has(
+  'The owner leads this task and you follow',
+  'add no phases, reviews or roles',
+  "Write only the change's code and the record, no other artifact",
+  'The task stays here until they ask for `team-lead`',
+  '**If the owner did not start you with `/team-apprentice`, stop** and run the change with `team-lead`',
+));
+
+test('W2: a folder only on yes, a branch first, a no carries on, an existing record is read', () => has(
+  'propose a short name (on the default branch, offer a branch first)',
+  "On the owner's yes, run `npx openspec new change <name>`",
+  'On a no, say no record is being kept, carry on, and offer once more at the end',
+  '**It has a record:** read it, remind the owner of what is held for later, and add to it',
+));
+
+test('W3: the record, its first line and sections, its marks, when it is written and corrected', () => has(
+  '`apprentice-notes.md`',
+  "Context for later work. Nothing here is the owner's approval, including what it says the owner said.",
+  '**Task** (a line or two, the date, the branch)',
+  '**What and how:**',
+  '**Why:**',
+  '**How to prove it:**',
+  '**Questions passed**',
+  '**Held for later** (the step, why, and what would do it)',
+  '**Proposals**',
+  '**owner** (they said it) or **inferred** (they did not)',
+  "**run**, with what it showed, **reported by the owner**, or **unverified**",
+  "Work done outside the session is the owner's account",
+  '**Write the record first,**',
+  'Correct an entry when the owner says it is wrong',
+));
+
+test('W4: at most two questions at a break; a pass is recorded and final', () => has(
+  'At each break',
+  'ask at most two short questions',
+  'A pass is recorded and final',
+  'Never ask again a question it shows as passed',
+));
+
+test('W5: no private detail; the owner reads before a commit; no commit or push unasked', () => has(
+  'Leave out credentials, personal data and customer data',
+  '**Ask the owner to read the record**',
+  'Commit or push only when they ask, and only after they read it',
+));
+
+test('W6: ask first, yes or hold, only what was agreed; an old yes does not count; team-lead elsewhere', () => has(
+  'Never start one on your own: not a role, not another role\'s skill, not a `claude` command',
+  'name it, say why, and ask **yes or hold**',
+  'On yes, start only what they agreed to',
+  'On hold, or no clear answer, start nothing and add it to Held for later',
+  'A yes in it is not a yes today: ask again',
+  '`team-lead` never runs in this session: tell the owner to start it in a fresh one',
+));
+
+test('W7: what the pull request lacks and the three choices; never overrides or suggests it first', () => has(
+  'say what the pull request still lacks',
+  '`npx openspec status --change <name>`',
+  'with `/team-lead` in a fresh session on this change, pointed at the record',
+  'leave it on the branch',
+  'override the check, where the project allows it',
+  'Never override it yourself, or suggest that first',
+));
+
+test('W8: the pass, its two agents, what they are told, the marks, and nothing applied', () => {
+  has(
+    '**If there is a record, offer a pass over it,** yes or hold',
+    'two agents with the agent tool',
+    'never by loading their skills',
+    'and no other',
+    '`team-product` (domain knowledge, roadmap items)',
+    '`team-architect` (architecture, technical knowledge)',
+    'edit no file, the record included',
+    '"nothing to propose"',
+    '**not decided**',
+    '**accepted, not yet applied**',
+    '**rejected**',
+    'A role refused at the prompt or unfinished is **not run**',
+    'Compare `git status` and `git diff --stat` before and after, and report any other change',
+    'Apply none',
+  );
+  assert.deepEqual([...new Set(body().match(/`team-(?!lead`|apprentice`)[a-z-]+`/g))],
+    ['`team-product`', '`team-architect`']);
+});

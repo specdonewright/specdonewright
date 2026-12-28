@@ -619,6 +619,35 @@ test('Two change folders fail: one change per pull request', () => {
   failed(run(root), 'one change per pull request', 'one', 'two');
 });
 
+// The apprentice's record stands in for no artifact (add-apprentice).
+const RECORD = {
+  'openspec/changes/thing/.openspec.yaml': 'schema: team-driven\n',
+  'openspec/changes/thing/apprentice-notes.md': 'Context for later work.\n',
+};
+const LACKS = ['proposal.md has no ## Why', 'proposal.md has no ## What Changes', 'design.md is missing or empty',
+  'test-plan.md is missing or empty', 'tasks.md is missing or empty', 'no specs/<capability>/spec.md with an ADDED'];
+const reasonsOf = (r) => r.out.split('\n').filter((line) => line.startsWith('  - '));
+
+test('U6: a change folder holding only the record fails, with what it lacks; with code, also no group delivered', () => {
+  const root = repoWith({ 'README.md': 'one\n' });
+  branch(root, 'pr', RECORD);
+  const alone = run(root);
+  failed(alone, ...LACKS);
+  assert.equal(reasonsOf(alone).length, LACKS.length, alone.out);
+  git(root, 'checkout', '-q', 'main');
+  branch(root, 'code', { ...RECORD, ...CODE });
+  const withCode = run(root);
+  failed(withCode, ...LACKS, 'no group is delivered');
+  assert.equal(reasonsOf(withCode).length, LACKS.length + 1, withCode.out);
+});
+
+test('U7: the record inside a valid change leaves the gate passing', () => {
+  const root = repoWith({ 'README.md': 'one\n' });
+  branch(root, 'pr', { ...validChange('thing', { ticked: true }), ...CODE,
+    'openspec/changes/thing/apprentice-notes.md': RECORD['openspec/changes/thing/apprentice-notes.md'] });
+  passed(run(root), 'change thing, groups 1');
+});
+
 const invalid = (title, files, ...texts) => test(title, () => {
   const root = repoWith({ 'README.md': 'one\n' });
   branch(root, 'pr', files);
