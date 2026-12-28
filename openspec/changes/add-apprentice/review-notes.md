@@ -26,6 +26,35 @@
 - **P10, assumed:** the apprentice does not commit or push by itself; the owner reads the record and says when.
 - Knowledge to promote: none at this step.
 
+## Architect: proposal (round 1)
+
+Verdict: one change, the right size; P1 (a) and P2 (a) are workable, so `design.md` is written on them. One blocker (A1).
+
+- **A1, blocks this change (Product, before the specs):** Modified Capabilities says None, but `any-session-rules`
+  requires the `AGENTS.md` block to send every change to `team-lead`. The one-line exception modifies that requirement,
+  so it needs a MODIFIED delta. Name the capability in the proposal.
+- **A2, high, assumed (Product adds it to the proposal and specs):** the record is committed and quotes the owner, but
+  only credentials are ruled out. Also rule out personal and customer data, and have the owner read it before any commit.
+- **A3, high, assumed (Product adds it to the specs):** the gate refuses a folder holding only the record, code or no
+  code, so the owner meets a failing pull request on every task in a gated project. The apprentice must say at the
+  end what the pull request still lacks (design, decision 6).
+- **A4, ESCALATED, blocks the tasks:** may the skill install a guard that makes Claude Code ask the owner before any
+  agent starts? (a) Yes: a fixed command in the skill's own header, no input, about 7 of the 50 lines; "never on its
+  own" is then checkable. (b) No: words only, which a session can ignore. Recommend (a), with a Security read, since it
+  is the first command a skill would run by itself in other projects (design, decision 3).
+- **A5, assumed:** "natural breaks" cannot be tested. The specs say: when a piece of work the owner asked for is done,
+  before the next starts; at most two questions at a time.
+- **A6, assumed:** what the record says the owner said is context for a later role, never the owner's approval.
+- **P1, agree with (a).** (b) breaks principle 1, needs Security, and `gate.mjs` is 319 lines against a tested cap of 320.
+  (c) has the session that built the work write and judge its own artifacts, against principle 3.
+- **P2, agree with (a):** at most 48 lines in the skill, net 0 in the `AGENTS.md` block, which is at its tested cap of 10.
+- **P3, agree with (a):** nothing under `layers/`, `templates/` or `scripts/` has changed since v0.1.7, so a release now
+  carries only this change.
+- **P4 to P10:** no objection. P6 can be enforced in Claude Code, not only stated (design, decision 2).
+- **Vision and principles:** serves S8 and works against no strategy point. Under P1 (a) principle 1 holds at the merge,
+  not before the build; the owner should know that is the trade. Principle 9 needs the yes in P2.
+- **Knowledge to promote:** none yet; how the guard behaves in a real session, once seen.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -49,4 +78,4 @@ Seeded by the lead before the first step, 2026-12-28.
   get it wrong the first time, we would still commit the findings".
 - 2026-12-28: row R49 approved as worded, first on the Ready list.
 
-Rounds: proposal 0 · design 0 · specs 0 · test-plan 0 · tasks 0
+Rounds: proposal 1 · design 0 · specs 0 · test-plan 0 · tasks 0

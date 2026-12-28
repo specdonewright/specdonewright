@@ -49,6 +49,8 @@ None.
 
 - **Delivery layer** (`layers/delivery/`): one new skill, `team-apprentice`, and as little as possible elsewhere so that
   a session knows a task under the apprentice is not one to run through `team-lead`.
+- **Technical:** one line of the `AGENTS.md` block is reworded (no line added); the tests in `scripts/` gain a file for
+  the skill and small additions beside it.
 - **Installed projects:** installing or reinstalling the delivery layer adds that skill, once a release holds it.
 - **Not changed:** the installer's code, the gate, the schema and the other roles. No new dependencies.
 - **Size:** a new skill goes over the limit of 10 net lines per change (principle 9), so it needs the owner's yes.
