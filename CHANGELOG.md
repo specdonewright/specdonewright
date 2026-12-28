@@ -38,9 +38,12 @@ The supported range is the `openspec` field in `package.json`.
   record before you commit it.
 - **What the tests show.** Unit tests show the words and the header are there, not that a model follows them. A staged
   run is one sample, not proof; where the extraction's two agents did run, the guard had been removed, so that they could
-  start. Run only on an earlier text of the skill: the guard, a session invoking the skill, saying no to a change folder, refusing the
-  extraction at the prompt, and an empty record. The last edit (the order of messages when the work ends) has had no run.
-  Never tried: a role that does not finish, no clear answer to the extraction, a session killed mid-turn, and a trusted
+  start. Run only on an earlier text of the skill: Haiku, the guard, a session invoking the skill, saying no to a change folder, the
+  extraction's two agents and your marks on their proposals, refusing the extraction at the prompt, and an empty record. The
+  last edit (the order of messages when the work ends) has had one staged run and its second session, on Sonnet: the request
+  to read the record came with the three choices, and the extraction offer alone after the reply; the offer was held, so no
+  role ran. No clear answer to the extraction was seen once, to an offer made at the hand-off to `team-lead`.
+  Never tried: a role that does not finish, a session killed mid-turn, and a trusted
   project loading the `AGENTS.md` block beside the skill (the runs handed the block to the session).
 - **Size:** 85 net lines of skill and core text, with the owner's yes.
 - **Reinstall to get it,** then start a new session. One line of the `AGENTS.md` block is reworded (still 10 lines).

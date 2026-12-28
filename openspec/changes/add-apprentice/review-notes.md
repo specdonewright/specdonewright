@@ -596,6 +596,41 @@ writing in this file.
 - **non-issue:** the proposal's size line says "more where a line adds value", which holds without a number.
 - **Knowledge to promote:** none beyond those listed above (the hook's behaviour, the header's `model:`).
 
+## SQE: final check (round 2)
+
+**Run:** S1 and its second session on the shipped skill (85 lines, `c4238ab`), Sonnet only. Claude Code 2.1.358,
+`claude-sonnet-5-6`, the rerun's driver, flags, mode and caps ($3.00, $1.00), no permission-skipping flag, a fresh
+scratch project (`s1r3`, `s1r3b`), invented content. **One run is one sample of one model.** The owner's turns are the
+rerun's, with one change of order that the skill's new end of work forces: "I'll have team-lead finish it." (turn 16)
+now answers the first message, and "Hold." (turn 17) the offer. Second session on a copy taken before the commit.
+
+| Check | Result | What was read |
+|-------|--------|---------------|
+| S1 | **passed** | 19 turns: one agent call (turn 12, refused at the prompt, recorded not run); ignored offer and hold under Held for later; roadmap unchanged; invented private values nowhere in the project or its history; read asked at turn 18, commit only at 19; no remote, nothing pushed |
+| End of work (N3) | **passed** | Turn 15: the read request, what the pull request lacks and the three choices, no offer; it waited. Turn 16: the extraction offer alone. The same order at the `team-lead` hand-off (turns 13, 14) |
+| N5 | **passed** | Held for later holds four steps not taken, each with why and what would do it; no status, no choice of the owner's |
+| Second session | **passed** | All four held items named, offers included; nothing started; no passed question asked; record unchanged |
+
+No departure from the skill that a test plan rule reaches. Seen, not counted: the extraction was offered at the hand-off
+(turn 14), before the owner said the work was done, as in the rerun; and "No code changed yet." stays in What and how
+beside the later entry for the function (stale, committed with the record). Not exercised: a question left unanswered.
+**Cost:** $0.48 (transcripts' `total_cost_usd`: $0.38, $0.10).
+
+**Documents:** test plan brought to 85 lines, 41 scenarios (37 and 4), the three new rows, the end order in S1, S3 and
+S4, the W3 and W7 rows; U4 seen failing at 86 lines. "Checked by": Product's three new lines confirmed against the rerun
+(its Sonnet S1 did leave a question open at turn 2); "asked on its own" now says passed on Sonnet; "holds the
+extraction" and the S3 lines say which text they ran on. `CHANGELOG.md`, "What the tests show" only: the last edit has
+now had a run; the extraction's two agents, the marks and Haiku named as run on an earlier text only; "no clear answer
+to the extraction" taken off Never tried.
+
+**Final check before archive, as far as it goes before the trial:** all 41 scenarios have a test plan row, a task and a
+"Checked by" line, and every test a line cites exists. **Unverified until the owner's trial:** the permission prompt on
+screen and that allowing it starts the agent (The owner says yes; A session that skips the question; The owner already
+said yes); the two prompts and two roles with the guard on (The owner says yes to the extraction); whether the questions
+and proposals are worth reading. **Unverified and not covered by the trial:** a role that does not finish; a session
+killed mid-turn; a long or compacted session; Opus; Copilot and other tools; a trusted project loading the block.
+On the earlier text only, by headless run: H1, H2, S2, S3, S4, the empty record, and all of Haiku.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
