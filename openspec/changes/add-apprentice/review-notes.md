@@ -189,6 +189,7 @@ in "The owner already said yes" (A4); it and the start after a yes are unverifie
 - For SQE: five new scenarios, 33 in `apprentice` and 37 in all; `test-plan.md` does not cover them.
 - Cost, not measured: two agent runs each time the owner says yes.
 - Knowledge to promote: none at this step.
+- **S9, done:** the pass requirement has the "not run" sentence and a scenario, in design decision 6's words; `apprentice` now has 34 scenarios, 38 in all.
 
 ## Architect: design (round 1) and specs (round 2)
 

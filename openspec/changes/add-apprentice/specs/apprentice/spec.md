@@ -135,7 +135,7 @@ In Claude Code, with permission prompts on, in the session where the owner start
 - **THEN** the owner is still asked at the permission prompt
 
 ### Requirement: The apprentice offers a pass over the record
-When the work ends, or when the owner asks, the apprentice SHALL offer a pass over the record, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles of the pass: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. Accepting applies nothing: applying a proposal is left to the owner or to a later change. With no record there is no pass.
+When the work ends, or when the owner asks, the apprentice SHALL offer a pass over the record, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles of the pass: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. A role the owner refuses at the permission prompt, or that does not finish, MUST be recorded as **not run**, never as "nothing to propose". Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. Accepting applies nothing: applying a proposal is left to the owner or to a later change. With no record there is no pass.
 
 #### Scenario: The owner says yes to the pass
 - **WHEN** the work ends, the apprentice offers the pass and the owner says yes
@@ -158,6 +158,10 @@ When the work ends, or when the owner asks, the apprentice SHALL offer a pass ov
 #### Scenario: A record with nothing to extract
 - **WHEN** a role finds nothing in the record to propose
 - **THEN** the record says so for that role, and no proposal is made up to fill the space
+
+#### Scenario: A role that does not run
+- **WHEN** the owner refuses a role at the permission prompt, or a role does not finish
+- **THEN** the record marks that role **not run**, and does not say it had nothing to propose
 
 ### Requirement: The apprentice says what the pull request still needs
 When the work ends, or when the owner asks, in a project that runs the pull-request gate, the apprentice SHALL say what the change's pull request still lacks, since the record does not stand in for any artifact. It SHALL name the owner's choices: have `team-lead` finish it as a change in a fresh session, leave it on the branch, or override the check where the project lets the owner. It MUST NOT override the check itself or suggest overriding first.
