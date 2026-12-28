@@ -155,5 +155,12 @@ Seeded by the lead before the first step, 2026-12-28.
   the context (why, what, how, and prove it to me) alongside the changes to capture findings and decisions. Even if we
   get it wrong the first time, we would still commit the findings".
 - 2026-12-28: row R49 approved as worded, first on the Ready list.
+- 2026-12-28 (P1): "(a)": a task under the apprentice needs the same artifacts as any change at its pull request; the
+  record is extra.
+- 2026-12-28 (a question the owner raised, not yet a decision): what is the mechanism to extract domain knowledge,
+  architecture and technical knowledge, and anything that should be added to the roadmap? "I believe it could kick off
+  other agents to do a pass on all of that". The lead recommended an end-of-task pass, offered by the apprentice and
+  started only on the owner's yes, whose output is proposals for the owner; asked, awaiting the answer. It does not
+  fit the design's 48 lines as they stand (Architect, specs round 1, decision 7).
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0
