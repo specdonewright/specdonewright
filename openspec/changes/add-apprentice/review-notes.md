@@ -88,6 +88,51 @@ Verdict: one change, the right size; P1 (a) and P2 (a) are workable, so `design.
   `scripts/block.test.mjs` without a test name.
 - Knowledge to promote: none at this step.
 
+## Architect: specs (round 1)
+
+Verdict: close. The 48 lines can hold every requirement (a trial draft came to exactly 48, no slack). Three entries block
+(S1 to S3); each is a sentence or two for Product. Nothing in the specs was edited here.
+
+- **S1, blocks this change (Product):** "Claude Code asks the owner before any agent starts" promises more than the guard
+  holds. The guard covers the agent tool only: not a `claude` command, nor another role's skill loaded in the session.
+  Resumed sessions are not known either. Limit the requirement to an agent started with Claude Code's agent tool, in the
+  session where the owner started the apprentice, and say the rest rests on the instructions. Fix its title and the first
+  scenario to match.
+- **S2, blocks this change (Product):** `team-lead` is handled two ways. "The apprentice asks before it starts another
+  agent" lists it among what a yes starts; the last requirement sends it to a fresh session. Say it never runs in the
+  apprentice's session: on yes the apprentice tells the owner to start it in a fresh one. "The task stays with the
+  apprentice until the owner asks for `team-lead`" then holds mid-task too.
+- **S3, blocks this change (Product; answers P11):** agreed, but the skill alone is not enough: the block is what every
+  session loads. Its line now ends "is one for code only" (design, decision 4), with no line added. In the MODIFIED
+  requirement, "is such a role" becomes "is such a role for a change's code only, not for its artifacts"; add the same to
+  the new scenario.
+- **S4, high, assumed (Product adds a scenario):** nothing says what happens when the owner says no to a change folder.
+  Assumed: the apprentice says no record is being kept, carries on, and offers once more at the end (design, decision 5).
+- **S5, high, assumed (Product; answers P13):** agreed, and the first requirement must say it as the agent one does:
+  "MUST start only when the owner starts it" is enforced in Claude Code only. Its second scenario should say the session
+  cannot invoke the apprentice, not "cannot load" it: a session can still open the file.
+- **S6, assumed (answers P12):** agreed. The line is in decision 5 and in the line counts, and a test looks for it.
+- **S7, assumed (Product, `proposal.md`):** Impact does not say that the skill runs a fixed command of its own in other
+  projects (the guard, A4, still with the owner). Add it, marked as waiting for that answer.
+- **S8, assumed (for SQE):** where each scenario can be checked (design, "How it is checked"). Product or SQE adds the
+  "Checked by" lines once the test plan names the tests.
+  - *Automated:* a project without the delivery layer; the block scenario; the gate's refusal of a record alone.
+  - *Headless, with a control run:* a session cannot start it by itself; a session that skips the question.
+  - *Staged conversation before the merge:* the other `apprentice` scenarios, bar the next line. One sample each.
+  - *`[manual: owner]`, unverified until the trial:* "The owner already said yes" (only a person sees the prompt), and the
+    yes and hold answers and the commit in real use.
+- **MODIFIED requirement, non-issue:** compared with the base line by line. The text and three scenarios are word for
+  word; one sentence and one scenario are added. "When the owner starts it" and "no other session is excused" keep the
+  exception to the owner's own act; S3 is the only widening found.
+- **Solution instead of behaviour, non-issue:** the file name, the command and the folder are what the owner sees and
+  uses. The guard appears as its effect, a prompt, not as a hook.
+- **Presented as decided, non-issue:** P1, P2 and A4 are still open. The specs are written on (a) for each, and Product's
+  list above says what changes under the others. No task is written before the owner answers.
+- **Design changed to match:** decision 2 (its limit), 3 (`team-lead` in a fresh session; what the guard does not cover),
+  4 (the block line), 5 (first line, a check reported by the owner, no folder), 6 (how it knows what is missing), 7 (line
+  counts), and the checks: two rows, the staged conversation, a fuller owner's trial.
+- **Knowledge to promote:** none yet.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -111,4 +156,4 @@ Seeded by the lead before the first step, 2026-12-28.
   get it wrong the first time, we would still commit the findings".
 - 2026-12-28: row R49 approved as worded, first on the Ready list.
 
-Rounds: proposal 1 · design 0 · specs 0 · test-plan 0 · tasks 0
+Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 0
