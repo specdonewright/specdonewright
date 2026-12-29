@@ -138,5 +138,10 @@ Seeded by the lead before the first step, 2026-12-28.
 - 2026-12-28 (scope, said with it): "It may make more sense to apply the process rule to doc edits. Not development
   flow". The lead reads this as a narrowing of Q1: the rule covers limits on written text, not the rules of the
   development flow. **Asked back to the owner to confirm before any text changes**; Q12 (14 lines) and Q13 wait on it.
+- 2026-12-28 (scope): asked "Is this the right reading of your comment: the amendment's rule covers limits on written
+  text only (line caps on skills, core files and docs), and does not apply to the development flow (gate, reviews,
+  round caps, approvals)?", the owner said: "Agreed with recommendations". The rule is narrowed to limits on written
+  text; the development flow stays firm, and security stays firm as decided before.
+- 2026-12-28 (release): the apprentice is released now; this amendment follows in the next release.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
