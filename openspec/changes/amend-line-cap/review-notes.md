@@ -130,6 +130,21 @@ Recorded by the lead from Product's report; Product edited only the proposal, si
   the owner stays the owner's" keeps principle 9's yes with the owner, and "A page over the limit may not grow" holds
   until a yes.
 
+## Engineer: group 3 (round 0)
+
+- Done: tasks 3.1 to 3.6. The README section is design decision 1's, word for word; R50 carries the narrowed wording.
+- Fail first: with the new heading and string against the old section, the section test failed with `README.md needs
+  exactly one "## Limits on written text serve the team"` (0 !== 1); the other two tests passed.
+- Same text once flattened (984 characters): README, the test's string, design decision 1, the proposal's quote.
+- "Checked by": every line in both spec deltas (14 and 2) names a test that exists under that name; none changed.
+- Lines against `origin/main` (bc24303): README +12 -0, `delivery.md` +5 -4, Director skill +2 -1: net **14**, as
+  design decision 5.
+- Checks: `npm test` 406 pass, 0 fail, 2 skipped; `team:check` passed (34 files); `team:gate origin/main` passed.
+- Q17 (assumed; for the owner with Q15, not changed): "Refused, do not reword it to fit" can read as if the role is
+  what is refused. "If refused, ..." would say it; the wording is the owner's.
+- Now stale, not edited: the proposal's "R50's wording still says "process rule"" (the row is narrowed); `test-plan.md`
+  is group 4's.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.

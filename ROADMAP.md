@@ -40,7 +40,7 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R30 | Agents get their own ports, devices and data, never use what the human is using, never kill by pattern, and run long jobs detached from the lead's shell | S5 | team | `done` |
 | R29 | A run checks its environment is alive before counting failures, any run stops after two crashes of one kind, and the lead trusts no count or exit code alone | S5, S4 | team | `done` |
 | R31 | A new screen is built as a thin slice first; Product reviews it and the human tries it (a manual step) before the rest, neither ever pending. A profile may waive the try where Product reviews screenshots instead | S5 | team | `next` |
-| R50 | A limit or process rule that would weaken required work is flagged, never met by weakening it; principle 9 says so. Ships in the M4 release (R33) | S4, S5 | team | `next` |
+| R50 | A limit on written text that would weaken or cut text that adds value is flagged, never met by weakening it; principle 9 says so. Ships in the M4 release (R33) | S4, S5 | team | `next` |
 | R33 | M4 release (a release needs the owner) | S4, S5 | owner | `next` |
 | **M5** | | | | |
 | R41 | Spike: can a Director session start a team-lead session with no window, in a change's worktree, and end it? What runs without a permission prompt, can it look in on or message the lead, and is usage readable per change? ([findings](docs/planning/2026-12-22-spike-director-launch.md#findings)) | S9 | team (Architect briefs, owner approves) | `done` |

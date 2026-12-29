@@ -20,12 +20,12 @@ and no hard stop is in reach.
 
 ## 3. Rework after the owner's scope decision [agent: team-engineer]
 
-- [ ] 3.1 In `scripts/limit-flags.test.mjs`, set the heading (both places) to `Limits on written text serve the team` and `RULE` to design decision 1's body; keep the three test names, which the "Checked by" lines quote. Run it: the section test fails for the missing heading, before any layer edit.
-- [ ] 3.2 In `layers/planning/.claude/team/README.md`, replace the whole `## Limits and rules serve the team` section with design decision 1's, wrapped as shown. Leave the installed `.claude/team/` copy alone.
-- [ ] 3.3 Check the README section, the test's string, design decision 1 and the proposal's quote are the same once wrapping is flattened; edit neither design nor proposal, report a difference.
-- [ ] 3.4 Check every "Checked by" line in both spec deltas names a test that exists under that exact name; fix any that does not.
-- [ ] 3.5 In `ROADMAP.md`, set row R50's wording to the proposal's under "Roadmap rows", keeping "Ships in the M4 release (R33)"; change no other cell or row.
-- [ ] 3.6 Run `npm test` and `npm run team:check`; report `git diff --numstat origin/main...HEAD -- layers` against design decision 5.
+- [x] 3.1 In `scripts/limit-flags.test.mjs`, set the heading (both places) to `Limits on written text serve the team` and `RULE` to design decision 1's body; keep the three test names, which the "Checked by" lines quote. Run it: the section test fails for the missing heading, before any layer edit.
+- [x] 3.2 In `layers/planning/.claude/team/README.md`, replace the whole `## Limits and rules serve the team` section with design decision 1's, wrapped as shown. Leave the installed `.claude/team/` copy alone.
+- [x] 3.3 Check the README section, the test's string, design decision 1 and the proposal's quote are the same once wrapping is flattened; edit neither design nor proposal, report a difference.
+- [x] 3.4 Check every "Checked by" line in both spec deltas names a test that exists under that exact name; fix any that does not.
+- [x] 3.5 In `ROADMAP.md`, set row R50's wording to the proposal's under "Roadmap rows", keeping "Ships in the M4 release (R33)"; change no other cell or row.
+- [x] 3.6 Run `npm test` and `npm run team:check`; report `git diff --numstat origin/main...HEAD -- layers` against design decision 5.
 
 ## 4. Test plan after the rework [agent: team-sqe]
 
