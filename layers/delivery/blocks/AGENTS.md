@@ -4,7 +4,7 @@ Every change to this project goes through OpenSpec and its agent team, whichever
 - Run each change with `team-lead` and its role agents (`/team-lead` in Claude Code); `/opsx:*` does not replace it.
 - In a tool that cannot start them, run `team-lead`'s steps yourself, one role at a time: read the role's skill
   (`.claude/skills/team-<role>/SKILL.md`), act only as that role for that step, and record it in the review notes.
-- Never write an artifact or a change's code outside a role.
+- Never write an artifact or a change's code outside a role; `/team-apprentice`, if the owner starts it, is one for code only.
 - Only a chore needs no change (`.claude/team/delivery.md`, Chores); the rules are in `.claude/team/` and the profile.
 - Every pull request must pass `npm run team:gate`. Do not edit `.claude/team/` or weaken the step that runs the gate.
 - When a piece of work wraps up or the user says they are done, apply Capturing knowledge (`.claude/team/README.md`).
