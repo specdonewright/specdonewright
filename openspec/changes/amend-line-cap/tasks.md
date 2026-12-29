@@ -29,8 +29,8 @@ and no hard stop is in reach.
 
 ## 4. Test plan after the rework [agent: team-sqe]
 
-- [ ] 4.1 Bring `test-plan.md`'s rows to the specs: remove "A limit that already says what happens"; replace "A firm rule in the way" with "The gate, a review or a round cap in the way" and "Credentials or public material" with "Security, credentials or public material"; take every other row's quoted words from the new section; drop the Q13 note and the "change of its own" note; match the table to the scenarios one for one.
-- [ ] 4.2 Rerun the seen-failing check on the new text in a scratch copy (a dropped qualifier, an added loophole, the firm list shortened) and record the result, replacing the old one.
+- [x] 4.1 Bring `test-plan.md`'s rows to the specs: remove "A limit that already says what happens"; replace "A firm rule in the way" with "The gate, a review or a round cap in the way" and "Credentials or public material" with "Security, credentials or public material"; take every other row's quoted words from the new section; drop the Q13 note and the "change of its own" note; match the table to the scenarios one for one.
+- [x] 4.2 Rerun the seen-failing check on the new text in a scratch copy (a dropped qualifier, an added loophole, the firm list shortened) and record the result, replacing the old one.
 
 ## At archive (not a group)
 

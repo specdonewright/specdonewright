@@ -145,6 +145,24 @@ Recorded by the lead from Product's report; Product edited only the proposal, si
 - Now stale, not edited: the proposal's "R50's wording still says "process rule"" (the row is narrowed); `test-plan.md`
   is group 4's.
 
+## SQE: group 4 (round 0)
+
+- Done: tasks 4.1 and 4.2. [test-plan.md](test-plan.md) has one row for each of the 16 scenarios; every one is a string
+  check of an instruction to a model: written, not shown followed. The "Checked by" lines name tests that exist.
+- Seen failing on the narrowed text (scratch copy outside the worktree): control passes 3 of 3; the section test fails
+  with the scope sentence, "security" or the "report it as not done" sentence dropped, a qualifier dropped, a loophole
+  added, the firm list shortened or the heading renamed; the other two tests fail for their own mutations; all three
+  fail on `origin/main`'s layer files.
+- Told to the user: the proposal's quote and size (12 README lines, 9 of text; net 14) match what is built. One stale
+  sentence, under Roadmap rows: R50's wording "still says "process rule"" (the row is narrowed). Product, before archive.
+- Q18 (for the lead; assumed, follows the design): `CHANGELOG.md` has no "Unreleased" entry for this change; design and
+  tasks leave it to release. `add-apprentice` wrote its entry under "Unreleased" inside the change, so if the release
+  is not written from this folder, the entry can be missed.
+- Q19 (assumed; low, for the owner with Q15, not changed): "an exception covers that case only", but a number raised in a
+  test stays raised, so later text in that file can use the room without a flag (the Director skill's 31). The spec's
+  "the limit itself SHALL stay as it was for other work" reads against that.
+- Not checked: any role following the rule; `origin/main` was not fetched, so "merged" means the local ref.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
