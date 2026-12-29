@@ -83,8 +83,7 @@ Heading and figure unchanged. A new first bullet, before **Why** (+2):
 - **Enforced:** `delivery.md` step 11 (each design names, per file, the lines added and cut; a rule that no longer earns
   its place is deleted); the Architect's design and tasks name the counts, and the SQE and the final check verify them;
   the core README's "Limits on written text serve the team" states the rule for every role. Stated by the owner (an
-  earlier
-  "no net lines" rule relaxed to a cap of +10 per change); added as a principle by the owner.
+  earlier "no net lines" rule relaxed to a cap of +10 per change); added as a principle by the owner.
 ```
 
 ### 5. Line counts
