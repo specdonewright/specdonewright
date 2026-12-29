@@ -3,7 +3,7 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
-## Unreleased
+## v0.1.8
 
 - **The apprentice (R49):** a new skill in the delivery layer, `team-apprentice`, for a task you do yourself with a
   session helping. Start it with `/team-apprentice <task or change>`. You lead and it does what you ask. At breaks it
