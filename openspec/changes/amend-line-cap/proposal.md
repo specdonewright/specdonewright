@@ -51,8 +51,8 @@ so." No row moves and the Ready list is unchanged.
 
 ### Cost
 
-- The core README section is 12 lines with its heading and spacing, read by every agent on every run (the Architect
-  confirms). The shared-machine sentence adds 1 line and the Director's skill 1. The principle adds 2 lines to the
+- The core README section is 12 lines with its heading and spacing (9 of text), read by every agent on every run. The
+  shared-machine sentence adds 1 line and the Director's skill 1. The principle adds 2 lines to the
   project's principles, which principle 9 does not count.
 - More flags reach the owner, which works against stopping them less (S9). Only a case where fitting would weaken or cut
   text that adds value is flagged, and other work goes on while it waits.
@@ -76,9 +76,9 @@ using; only the shipped text and a check of the phrase are missing. The step 11 
 
 ## Impact
 
-- **Size:** skills and core files grow by 14 net lines, where principle 9 allows 10: 12 for the README section, 1 for
-  the shared-machine sentence and 1 for the Director's 31st line. It was 14 before the scope was narrowed and is expected
-  to stay 14; the Architect confirms. The owner has approved more lines where they add value.
+- **Size:** skills and core files grow by 14 net lines against `main`, where principle 9 allows 10: 12 in the core README,
+  1 in `delivery.md` (the shared-machine sentence) and 1 in the Director's skill (its 31st line). It was 14 before the
+  scope was narrowed too. The owner has approved more lines where they add value.
 - **What the extra lines buy:** every role is told, not only the specs: trim first; a limit that names the owner stays
   the owner's; other work goes on; refused work is reported as not done; a cap held in a test is a limit, not a check.
   The closing sentence keeps the development flow and security out of the rule's reach, and the 31st line keeps the

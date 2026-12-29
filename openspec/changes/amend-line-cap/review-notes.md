@@ -118,6 +118,18 @@ Recorded by the lead from Product's report; Product edited only the proposal, si
 - For the lead: `ROADMAP.md` R50 still says "process rule"; the narrowed wording is under the proposal's Roadmap rows.
   Not edited here (outside the change folder).
 
+## Architect: revise after the scope decision
+
+- Done: [design](design.md#decisions) decision 1 holds the proposal's section, variants and stale lines gone;
+  [tasks](tasks.md) groups 3 (Engineer) and 4 (SQE), scenario map updated; the proposal's size lines confirmed.
+- Lines (counted): core README +12 (9 of text), `delivery.md` +1, Director skill +1: **14** against `origin/main`, 4
+  over principle 9. Q12's figure is unchanged.
+- Q16 (decided): a cap on code, the gate's 320 lines, is not a limit on written text, so it stays firm ("doc edits, not
+  development flow").
+- Firm list against `docs/PRINCIPLES.md` and the core README's escalation list: no contradiction; "A limit that names
+  the owner stays the owner's" keeps principle 9's yes with the owner, and "A page over the limit may not grow" holds
+  until a yes.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
