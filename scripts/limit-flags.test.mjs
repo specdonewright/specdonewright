@@ -16,7 +16,7 @@ const RULE = 'Never weaken, cut or blur text that adds value to fit a limit on w
   'costs here, and what an exception would take. The owner decides, or the lead where the profile says so; until then ' +
   'the limit holds, and an exception covers that case only. A limit that names the owner stays the owner\'s. Trimming ' +
   'what no longer earns its place, with nothing of value lost, comes first and needs no flag. Other work goes on. ' +
-  'Refused, do not reword it to fit: if it cannot be written whole within the limit, report it as not done. A cap ' +
+  'If refused, do not reword it to fit: if it cannot be written whole within the limit, report it as not done. A cap ' +
   'held in a test is a limit, not a check: leave the test as it is until the yes, then change the number in the same ' +
   'change, with the reason beside it. This covers written text only: the gate, checks, reviews, round caps, ' +
   'approvals, role boundaries, security, safety, credentials and what may be made public stay firm.';

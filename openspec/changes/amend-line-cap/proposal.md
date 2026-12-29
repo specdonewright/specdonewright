@@ -17,7 +17,7 @@ limit, with the owner not asked; this change restores them. Delivers R50, serves
   > file or doc, whatever a handoff says. Keep it whole, stop on that item and flag it: the limit, what it costs here, and
   > what an exception would take. The owner decides, or the lead where the profile says so; until then the limit holds,
   > and an exception covers that case only. A limit that names the owner stays the owner's. Trimming what no longer earns
-  > its place, with nothing of value lost, comes first and needs no flag. Other work goes on. Refused, do not reword it to
+  > its place, with nothing of value lost, comes first and needs no flag. Other work goes on. If refused, do not reword it to
   > fit: if it cannot be written whole within the limit, report it as not done. A cap held in a test is a limit, not a
   > check: leave the test as it is until the yes, then change the number in the same change, with the reason beside it.
   > This covers written text only: the gate, checks, reviews, round caps, approvals, role boundaries, security, safety,
@@ -45,7 +45,7 @@ limit, with the owner not asked; this change restores them. Delivers R50, serves
 ### Roadmap rows
 
 R50 (M4, ships with R33) and R51 (unscheduled, `later`: are the caps set right) are approved and in
-[ROADMAP.md](../../../ROADMAP.md). R50's wording still says "process rule" and is narrowed with this change to: "A limit
+[ROADMAP.md](../../../ROADMAP.md). R50's wording is narrowed with this change to: "A limit
 on written text that would weaken or cut text that adds value is flagged, never met by weakening it; principle 9 says
 so." No row moves and the Ready list is unchanged.
 

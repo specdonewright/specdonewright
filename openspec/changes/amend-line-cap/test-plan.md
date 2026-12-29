@@ -25,7 +25,7 @@ limit on what the row shows.
 | Something that no longer earns its place | Text: Section | "Trimming what no longer earns its place, with nothing of value lost, comes first and needs no flag" | |
 | The owner reads a flag | Text: Section | "the limit, what it costs here, and what an exception would take" | Not checkable until a flag exists: that it can be answered as written |
 | Other work while the flag waits | Text: Section | "stop on that item"; "Other work goes on" | Implied: work "that does not depend on the answer" |
-| The flag is refused | Text: Section | "until then the limit holds"; "Refused, do not reword it to fit ... report it as not done" | Implied: nothing over it is merged |
+| The flag is refused | Text: Section | "until then the limit holds"; "If refused, do not reword it to fit ... report it as not done" | Implied: nothing over it is merged |
 | The profile lets the lead decide | Text: Section | "or the lead where the profile says so"; "A limit that names the owner stays the owner's" | No profile says so today, so no run here can reach it |
 | The profile says nothing | Text: Section | "The owner decides ... until then the limit holds" | Implied: no role takes silence as a yes |
 | A cap held in a test | Text: Section | "A cap held in a test is a limit, not a check: leave the test as it is until the yes" | |

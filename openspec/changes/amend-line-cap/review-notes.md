@@ -211,5 +211,9 @@ Seeded by the lead before the first step, 2026-12-28.
   round caps, approvals)?", the owner said: "Agreed with recommendations". The rule is narrowed to limits on written
   text; the development flow stays firm, and security stays firm as decided before.
 - 2026-12-28 (release): the apprentice is released now; this amendment follows in the next release.
+- 2026-12-28 (Q12, Q15, Q17, Q19): shown the new section's words, the figure of 14 net lines against principle 9's
+  10, the reword "If refused, do not reword it to fit", and that a cap raised in a test stays raised, the owner said:
+  "Amendment looks good." The lead made the one-word reword (Q17) in the README section, the test string, the design,
+  the proposal and the test plan, and dropped the proposal's stale clause on R50; a lead's fix, noted here.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
