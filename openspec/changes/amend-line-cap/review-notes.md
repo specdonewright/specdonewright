@@ -95,6 +95,29 @@ Recorded by the lead from Product's report; Product edited only the proposal, si
 - Before merge: `main` has moved (`add-apprentice`). A trial merge has no conflicts and `npm test` passes on it (406
   pass, 0 fail, 2 skipped).
 
+## Product: revise after the owner's scope decision
+
+- Done: [proposal](proposal.md#what-changes) and [limit-flags](specs/limit-flags/spec.md) narrowed to limits on written
+  text; security named firm. `director-launch` unchanged (no conflict). Requirements retitled. Scenario "A limit that
+  already says what happens" removed, with its README clause: its examples were flow rules, and on the page limit ("may
+  not grow") it would let value be dropped with no flag. "A firm rule in the way" replaced by "The gate, a review or a
+  round cap in the way". The "a change of its own" sentence is gone: it was a rule about the flow.
+- Q13 (non-issue): the clause is dropped, no words added. The firm list does not say it ("approvals" is not
+  requirements), but none is needed: "never weaken, cut or blur ... to fit" binds every role, the lead too, and on a
+  refusal the only outcome left is "report it as not done". The owner's own say over what is required needs no rule.
+- Q14, as it touches "raises it as a change of its own": moot, the words are gone.
+- Q15 **blocks this change** (before merge, not the revision; owner): the README section is new wording the owner has
+  not seen. Show it with the confirmed line figure (Q12). Recommend yes: it is the scope the owner confirmed.
+- Q16 (assumed): a cap on code, such as the gate's 320 lines, is not a limit on written text, so it stays firm.
+- For the Architect: put the [proposal](proposal.md#what-changes)'s section text into design decision 1 in place of the
+  Q8/Q10 text and drop the variants; confirm 9 text lines (12 with heading and spacing) and net 14; fix the 30-line and
+  "waits for Q8, Q10" text in design and tasks; update the scenario map.
+- For the Engineer: replace the README section under `layers/planning/` with that text; update the test's expected
+  string (and its name if wanted, then the "Checked by" lines). Principle 9's sentence and the restorations are unchanged.
+- For the SQE: test-plan rows follow the removed, added and retitled items.
+- For the lead: `ROADMAP.md` R50 still says "process rule"; the narrowed wording is under the proposal's Roadmap rows.
+  Not edited here (outside the change folder).
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
