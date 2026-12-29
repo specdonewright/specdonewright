@@ -16,7 +16,8 @@ Mode, only as the owner says: `default` (fixed list), `allow-all` (any one comma
 lead with every shell command, the owner's `gh` token included, and does not stop a determined way round the deny
 list) or `manual` (a window; the owner answers prompts; no cap; cost from the usage reader). It refuses a bad input,
 a missing worktree, or a change running or unchecked. The project's own Claude Code settings still apply on top:
-tell the owner; add no rule. Forced and delete pushes are not fully blocked: confirm branch protection first.
+tell the owner; add no rule. Forced and delete pushes are not fully blocked: before launching, confirm
+branch protection covers all branches.
 
 **Watch:** run `node .claude/team/director.mjs status`, one row per change. Tell the owner what each row means:
 - **running:** working; **last moved** is its last status write, or the launch. **stalled:** alive, silent too long.

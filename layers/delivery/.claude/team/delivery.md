@@ -106,10 +106,11 @@ use, else at the next roadmap review.
 ## Shared machine
 
 Before starting a server, an emulator or a test that writes data, take a port, device and data folder nothing else uses,
-never the human's real data. If it is held, use another; if none is free, stop and report. Record the pid at launch;
-stop only by that pid, never by name or pattern (`pkill`); never stop one you did not start. A server or emulator left
-running between commands, or a run over Slow checks' long-run limit, starts detached with a log file and a recorded pid,
-so the lead resumes from the pid and log if its shell is interrupted. Specifics: the project's device-testing doc.
+never the human's real data. If it is held, use another; if none is free, stop and report. Never take over what the
+human is using. Record the pid at launch; stop only by that pid, never by name or pattern (`pkill`); never stop one you
+did not start. A server or emulator left running between commands, or a run over Slow checks' long-run limit, starts
+detached with a log file and a recorded pid, so the lead resumes from the pid and log if its shell is interrupted.
+Specifics: the project's device-testing doc.
 
 ## Honest results
 

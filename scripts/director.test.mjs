@@ -636,9 +636,10 @@ test('a lead started by hand writes none: the status rule lives only in the laun
 
 // the Director's skill
 
-test('the skill: at most 30 lines, holds the launch, status and relaunch rules', () => {
+// 31, not 30: the owner's yes (2026-12-28, amend-line-cap), for the all-branches warning with the launch command whole.
+test('the skill: at most 31 lines, holds the launch, status and relaunch rules', () => {
   const text = readFileSync(join(REAL_ROOT, 'layers/director/.claude/skills/team-director/SKILL.md'), 'utf8');
-  assert.ok(text.trimEnd().split('\n').length <= 30);
+  assert.ok(text.trimEnd().split('\n').length <= 31);
   assert.ok(text.includes('git worktree add .claude/worktrees/<change> -b change/<change>'));
   assert.match(text, /model it names for `team-lead`/);
   assert.match(text, /director\.mjs launch <change> <tier>/);
@@ -920,7 +921,7 @@ test('the source starts only claude and gnome-terminal, both with shell: false',
 
 test('the skill names the mode input, the three modes, "no cap" and the allow-all trust', () => {
   const text = readFileSync(join(REAL_ROOT, 'layers/director/.claude/skills/team-director/SKILL.md'), 'utf8');
-  assert.ok(text.trimEnd().split('\n').length <= 30);
+  assert.ok(text.trimEnd().split('\n').length <= 31);
   assert.match(text, /director\.mjs launch <change> <tier> <mode>/);
   for (const m of ['`default`', '`allow-all`', '`manual`']) assert.ok(text.includes(m), m);
   assert.match(text, /no cap/);
