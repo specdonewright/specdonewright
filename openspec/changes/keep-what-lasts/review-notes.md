@@ -217,6 +217,10 @@ Knowledge: none, the review checked shipped wording against its approval and tur
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved
   text otherwise unchanged). Two leak passes, twice: the last findings are fixed.
+- Lead (2027-01-01), **checkpoint before merge:** group 1's pull request is open for the Director to read; it is not
+  merged. After the merge and `add-apprentice`'s archive (#60): rebase, compare the `apprentice` delta with the archived
+  spec, build group 2, then the archive (Q26, knowledge capture, usage, trials log). Security not needed: no production
+  code. Knowledge items from reports so far: none.
 - Not checked: no test was run; line counts are estimates; no run shows a role following these rules; `roadmap-review`,
   `block`, `director` and `gate` tests were not read.
 - Lead (2027-01-01): rated **Complex** (changes the schema template, how roles hand off, two layers), so the Architect's
