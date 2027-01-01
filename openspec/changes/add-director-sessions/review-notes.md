@@ -19,6 +19,20 @@
   owner's. The next tag holds this change and `keep-what-lasts` together.
 - **At archive,** apply the knowledge rule to this change honestly (Capturing knowledge: roles propose, the Architect
   admits and edits).
+- **Where things stand:** pull request 62 (group 1, the installer joins block sources) is merged; main is at 69a7c3c.
+  Next, once this branch is on it: group 2, then the later group and the archive, each with its checkpoint. Group 2 writes
+  the rules file and block source under `layers/director/`, which will meet the same refusal as `keep-what-lasts` did, so
+  write them through the shell as allowed below.
+- **Writing under `.claude/` through the shell (owner decision of 2027-01-01):** allowed for product source under
+  `layers/` (and `templates/` if the same refusal appears), in this change and `keep-what-lasts` only, by a patch applied
+  with `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never
+  settings or permission files, never `.git/`. Record in these notes each file written this way and how.
+- **Less red tape (same decision; this reading is the Director's):** take the shortest path that still gives a correct
+  result. Do not stop for a decision these notes already settle; combine small review rounds where a role would only
+  confirm; keep a checkpoint only before a merge. Not eased: the team gate passes; tests pass and are reported as run;
+  two leak passes before any push or pull request; the Director reads each diff before a merge; no tag and no release;
+  Security reads production code under `scripts/`. Its group 1 review is on record below; a further Security read is
+  needed only if more production code changes.
 
 ## Product: proposal (round 0)
 
@@ -132,6 +146,11 @@ layer text is task 2.4's.
   lines), Q2 the import, Q3 yes, Q4 yes (ship, and say so in the release), Q6 yes (R53 after R52, one tag). The owner was
   also told that the installer needs a small change which Security reviews, and that no test can show a model follows
   the rules. Q5 was not put as a question: its one line was described as part of what ships and is taken as drafted.
+- 2027-01-01 (writing product source): the Director put `keep-what-lasts` Q27 with its three options and recommended
+  (b), scoped: the two leads may write product source files under `layers/` through the shell for these two changes, since
+  the permission mode refuses edits to any path under a `.claude/` folder and that catches the product's own source; the
+  text still stops at a checkpoint for the Director to read before any merge. Allowed, adding that security and other red
+  tape should be eased to get these changes in.
 
 ## Lead notes
 
