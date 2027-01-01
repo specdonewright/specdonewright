@@ -24,10 +24,8 @@
   owner's.
 - **The Director change** (`add-director-sessions`) is being proposed beside this one and will point to this change's
   core rule. Do not write Director session rules here.
-- **Next step (owner decision 15, Q27 answered, option b):** apply the patch at
-  `.director/status/keep-what-lasts-group2.patch` in the main checkout with `git apply` (the Director read it: exactly
-  items 25, 15 and 26), commit it with the waiting tests in `scripts/apprentice.test.mjs`, run the checks, open the
-  group 2 pull request and stop at the checkpoint. Then the archive.
+- **Next step:** group 2 is at the merge checkpoint. After the merge: rebase, then the archive (tasks group 3, Q26,
+  usage, trials log).
 - **Writing under `.claude/` through the shell (owner decision 15):** allowed for product source under `layers/` (and
   `templates/` if the same refusal appears), in this change and `add-director-sessions` only, by a patch applied with
   `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never settings
@@ -243,6 +241,17 @@ Knowledge: none, the review checked shipped wording against its approval and tur
   copy was not touched. After merging main: `npm test` 463 tests, 461 pass, 0 fail, 2 skipped; `team:check` passed;
   `openspec validate --strict` valid. The skill is +7 / -1 and 91 lines, as design decision 1 has it.
 
+## Engineer: review of group 2 (round 1)
+
+- No blocker or high finding. Items 15, 25 and 26 are in the skill in the proposal's words, placed as design decision 8
+  and the `apprentice` delta say; the tests pin them. `scripts/apprentice.test.mjs` rerun: 14 of 14 pass (full suite
+  not rerun). Behaviour of a model on this text is unverified.
+- Leak pass (diff and commit messages against `origin/main`): no names, emails, pasted messages, private project
+  details, secrets or home paths found.
+- Low: "Next step (owner decision 15...)" near the top is done and now stale.
+
+Knowledge: none, this review compared shipped wording with its approval and learned nothing new about the product.
+
 ## Lead notes
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved
@@ -268,8 +277,16 @@ Usage: missing: this session's dollar figure is written when it ends (cost to ad
 
 - Session `862fc53f-d614-46cf-b04e-5c299a48ab8a` (to the group 1 checkpoint): $5.64 recorded (its cost-state, through
   `team-usage`), filling the earlier "cost to add".
-- Session `36d091c9-06b2-4380-9761-f2634114cd36` (this run, part way): cost missing. Sonnet tokens in / out / cache read
-  / cache write, main session 24 / 8,350 / 689,694 / 74,570; engineer (group 2, 0.9 min) 20 / 8,188 / 459,826 / 73,459.
+- Session `36d091c9-06b2-4380-9761-f2634114cd36` (this run, part way): $0.94 recorded (cost-state). Sonnet tokens in / out / cache read
+  / cache write, main session 36 / 13,213 / 1,285,050 / 92,905; engineer (group 2, 0.9 min) 20 / 8,188 / 459,826 / 73,459.
+- Session `5fdea1ff-2bcb-4a5e-8e45-983877f97574` (group 2 to its checkpoint), part way: cost missing. Sonnet, same
+  order: main session 24 / 6,998 / 609,764 / 52,650; engineer review 12 / 3,644 / 148,183 / 43,630 (0.4 min); second
+  leak reader 6 / 1,728 / 54,995 / 35,837 (0.2 min).
+- Lead (2027-01-01), **checkpoint before merge:** group 2's pull request is open for the Director to read; it is not
+  merged. Main (with `add-director-sessions` group 1) is merged into the branch and the checks rerun. Two leak passes
+  on the diff and commit messages: no personal or private information. The second reader noted that these notes say
+  the shell can write where the edit tool is refused; the lines are kept, as the record of what was done and allowed.
+  Security not needed: no production code.
 
 - Session `862fc53f-d614-46cf-b04e-5c299a48ab8a`, to the checkpoint, tokens in / out / cache read / cache write:
   Sonnet 238 / 114,245 / 6,425,662 / 927,364 (main session and agents); Opus 16 / 25,167 / 452,167 / 129,433 (the
