@@ -213,6 +213,17 @@ Q26 left open.
 
 Knowledge: none, the review checked shipped wording against its approval and turned up no new fact about the product.
 
+## Engineer: apply, group 2
+
+- 2.1 done: the branch holds `add-apprentice`'s archive, and the MODIFIED `apprentice` requirements differ from the
+  archived spec only where this change intends. No late edit.
+- Q27 (blocks this change, **ESCALATED**): 2.2 is not built. The permission system (don't-ask mode) denied both edits
+  to `layers/delivery/.claude/skills/team-apprentice/SKILL.md`; no other way of writing it was tried. Options: the lead
+  or the owner applies the items 25, 26 and 15 text from a session allowed to edit that file (recommended), or the owner
+  allows the edit and this group is run again.
+- The tests for 2.2 are written in `scripts/apprentice.test.mjs` and left uncommitted, so no commit is red. On the old
+  text, W8 and the two new tests fail and the other 11 pass. 2.3 waits: `npm test` and `team:check` were not run.
+
 ## Lead notes
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved
