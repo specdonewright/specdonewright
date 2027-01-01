@@ -24,6 +24,19 @@
   owner's.
 - **The Director change** (`add-director-sessions`) is being proposed beside this one and will point to this change's
   core rule. Do not write Director session rules here.
+- **Next step (owner decision 15, Q27 answered, option b):** apply the patch at
+  `.director/status/keep-what-lasts-group2.patch` in the main checkout with `git apply` (the Director read it: exactly
+  items 25, 15 and 26), commit it with the waiting tests in `scripts/apprentice.test.mjs`, run the checks, open the
+  group 2 pull request and stop at the checkpoint. Then the archive.
+- **Writing under `.claude/` through the shell (owner decision 15):** allowed for product source under `layers/` (and
+  `templates/` if the same refusal appears), in this change and `add-director-sessions` only, by a patch applied with
+  `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never settings
+  or permission files, never `.git/`. Record in these notes each file written this way and how.
+- **Less red tape (owner decision 15; this reading is the Director's):** take the shortest path that still gives a
+  correct result. Do not stop for a decision these notes already settle; combine small review rounds where a role would
+  only confirm; keep a checkpoint only before a merge. Not eased: the team gate passes; tests pass and are reported as
+  run; two leak passes before any push or pull request; the Director reads each diff before a merge; no tag and no
+  release; Security reads production code under `scripts/`.
 - **First trial:** this repository runs on the process itself, and its doc map has `architecture` as the README and one knowledge page of
   31 lines after six archived changes. At archive, apply the new rule to this change honestly (Capturing knowledge:
   roles propose, the Architect admits and edits). That is its first trial.
@@ -217,12 +230,18 @@ Knowledge: none, the review checked shipped wording against its approval and tur
 
 - 2.1 done: the branch holds `add-apprentice`'s archive, and the MODIFIED `apprentice` requirements differ from the
   archived spec only where this change intends. No late edit.
-- Q27 (blocks this change, **ESCALATED**): 2.2 is not built. The permission system (don't-ask mode) denied both edits
+- Q27 (answered, owner decision 15: option b, the lead writes it through the shell; see "Next, for the lead"): 2.2 is
+  not built. The permission system (don't-ask mode) denied both edits
   to `layers/delivery/.claude/skills/team-apprentice/SKILL.md`; no other way of writing it was tried. Options: the lead
   or the owner applies the items 25, 26 and 15 text from a session allowed to edit that file (recommended), or the owner
   allows the edit and this group is run again.
 - The tests for 2.2 are written in `scripts/apprentice.test.mjs` and left uncommitted, so no commit is red. On the old
   text, W8 and the two new tests fail and the other 11 pass. 2.3 waits: `npm test` and `team:check` were not run.
+
+- 2.2 and 2.3 done (lead, owner decision 15): `layers/delivery/.claude/skills/team-apprentice/SKILL.md` written with
+  `git apply` of the patch the Director read; it is the only file written under `.claude/` by this run. The installed
+  copy was not touched. After merging main: `npm test` 463 tests, 461 pass, 0 fail, 2 skipped; `team:check` passed;
+  `openspec validate --strict` valid. The skill is +7 / -1 and 91 lines, as design decision 1 has it.
 
 ## Lead notes
 
@@ -287,5 +306,10 @@ Each line is a short paraphrase.
   test, the vision wording, `Knowledge: none, why` on every session, apprentice items applied, roadmap row R52 first on
   the ready list, all items, the "Keeping it small" group), then archiving the two finished changes, building this one,
   and the Director change after it.
+- 2027-01-01 (15), answer to Q27: the Director put its three options and recommended (b), scoped: the two leads may
+  write product source files under `layers/` through the shell for this change and `add-director-sessions`, since the
+  permission mode refuses edits to any path under a `.claude/` folder and that catches the product's own source; the text
+  still stops at a checkpoint for the Director to read before any merge. Allowed, adding that security and other red tape
+  should be eased to get these changes in.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
