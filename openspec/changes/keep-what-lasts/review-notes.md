@@ -232,8 +232,25 @@ Knowledge: none, the review checked shipped wording against its approval and tur
   merged. After the merge and `add-apprentice`'s archive (#60): rebase, compare the `apprentice` delta with the archived
   spec, build group 2, then the archive (Q26, knowledge capture, usage, trials log). Security not needed: no production
   code. Knowledge items from reports so far: none.
+- Lead (2027-01-01), **ESCALATED, Q27:** group 1 (#61), `add-apprentice` (#60) and `amend-line-cap` (#59) are merged;
+  the branch is fast-forwarded to main. Group 2 waits on one edit the harness refuses: a file under a `.claude/` folder,
+  protected in don't-ask mode ([knowledge](../../../docs/knowledge/headless-claude-lead.md)), here the product source.
+  The lead did not write it through the shell. The edit is a patch, checked with `git apply --check`, kept uncommitted
+  at `.director/status/keep-what-lasts-group2.patch` in the main checkout. Options: (a) recommended: the owner or
+  Director applies it from the change's worktree and relaunches; (b) they say the lead may apply it through the shell;
+  (c) they relaunch in a mode that allows the edit. The tests in `scripts/apprentice.test.mjs` stay uncommitted till
+  then.
+- Lead (2027-01-01), for the Director: group 1's builder, also in don't-ask mode, wrote
+  `layers/delivery/.claude/skills/team-lead/SKILL.md` with a script through the shell, as the session's records show.
+  That is the route not taken here; the merged text was reviewed, how it was written was not recorded.
+- Knowledge to promote: none, the protected-path behaviour this run met is already on the headless lead page.
 
-Usage: missing: the dollar figure is written when the session ends (cost to add).
+Usage: missing: this session's dollar figure is written when it ends (cost to add).
+
+- Session `862fc53f-d614-46cf-b04e-5c299a48ab8a` (to the group 1 checkpoint): $5.64 recorded (its cost-state, through
+  `team-usage`), filling the earlier "cost to add".
+- Session `36d091c9-06b2-4380-9761-f2634114cd36` (this run, part way): cost missing. Sonnet tokens in / out / cache read
+  / cache write, main session 24 / 8,350 / 689,694 / 74,570; engineer (group 2, 0.9 min) 20 / 8,188 / 459,826 / 73,459.
 
 - Session `862fc53f-d614-46cf-b04e-5c299a48ab8a`, to the checkpoint, tokens in / out / cache read / cache write:
   Sonnet 238 / 114,245 / 6,425,662 / 927,364 (main session and agents); Opus 16 / 25,167 / 452,167 / 129,433 (the
