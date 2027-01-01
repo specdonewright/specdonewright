@@ -9,6 +9,9 @@ None waiting; open owner questions are in the [roadmap](../../ROADMAP.md#open-fo
 
 ## Manual steps waiting
 
+- add-apprentice (R49) trial (check M, "The owner's trial" in its `test-plan.md`): after the next reinstall, run one
+  real task under `/team-apprentice` on Sonnet or better and report its seven checks, among them that the permission
+  prompt appears and that allowing it starts the agent. Unverified until run; does not block the archive.
 - knowledge-capture task 2.5 (check M1 in its `test-plan.md`): after the next reinstall, check that a session offers
   capture at wrap-up, says nothing when nothing passes, and offers nothing at a bare session end. Report pass or fail
   for each. Does not block anything.

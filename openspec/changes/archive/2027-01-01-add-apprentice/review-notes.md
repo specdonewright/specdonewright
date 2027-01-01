@@ -631,6 +631,46 @@ and proposals are worth reading. **Unverified and not covered by the trial:** a 
 killed mid-turn; a long or compacted session; Opus; Copilot and other tools; a trusted project loading the block.
 On the earlier text only, by headless run: H1, H2, S2, S3, S4, the empty record, and all of Haiku.
 
+## Architect: pre-archive review (round 1)
+
+Verdict: no blocker, no code gap, no new task. No owner question is open: P1, P2, P3 and A4 are each answered.
+
+- **Docs fixed:** `README.md` did not name the apprentice (one clause in the delivery layer's bullet, one short section);
+  the owner's trial is on the [owner queue](../../../../docs/process/owner-queue.md) as unverified.
+- **Checked, no edit:** VISION, PRINCIPLES, CHANGELOG (v0.1.8), the profile's Security scope. Vision and strategy need no
+  change, so Product is not called. No living test plan or help doc exists (profile), so nothing is promoted to one.
+- **Knowledge, passed:** the skill hook (lasts across turns, off after `--resume`, tools named one by one) and the
+  header's one-turn `model:` are on a new page, [skill headers](../../../../docs/knowledge/skill-headers.md), with its
+  doc-map row. The untrusted scratch folder and `npx --no-install openspec` are on
+  [headless lead](../../../../docs/knowledge/headless-claude-lead.md).
+- **Knowledge, failed:** how the guard behaves in a real session (not yet seen; waits for the trial). Which models follow
+  the skill (`CHANGELOG.md` and design decision 10 hold it).
+- **assumed** (retro): the page test says a fact a change's notes already hold fails it, which read literally fails every
+  item raised in a change. Read here as: it fails if a future session would find it without digging in one change.
+- **For the lead, after `openspec archive`:** both knowledge pages link to this file at its present path; repoint them to
+  the archive folder (step 9's repointing covers only the change folder).
+- **Roadmap edits (the owner decides; lead applies):**
+  - R49: state `done`, with a notes link as R42 has; the trial stays unverified on the owner queue, as earlier manual
+    checks did.
+  - Ready list: remove item 1 (R49) and renumber; six items stay.
+  - No new row: applying proposals, writing artifacts from the record and any gate change are to be proposed after use.
+- **assumed** (lead): `design.md`, `tasks.md` and `test-plan.md` may still say "pass" in places for the extraction (Product
+  round 3). They are the change's record, so this is left.
+- **Knowledge to promote:** none further.
+
+## Architect: final check (round 1)
+
+Verdict: no blocker, no question open, nothing to escalate.
+
+- **Purpose** written for `openspec/specs/apprentice/spec.md`.
+- **Docs fixed:** [run status](../../../../docs/process/run-status.md) called `v0.1.7` the latest release; `v0.1.8`
+  is tagged. The [trials entry](../../../../docs/process/team-trials.md) called the extraction "a pass", a name the
+  specs rule out, and now says whose runs its cost figure counts. A blank line restored in
+  `openspec/specs/any-session-rules/spec.md`.
+- **Checked, no edit:** VISION, PRINCIPLES, ROADMAP, the profile, the README, CHANGELOG (v0.1.8), the owner queue and
+  the knowledge pages. The relative links in the changed files point at files that exist.
+- **Knowledge to promote:** none.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -644,6 +684,23 @@ Seeded by the lead before the first step, 2026-12-28.
   `.claude/` is not edited (profile, "This repository builds the team that works on it").
 - **Open for Product to settle or escalate:** where what the apprentice records is kept beside a change; how a
   session is started; what "holds it for later" leaves behind; how this sits beside `team-lead`, which calls roles.
+
+Archive, 2027-01-01.
+
+Usage: missing: the sessions that built the change are not in this project's records, and the archive session has no
+recorded cost yet (cost to add: `75362099-4f5a-46b7-8ad3-b77dcf4d8ed9`).
+
+- Tokens of the archive session up to the final check, summed from the session records, all `claude-sonnet-5-6`: main
+  session in 32, out 12,154, cache read 1,208,955, cache write 89,302; `team-architect`, pre-archive review (about
+  1 min) in 12, out 10,002, cache read 289,759, cache write 84,320; final check (about 1 min) in 20, out 9,940, cache
+  read 660,936, cache write 91,540.
+- Phase flow step 8: skipped, no living test plan or help doc (profile); the SQE is not called for it.
+- Links repointed in this folder, one level deeper: `../../../docs/process/owner-queue.md` to
+  `../../../../docs/process/owner-queue.md`, `../../../docs/knowledge/skill-headers.md` to
+  `../../../../docs/knowledge/skill-headers.md`, `../../../docs/knowledge/headless-claude-lead.md` to
+  `../../../../docs/knowledge/headless-claude-lead.md`. None left unresolved. The two knowledge pages now link to this
+  folder.
+- Roadmap: R49 `done` and off the Ready list, six items left.
 
 ## Owner decisions
 

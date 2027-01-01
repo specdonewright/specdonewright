@@ -10,7 +10,8 @@ The team comes in two layers, and an optional third:
 - **planning:** Product and the Architect, the planning lead (`/team-planning-lead`), the process README, `planning.md`
   and the drift check. They help the owner shape a vision and a roadmap.
 - **delivery:** `team-lead`, the Engineer, Data, Backend, SQE and Security roles, the `team-usage` skill, the `gate.mjs` pull request gate, and the `team-driven` OpenSpec schema.
-  They run a change from proposal to archive. It requires the planning layer.
+  They run a change from proposal to archive. It requires the planning layer. It also adds `team-apprentice`, for a
+  task you lead yourself; see The apprentice below.
 - **director (optional):** the `team-director` skill and `director.mjs`, which starts a `team-lead` for a change with no
   window and shows where each change stands. It requires delivery.
 
@@ -131,6 +132,14 @@ Text outside the markers is never touched. It adds `.claude/team/gate.mjs` and `
    cannot judge (for example a shallow checkout); treat both 1 and 2 as a failed check.
 
 The first `team-lead` run asks you to allow `node .claude/skills/team-usage/usage.mjs`, which reads session cost.
+
+## The apprentice
+
+For a software task you do yourself with a session helping, run `/team-apprentice <task or change>`; only you can start
+it. It follows your lead, asks short questions you may pass, and records what, how, why and how to prove it in
+`openspec/changes/<name>/apprentice-notes.md`. It is to ask before starting another agent. The record replaces no
+artifact, so a gated pull request still needs the full change. Use Sonnet or better; nothing enforces it.
+[CHANGELOG.md](CHANGELOG.md) (v0.1.8) says what is enforced, what rests on instructions and what is untested.
 
 ## GitHub Copilot
 
