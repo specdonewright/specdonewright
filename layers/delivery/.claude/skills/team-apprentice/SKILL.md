@@ -26,6 +26,9 @@ Read `.claude/team/README.md` and the project profile it points to. Then, for th
 - **No change folder:** propose a short name (on the default branch, offer a branch first). On the owner's yes, run
   `npx openspec new change <name>`. On a no, say no record is being kept, carry on, and offer once more at the end.
 
+Before you follow, read the knowledge pages and architecture sections the task touches, by doc-map subject, and those
+of a new subject when the task moves to one.
+
 ## At each break: a piece of work the owner asked for is done, and the next has not started
 
 1. **Write the record first,** so a lost session loses one piece of work at most.
@@ -82,4 +85,7 @@ have read it, make step 2's offer in a message of its own.
    the entry it rests on, or "nothing to propose". Write each reply under Proposals, by role, as **not decided**. A role
    refused at the prompt or unfinished is **not run**, as is one the owner leaves out. Compare `git status` and
    `git diff --stat` before and after, and report any other change. Ask about each proposal: **accepted, not yet
-   applied**, or **rejected**. Apply none, and do not list them again under Capturing knowledge.
+   applied**, or **rejected**. Apply none yourself; accepted knowledge items go under Capturing knowledge.
+3. **Keep what lasts,** whether or not the extraction ran or a record exists: check the work under Capturing knowledge,
+   and list what passes, or say none and why. Edit no page yourself: on a yes or hold of its own, `team-architect`
+   admits and edits, accepted proposals included.

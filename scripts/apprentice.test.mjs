@@ -55,9 +55,10 @@ test('U3: the guard matches the agent and workflow tools, and its command asks',
   assert.equal(out.permissionDecision, 'ask');
 });
 
-test('U4: the skill is at most 85 lines', () => {
+// 91, up from 85: keep-what-lasts adds reading the pages before following, and the check of what lasts at the end.
+test('U4: the skill is at most 91 lines', () => {
   const lines = source().replace(/\n$/, '').split('\n').length;
-  assert.ok(lines <= 85, `${lines} lines`);
+  assert.ok(lines <= 91, `${lines} lines`);
 });
 
 test('W1: the owner leads; none of the five artifacts; not started by the owner, stop', () => has(
@@ -172,10 +173,26 @@ test('W8: the extraction, its two agents, what they are told, the marks, and not
     '**rejected**',
     'A role refused at the prompt or unfinished is **not run**, as is one the owner leaves out',
     'Compare `git status` and `git diff --stat` before and after, and report any other change',
-    'Apply none',
+    'Apply none yourself; accepted knowledge items go under Capturing knowledge',
   );
+  assert.doesNotMatch(body(), /do not list them again under Capturing knowledge/);
   // "pass" means only what the owner does to a question; the end-of-task step is never called one.
   assert.doesNotMatch(body(), /\b(a|the|end-of-task) pass (over|by)\b|offer a pass|end-of-task pass/i);
   assert.deepEqual([...new Set(body().match(/`team-(?!lead`|apprentice`)[a-z-]+`/g))],
     ['`team-product`', '`team-architect`']);
+});
+
+test('before following, it reads the pages and architecture sections the task touches', () => {
+  assert.match(section('Start or pick up'), /offer once more at the end\. Before you follow, read the knowledge pages and architecture sections the task touches, by doc-map subject, and those of a new subject when the task moves to one\./);
+});
+
+test('when the work ends, step 3 keeps what lasts, extraction or not, and the Architect edits', () => {
+  const end = section('When the work ends');
+  assert.match(end, /2\. \*\*If there is a record, offer the extraction.*3\. \*\*Keep what lasts,\*\*/);
+  const step = end.slice(end.indexOf('3. **Keep what lasts,**'));
+  for (const p of [
+    'whether or not the extraction ran or a record exists: check the work under Capturing knowledge',
+    'list what passes, or say none and why',
+    'Edit no page yourself: on a yes or hold of its own, `team-architect` admits and edits, accepted proposals included',
+  ]) assert.ok(step.includes(p), `step 3 lacks "${p}"`);
 });
