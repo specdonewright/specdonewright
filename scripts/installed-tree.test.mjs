@@ -30,6 +30,11 @@ const FORBIDDEN = [
   /team-usage/,
 ];
 
+// The first run's architecture heading is not the Data role: drop that exact code span, in that file only.
+const saidIn = (path, text) => (path === '.claude/team/planning.md' ? text.replaceAll('`## Data`', '') : text);
+
+const forbidden = (path, line) => FORBIDDEN.some((re) => re.test(saidIn(path, line)));
+
 // The three things a planning-only tree may say.
 function allowed(path, line) {
   if (path === '.claude/team/check.mjs') return true;
@@ -79,7 +84,7 @@ test('Planning alone: the tree mentions no review-notes.md, team-driven, team-le
   const hits = [];
   for (const path of coreFiles(project)) {
     readFileSync(join(project, path), 'utf8').split(/\r?\n/).forEach((line, i) => {
-      if (FORBIDDEN.some((re) => re.test(line)) && !allowed(path, line)) hits.push(`${path}:${i + 1}: ${line.trim().slice(0, 110)}`);
+      if (forbidden(path, line) && !allowed(path, line)) hits.push(`${path}:${i + 1}: ${line.trim().slice(0, 110)}`);
     });
   }
   assert.deepEqual(hits, []);
@@ -95,6 +100,10 @@ test('The exemptions are narrow, and the check can fail: a planted mention is ca
   assert.ok(FORBIDDEN.some((re) => re.test('See delivery.md.')));
   assert.equal(allowed('.claude/skills/team-planning-lead/SKILL.md', 'See delivery.md.'), false);
   assert.ok(FORBIDDEN.some((re) => re.test('Record with the `team-usage` skill.')));
+  const planning = '.claude/team/planning.md';
+  assert.equal(forbidden(planning, 'an architecture doc (`## Data`)'), false);
+  assert.equal(forbidden(planning, 'an architecture doc (`## Data`) that Data writes'), true);
+  assert.equal(forbidden('.claude/team/README.md', 'an architecture doc (`## Data`)'), true);
 });
 
 // The planning lead is a skill only: it must reach the owner and call the roles, which an agent cannot.

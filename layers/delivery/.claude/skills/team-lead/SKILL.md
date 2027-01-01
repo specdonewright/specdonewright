@@ -20,13 +20,15 @@ If the roadmap has no ready item, stop: the planning lead's first run (`/team-pl
    pull requests, as the profile defines them. A skipped engineering role gets a line in `review-notes.md` saying why. Never
    skip a review the process requires: Architect on proposal and specs, SQE on tasks.
 3. **Hand off** with the small prompt: change, artifact, mode, round, output, and **the sections to read**, naming the
-   exact headings of long docs and everything the step needs. Add nothing else, and no claim you have not read; context
-   lives in files. Point only at what this change needs, not later milestones. Always pass a model on the call: the
+   exact headings of long docs, the architecture sections and knowledge pages the change touches, by doc-map subject, and
+   everything the step needs. Add nothing else, and no claim you have not read; context lives in files. Point only at what
+   this change needs, not later milestones. Always pass a model on the call: the
    profile's model for that role and step if it names one, otherwise the `model:` read from the role's
    `.claude/agents/team-<role>.md` on each call. Pass it as the README's "Which model" table names it for the tool you run in.
    After the report of a role with no shell (no Bash in its `tools:`), commit its edits as written, say so in the
    notes, and run the OpenSpec commands its step needs.
-4. **Read the report**, then `review-notes.md`. Check the artifact with `openspec status`.
+4. **Read the report**, then `review-notes.md`. Check the artifact with `openspec status`. Copy each report's knowledge
+   items, and any the owner's answers gave you, into `review-notes.md` under **Knowledge to promote**.
 5. **Loop or move on:**
    - Blockers open: send them back to the author, then ask the reviewer to confirm. Continue an agent only while small
      (it is resent its whole history); past the profile's limit, start a fresh one with a narrow prompt.

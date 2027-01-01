@@ -4,6 +4,9 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | # | Raised by | Artifact | Question | Triage | Resolution |
 |---|-----------|----------|----------|--------|------------|
 
+## Knowledge to promote
+<!-- item, page, source; or none: why -->
+
 ## Owner decisions
 
 Usage: <recorded | missing: reason>
