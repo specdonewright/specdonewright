@@ -176,4 +176,18 @@ layer text is task 2.4's.
 
 - 2027-01-01, lead small fix: T1 closed; task 2.10 now runs both sessions with tools off.
 
+## Lead notes: checkpoint before the group 1 merge
+
+- 2027-01-01: group 1 is in [pull request 62](https://github.com/specdonewright/specdonewright/pull/62). CI `checks`
+  passed; `team:gate` passed locally; `npm test` on the pushed commits: 461 tests, 459 passed, 0 failed, 2 skipped.
+  Security flagged nothing; SQE found no blocker; a third fresh leak pass over the rebuilt commits found nothing.
+- **Waiting on the Director** to read the diff. Not merged.
+- **After a yes:** merge 62, bring this branch up to main, then group 2 (tasks 2.1 to 2.14). This note is committed but
+  not pushed; it goes with group 2's push, after its leak passes.
+- **Risk for task 2.6:** a write under a `.claude/` path outside the repository was refused in this session. If the
+  write under `layers/director/.claude/` is refused too, the task says stop and report.
+- Agent tokens from completion notices (full record at archive): Architect, proposal and design (Opus) 104k; Engineer
+  notes 52k; Product specs 47k; Architect specs and tasks 66k; SQE test plan 41k; Engineer group 1 86k; Security 48k;
+  SQE review 44k; three leak passes 69k, 76k, 63k.
+
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
