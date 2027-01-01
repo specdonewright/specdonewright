@@ -687,8 +687,15 @@ Seeded by the lead before the first step, 2026-12-28.
 
 Archive, 2027-01-01.
 
-Usage: missing: the sessions that built the change are not in this project's records, and the archive session has no
-recorded cost yet (cost to add: `75362099-4f5a-46b7-8ad3-b77dcf4d8ed9`).
+Usage: missing: the sessions that built the change are not in this project's records; the archive session's cost is
+recorded below, and the later session's is not yet (cost to add: `32a2482c-5798-4ae9-ab37-c4f1e16768c2`).
+
+- Archive session `75362099-4f5a-46b7-8ad3-b77dcf4d8ed9`, whole: $2.13, recorded (the session's `cost-state`). It
+  includes two short `general-purpose` leak-check agents run before the push, not listed in the tokens below.
+- Checkpoint (`[manual: Director]`): pull request #60 is not merged until the Director has read its diff and says to
+  merge. A second session (`32a2482c-…`, 2027-01-01) found it in conflict with `main` after two other merges, merged
+  `main` into the branch and kept both entries in the trials log, the only conflict. `npm test`, `team:check` and
+  `team:gate` then passed. No go-ahead was given to that session, so the checkpoint stands.
 
 - Tokens of the archive session up to the final check, summed from the session records, all `claude-sonnet-5-6`: main
   session in 32, out 12,154, cache read 1,208,955, cache write 89,302; `team-architect`, pre-archive review (about

@@ -179,7 +179,7 @@ offers the extraction (Product and the Architect) at the end. Shipped in v0.1.8.
 
 Recorded: SQE's staged and headless runs about $3.11 (their transcripts' `total_cost_usd`). Tokens and cost of the sessions and
 agents that built it: not captured. The archive session's tokens are in the change's
-[notes](../../openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md), cost to add. Rounds: proposal 1,
+[notes](../../openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md): $2.13, recorded. Rounds: proposal 1,
 design 1, specs 3, test-plan 1, tasks 1, group 1 1, group 2 4 (review and three fix rounds), group 3 2, pre-archive 1.
 Skipped roles: Data and Backend (neither is used here); no living test plan or help to update. Owner questions: four
 escalated (P1 to P3, A4), plus the extraction and the line limit; manual steps: the owner's trial, unverified.
