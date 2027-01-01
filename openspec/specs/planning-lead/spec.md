@@ -1,7 +1,7 @@
 # planning-lead Specification
 
 ## Purpose
-Planning runs have one runner: the planning lead names the run, calls Product and the Architect (except in a meeting run, which calls no agent until the close and then only Product), keeps the notes and the round cap (a meeting run has neither), asks the owner one question at a time, and hands over at approved docs.
+Planning runs have one runner: the planning lead names the run, calls Product and the Architect (except in a meeting run, which calls no agent until the close and then only Product), keeps the notes and the round cap (a meeting run has neither), asks the owner one question at a time, and hands over at approved docs. Its handoffs name the knowledge pages and architecture sections a run touches, and before stopping it lists what was said that lasts, which the Architect admits and edits on the owner's yes.
 ## Requirements
 ### Requirement: The planning lead runs planning
 The planning layer SHALL include a planning lead that runs these planning runs: vision and strategy creation, roadmap creation (the first run), reviews of the roadmap, vision and strategy using the roadmap-review mode, and the meeting run, which the owner asks for when planning with the team in the room. In every run except the meeting run it SHALL call Product and the Architect for their work and SHALL NOT do their work itself. In a meeting run it SHALL call no agent during the meeting, as set out in the requirement "The meeting run calls no agents during the meeting".

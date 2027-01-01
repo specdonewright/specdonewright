@@ -1,7 +1,7 @@
 # first-run Specification
 
 ## Purpose
-A new project starts from an empty doc map to an approved vision, strategy and roadmap with the top ready item named, using only the planning layer, and a planning-only install is never pointed at a step it does not have.
+A new project starts from an empty doc map to an approved vision, strategy and roadmap with the top ready item named, and to a seeded architecture doc and first knowledge page for roles to read, using only the planning layer, and a planning-only install is never pointed at a step it does not have.
 ## Requirements
 ### Requirement: A new project has a first run
 The planning layer SHALL define a first run for a new project: after the install and once the profile's doc map names the vision and roadmap files, a planning run drafts the vision and strategy, in short, and then a first roadmap using the roadmap-review mode. The owner SHALL approve the vision, the strategy and the roadmap, and SHALL order the roadmap.

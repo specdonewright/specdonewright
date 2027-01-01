@@ -1,7 +1,7 @@
 # knowledge-capture Specification
 
 ## Purpose
-When a piece of work wraps up or the user says they are done, a session offers to capture what it learned, only if something passes the knowledge-pages test, and one yes applies the whole list. This gives lasting facts a route onto the knowledge pages without a session-end hook.
+Every agent before it reports, and a session when work wraps up, checks what it learned against the knowledge-pages test, and lists what passes or says none and why. Roles propose, the Architect admits and edits, and in a session one yes applies the list. This gives lasting facts a route onto the knowledge pages and the architecture doc without a session-end hook.
 ## Requirements
 ### Requirement: The core README offers a capture when work wraps up, and only when something passes the test
 The core README SHALL say that when a piece of work wraps up or the user says they are done, and something learned passes the Knowledge pages test, the session lists it and asks. If nothing passes, the README SHALL have the session say nothing. The rule SHALL be in the planning layer's README and SHALL name no delivery-only file.

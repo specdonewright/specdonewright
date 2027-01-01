@@ -252,6 +252,34 @@ Knowledge: none, the review checked shipped wording against its approval and tur
 
 Knowledge: none, this review compared shipped wording with its approval and learned nothing new about the product.
 
+## Architect: pre-archive review and group 3 (round 1)
+
+- No blocker or high. Nothing needs code; no task added. Tasks 3.1-3.5 done. No test was run in this step.
+- Q26 (closed, non-issue): no README words, no code. "Inside a change" is right for the delivery flow, and the
+  apprentice skill's own step hands its yes to the Architect (pinned in `scripts/apprentice.test.mjs`). The test plan's
+  row now says what `kc` asserts.
+- Docs fixed: VISION S8, roadmap R52, CHANGELOG, the profile's knowledge rows (one a page), five spec Purpose lines,
+  README (where knowledge lives; what the first run will also draft).
+- Lines against design decision 1 (`git diff --numstat` from the change's first commit, `layers/`): skills and core +41
+  net, against 44 designed and 48 approved. No file grew more than designed by over 10.
+- The next-up list has six items; R52 is done, so it is not added there.
+- At archive: `docs/knowledge/headless-claude-lead.md` and the R52 row link this folder; repoint both (`git grep`).
+- Not checked: the apprentice and `lead-run-rules` Purpose lines (not in 3.4) were left as they are; the installed
+  `.claude/` copy still has the old rules until the owner reinstalls.
+
+Knowledge capture under the new rule (3.5): one sample, by the session that was told to do it. It is not proof that
+roles follow the rule.
+
+## Knowledge to promote
+
+- A lead run under `dontAsk` is refused edits to this product's own `layers/*/.claude/` source: headless lead page (Q27).
+- Added 2 lines to `docs/knowledge/headless-claude-lead.md`, removed 0.
+- Knowledge is found through the doc map, with no other index, and no gate checks it: architecture doc (README, design
+  and proposal item 7).
+- Added 4 lines to `README.md`, removed 1: 3 new for this item, 1 rewrapped by the first-run docs fix.
+- Left out: tests that install from `HEAD` or forbid role names in planning files (the tests show it); a MODIFIED delta
+  replacing the whole requirement (OpenSpec's behaviour, not this product's); the shell writes (run narrative).
+
 ## Lead notes
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved

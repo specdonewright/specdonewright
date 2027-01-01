@@ -1,7 +1,7 @@
 # roadmap-review-mode Specification
 
 ## Purpose
-A roadmap is reviewed or first drafted in one order, strategy then milestones then items, and every item names its milestone and strategy point or is left unordered.
+A roadmap is reviewed or first drafted in one order, strategy then milestones then items then knowledge, and every item names its milestone and strategy point or is left unordered.
 ## Requirements
 ### Requirement: The roadmap review works in a fixed order
 The planning layer SHALL define one roadmap-review mode, used by both Product and the Architect to review a roadmap or draft a first one. The mode SHALL work in this order: strategy first, then the milestones and the value each gives a user, then the order of items. It SHALL write its proposals to the notes file, one line each with a reason, and SHALL NOT reorder the roadmap itself; the owner orders it.

@@ -1,7 +1,7 @@
 # knowledge-home Specification
 
 ## Purpose
-The core README gives lasting facts about how a product works a home: a `knowledge` doc role with an owner, an admission test for what a page may hold, and a soft size limit per page. This keeps knowledge pages short and linked to their sources, so a future session reads less and finds more.
+The core README gives lasting facts about the domain and how a product works a home: a `knowledge` doc role with an owner and a doc-map row for each page, an admission test for what a page may hold, and a soft size limit per page. This keeps knowledge pages short and linked to their sources, so a future session reads less and finds more.
 ## Requirements
 ### Requirement: The core README names a knowledge role with an owner
 The core README's doc roles SHALL include a `knowledge` role for lasting facts about how the product works, each linked to its source. The README SHALL name the Architect as its owner and Product as its reviewer. The role SHALL be in the planning layer's README, not in a delivery file.

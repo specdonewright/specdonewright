@@ -39,8 +39,9 @@ delivery layer (the roles that run a change from proposal to archive), installed
   follows what is learned.
 - **S7** SpecDoneWright runs a standing research track on AI developments and ships updated defaults, and each project
   tunes its own profile and takes new releases, so that both keep up as AI changes.
-- **S8** Project knowledge is captured in docs as it is learned, and kept short, so that agents have the context a
-  human engineer on the team would. Added by the owner, 2026-12-18.
+- **S8** Domain knowledge and architecture are gathered as they are learned, kept short and linked to the specs that hold
+  the detail, so that each agent role starts with well scoped and relevant information, neither cold nor handed
+  everything. Added by the owner, 2026-12-18; reworded by the owner, 2027-01-01.
 - **S9** The owner steers many changes from one place, and teams run on their own, stopping the owner only where evidence
   says to, so that cost goes down while quality and output hold. Added by the owner, 2026-12-22.
 - **S10** New ideas come from a role built to challenge the status quo, and Product and the Architect judge them, so that

@@ -37,7 +37,8 @@ strategy are in [docs/VISION.md](../VISION.md).
 | test-plan | None yet; `npm test` and `npm run team:check` are the checks |
 | ux, device-testing, help | Not used: no UI, and no users but the projects that install it |
 | trials | [team-trials.md](team-trials.md) |
-| knowledge | [headless-claude-lead.md](../knowledge/headless-claude-lead.md), [skill-headers.md](../knowledge/skill-headers.md) |
+| knowledge | [Headless Claude Code lead runs and their permission limits](../knowledge/headless-claude-lead.md) |
+| knowledge | [Claude Code skill header settings](../knowledge/skill-headers.md) |
 
 Also read when relevant: [findings](../findings/) (input, never requirements), [ideas](../ideas/), the
 [run status](run-status.md) and the [owner queue](owner-queue.md).
