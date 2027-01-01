@@ -344,6 +344,14 @@ Usage: missing: the archive session's dollar figure is written when it ends (cos
   first review and design run on Opus. The proposal review and the design are one Architect run, to save a run; both
   are still done. Data and Backend are not used (profile).
 
+- Archive session, later, same order: main session 32 / 10,677 / 1,020,407 / 74,990 (part way); final check
+  (Architect, 0.9 min) 24 / 8,330 / 682,702 / 76,316; leak readers 8 / 1,068 / 88,059 / 55,602 and 14 / 2,125 / 286,547
+  / 59,565.
+- Lead (2027-01-01), **checkpoint before merge:** the archive pull request is open for the Director to read; it is not
+  merged. Before the push: `npm test` 463 tests, 461 pass, 0 fail, 2 skipped; `team:check` and `team:gate` (against
+  main) passed; two leak passes, no personal or private information. Security not needed: no production code. No tag
+  and no release.
+
 ## Owner decisions
 
 Each line is a short paraphrase.
