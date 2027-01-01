@@ -221,6 +221,12 @@ Knowledge: none, the review checked shipped wording against its approval and tur
   merged. After the merge and `add-apprentice`'s archive (#60): rebase, compare the `apprentice` delta with the archived
   spec, build group 2, then the archive (Q26, knowledge capture, usage, trials log). Security not needed: no production
   code. Knowledge items from reports so far: none.
+
+Usage: missing: the dollar figure is written when the session ends (cost to add).
+
+- Session `862fc53f-d614-46cf-b04e-5c299a48ab8a`, to the checkpoint, tokens in / out / cache read / cache write:
+  Sonnet 238 / 114,245 / 6,425,662 / 927,364 (main session and agents); Opus 16 / 25,167 / 452,167 / 129,433 (the
+  design run). Main session alone: 68 / 24,618 / 2,858,702 / 111,846. Agents' split and times: `team-usage` on that id.
 - Not checked: no test was run; line counts are estimates; no run shows a role following these rules; `roadmap-review`,
   `block`, `director` and `gate` tests were not read.
 - Lead (2027-01-01): rated **Complex** (changes the schema template, how roles hand off, two layers), so the Architect's
