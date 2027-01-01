@@ -197,3 +197,32 @@ three: (1) reword the knowledge page test, which read literally rejects every fa
 (2) name the model a behaviour was shown on in the test plan from the first run, not after a failure; (3) record usage
 when each session of a change ends, so a change built from several sessions keeps its figures.
 
+## 2027-01-01 keep-what-lasts
+
+R52: every role lists the lasting domain and architecture knowledge its work turns up, or says why there is none, and
+reads the pages its work touches; the Architect admits and edits. A first-run seed and a roadmap-review step, no gate.
+Not yet released.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; `npm test` and `team:check` pass; the tests check the words, and no run shows a role following them |
+| Matches the intent *(owner)* | |
+| Rework | 1: specs took a review round with two high findings; one group waited on a refused edit |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: $7.48 for three sessions; the archive session's cost to add (`b9fe846a-8c06-409c-b663-64cb3ef25260`). Tokens
+by session and agent are in the change's [notes](../../openspec/changes/archive/2027-01-01-keep-what-lasts/review-notes.md). Rounds:
+proposal 1, design 0, specs 1, test-plan 0, tasks 1, group reviews 1 each, pre-archive 1. Skipped roles: Data and Backend
+(neither is used here), Security (no production code), SQE at archive (no living test plan or help). Escalations: one
+(Q27, an edit under a `.claude/` folder refused). Checkpoints: one before each merge. Manual steps: none. Size: skills
+and core +41 lines net, against 48 approved.
+
+Baseline: this repository had two knowledge pages, and its architecture doc was the README. Judge after the first three
+changes run on the release that holds this. Reopen if a page or the architecture doc takes lines that fail the test or
+grows past its limit, or if roles end reports with neither items nor a reason. Escapes: none seen yet.
+
+Lessons: this product's own source under `layers/*/.claude/` is refused to an unattended session, which cost an
+escalation. Proposed for the owner, up to three: (1) settle at launch how a lead writes that source; (2) have the usage
+record name each session when it ends, so a later run need not search for it.

@@ -24,7 +24,7 @@ recheck after an upgrade. Sources: the [review notes](../../openspec/changes/arc
 - Under `dontAsk`, `Write` to anything under `.claude/` is refused even when `Write` is allowed, the folder is passed
   with `--add-dir` and a path-scoped rule is added. A file at `<root>/.director/` or inside the worktree is written.
   This catches this product's own source under `layers/*/.claude/`, for edits too: ask the owner how before an unattended
-  change to it ([`keep-what-lasts` notes](../../openspec/changes/keep-what-lasts/review-notes.md), Q27).
+  change to it ([`keep-what-lasts` notes](../../openspec/changes/archive/2027-01-01-keep-what-lasts/review-notes.md), Q27).
 - `--disallowedTools` with `Bash(git push ...)` rules refuses `--force`, `-f`, `+main` and `--delete` in any argument
   position. It does not stop `git push origin :branch` (deletes a remote branch; a colon in a rule's command does not
   match), nor `--force-with-lease`, `--force-if-includes`, `-fu`, `-uf`. Bound those on the remote, not in the list.

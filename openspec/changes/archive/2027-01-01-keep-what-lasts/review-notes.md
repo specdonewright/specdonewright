@@ -24,8 +24,8 @@
   owner's.
 - **The Director change** (`add-director-sessions`) is being proposed beside this one and will point to this change's
   core rule. Do not write Director session rules here.
-- **Next step:** group 2 is at the merge checkpoint. After the merge: rebase, then the archive (tasks group 3, Q26,
-  usage, trials log).
+- **Next step:** both groups are merged (#61, #64). The archive pull request stops at its checkpoint; after that merge
+  the change is archived.
 - **Writing under `.claude/` through the shell (owner decision 15):** allowed for product source under `layers/` (and
   `templates/` if the same refusal appears), in this change and `add-director-sessions` only, by a patch applied with
   `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never settings
@@ -290,7 +290,7 @@ roles follow the rule.
   code. Knowledge items from reports so far: none.
 - Lead (2027-01-01), **ESCALATED, Q27:** group 1 (#61), `add-apprentice` (#60) and `amend-line-cap` (#59) are merged;
   the branch is fast-forwarded to main. Group 2 waits on one edit the harness refuses: a file under a `.claude/` folder,
-  protected in don't-ask mode ([knowledge](../../../docs/knowledge/headless-claude-lead.md)), here the product source.
+  protected in don't-ask mode ([knowledge](../../../../docs/knowledge/headless-claude-lead.md)), here the product source.
   The lead did not write it through the shell. The edit is a patch, checked with `git apply --check`, kept uncommitted
   at `.director/status/keep-what-lasts-group2.patch` in the main checkout. Options: (a) recommended: the owner or
   Director applies it from the change's worktree and relaunches; (b) they say the lead may apply it through the shell;
@@ -301,7 +301,19 @@ roles follow the rule.
   That is the route not taken here; the merged text was reviewed, how it was written was not recorded.
 - Knowledge to promote: none, the protected-path behaviour this run met is already on the headless lead page.
 
-Usage: missing: this session's dollar figure is written when it ends (cost to add).
+Usage: missing: the archive session's dollar figure is written when it ends (cost to add).
+
+- Through `team-usage` at the archive: `862fc53f` $5.64, `36d091c9` $0.94 and `5fdea1ff` $0.89 recorded (final
+  cost-states), $7.48 recorded in all, which replaces the part-way notes below. Missing: the archive session
+  `b9fe846a-8c06-409c-b663-64cb3ef25260`.
+- Archive session, part way, Sonnet tokens in / out / cache read / cache write: main session 18 / 4,748 / 433,957 /
+  59,447; Architect (pre-archive and group 3, 1.9 min) 28 / 18,056 / 910,667 / 99,831.
+- Lead (2027-01-01): group 2's pull request (#64) is merged; the branch is fast-forwarded to main. SQE is not called at
+  archive: there is no living test plan and no help to update.
+- Links repointed after `openspec archive`: `../../../docs/VISION.md` to `../../../../docs/VISION.md` (proposal);
+  `../../../docs/knowledge/headless-claude-lead.md` to `../../../../docs/knowledge/headless-claude-lead.md` (these
+  notes). Outside the folder, the links from `ROADMAP.md`, the headless lead page and the trials log now name the
+  archive path. None left unresolved.
 
 - Session `862fc53f-d614-46cf-b04e-5c299a48ab8a` (to the group 1 checkpoint): $5.64 recorded (its cost-state, through
   `team-usage`), filling the earlier "cost to add".
