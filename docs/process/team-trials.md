@@ -141,6 +141,9 @@ the slice runs (the owner approved each relaunch). Lessons: a slice against the 
 could (a protected path, a missing command, an unblockable push form, a fixture fault); cheap one-command experiments
 (cents) settled each before a build; the lead missed task 7.4's timing and ran it at archive.
 
+2027-01-01, correction to the director-launch archive: a local scratch path in its design and review notes was replaced
+with a placeholder. No behaviour, spec or score changes.
+
 ## 2027-01-01 amend-line-cap
 
 R50: a section in the planning README, "Limits on written text serve the team" (a role does not weaken text that adds
