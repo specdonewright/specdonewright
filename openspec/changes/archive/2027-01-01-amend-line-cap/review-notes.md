@@ -1,10 +1,29 @@
 # Review notes: amend-line-cap
 
+## Next, for the lead (Product, 2027-01-01)
+
+- **The owner has asked for this change to be archived now.** Every task is ticked.
+- **Product's reading of these notes: no owner question blocks the archive.** Each entry that looks open has a later
+  answer or was closed: Q8 and Q10 "Approve all 3"; Q12 and Q15 (with Q17 and Q19) "Amendment looks good." **Q13 has no
+  owner answer by name:** Product closed it as a non-issue after the scope was narrowed. Tell the Director so at your
+  checkpoint. Check this reading against the notes before relying on it; if you find a question truly open, stop with
+  the exact question.
+- **Run the archive steps only**, the delivery layer's phase flow from the pre-archive review on: the Architect's
+  pre-archive review, the SQE's living test plan, `openspec archive`, links repointed, the usage line and the trials
+  entry the gate needs, the final check that gives each new spec its Purpose, the retro.
+- **Also in this pull request:** the principle 9 sentence in `docs/PRINCIPLES.md` (design decision 4) and roadmap row
+  R50. Its `CHANGELOG.md` entry is owed at the next release (Q18): say so in your report.
+- **This repository is public:** two leak passes before any push or pull request, each by a fresh reader.
+- **Stop at a checkpoint before merging:** the Director reads the diff first. No tag and no release: those are the
+  owner's.
+- A conflict on a shared file (roadmap, changelog, trials log) at merge time is resolved by rebasing onto main, never
+  by force.
+
 ## Product: proposal (round 0)
 
 - Q1 **decided** (c), see Owner decisions: how wide is the rule? (a) the line cap only; (b) every limit; (c) every limit and process rule, with the firm list held. Recommend (c): the owner's words are "a process or rule". [proposal](proposal.md#what-changes)
 - Q2 **decided** (as drafted), see Owner decisions: approve the principle 9 addition and the core README text as drafted in the proposal? Options: as drafted; principle only; reword. Recommend as drafted.
-- Q3 **decided** (yes to both), see Owner decisions: add R50 to M4, shipping with R33, and R51 as unscheduled `later`? Recommend yes to both. [rows](proposal.md#roadmap-rows-proposed)
+- Q3 **decided** (yes to both), see Owner decisions: add R50 to M4, shipping with R33, and R51 as unscheduled `later`? Recommend yes to both. [rows](proposal.md#roadmap-rows)
 - Q4 (assumed): the lead decides only where a profile says so; no profile does today, and principle 9's line cap stays the owner's yes.
 - Q5 (assumed): a role does not halt the change; it flags, other work goes on, and nothing over a limit merges without the yes.
 - Q6 (defer to roadmap, R51; owner: lead): the look back at earlier changes is a read, not part of this change.
@@ -163,6 +182,20 @@ Recorded by the lead from Product's report; Product edited only the proposal, si
   "the limit itself SHALL stay as it was for other work" reads against that.
 - Not checked: any role following the rule; `origin/main` was not fetched, so "merged" means the local ref.
 
+## Architect: pre-archive review
+
+- Compared specs, design, tasks and the merged code with the doc map: no gap needs code, no new tasks, no contradiction
+  between the new section, principle 9, `delivery.md` step 11 and the core README.
+- Fixed: principle 9 as design decision 4 (`git diff --numstat` is the check of its +2); stale lines on Q12 and Q15 in
+  design (Open Questions, decision 5), tasks (header) and proposal (What Changes).
+- The proposal's stale R50 sentence is already gone. `ROADMAP.md` R50 matches the proposal's wording; state `next` is
+  right until merge.
+- Lines: README +12, `delivery.md` +1, Director skill +1, as the design says; no growth over it. The total, 14, is over
+  principle 9's 10 with the owner's yes (Q12).
+- Roadmap edits: R50 to `done` after merge (lead). No order change; the Ready list keeps more than three items.
+- Knowledge to promote: nothing passes the test; the lesson and its evidence are already in this change and R51.
+- No question logged, nothing escalated.
+
 ## Lead notes
 
 Seeded by the lead before the first step, 2026-12-28.
@@ -186,6 +219,45 @@ Seeded by the lead before the first step, 2026-12-28.
      checks the phrase.
   Doubtful smaller cases from the same read (the Director skill's other shortenings, the dropped `killall` and `pgrep`
   names) are for R51, not this change.
+
+Archive session, 2027-01-01.
+
+- Open questions, checked against these notes: none blocks. Q13 has no owner answer by name: its clause, "what is
+  required changes only by the owner's decision", was removed from the spec at the narrowing, and the owner then
+  approved the section's words. The archived spec does not contain it.
+- Step 8: no living test plan or help doc exists, so the SQE was not called; `test-plan.md` already says nothing is
+  promoted.
+- Links repointed by hand (no profile command): `proposal.md`, `../../../ROADMAP.md` to `../../../../ROADMAP.md`. None
+  left unresolved.
+- `CHANGELOG.md`: this change's entry is owed at the next release (Q18). R50 to `done` after the merge.
+
+Usage: missing: the dollar cost is written when the session ends, and the earlier sessions' records are not in this
+project's folder.
+
+- Archive session `64471b45-221e-4cc2-88e0-2d0b4ad494f1` (source: session records, up to the Architect's review):
+  main, `claude-sonnet-5-6`, in 26, out 7,885, cache read 806,034, cache write 70,012, 13 messages; Architect
+  (pre-archive review, 0.8 min), `claude-sonnet-5-6`, in 12, out 7,714, cache read 197,929, cache write 57,662.
+  Cost: missing, to add. Final check (0.7 min), `claude-sonnet-5-6`, in 14, out 6,157, cache read 166,697, cache
+  write 36,417. Main session up to the final check: in 36, out 12,281, cache read 1,242,617, cache write 77,632, 18
+  messages (replaces the main figure above).
+- Final check (fresh Architect): passed after two docs fixes: the Purpose of `limit-flags`, and one link anchor in these
+  notes (`#roadmap-rows-proposed` to `#roadmap-rows`). `openspec validate --specs --strict` 26 of 26, as it reported.
+- Leak passes (two fresh readers, before the push): nothing private or secret; the lead trimmed two lines of the note
+  above that were about running the session, and squashed the unpushed commits so the old lines are not published.
+- R50's row ships it in the M4 release (R33); the owner said it follows in the next release. The two agree unless a
+  release is tagged before M4's.
+
+Retro (draft; the owner decides up to three changes).
+
+- Data: rounds at most 1 on any artifact; one rework, from the scope decision after the build; 14 net lines against
+  principle 9's 10, approved. Tokens and timings for the earlier sessions are not available.
+- What slowed it: the scope was approved wide and narrowed after the build.
+- Proposed changes: (1) when a scope question is put to the owner, show one example of what each option would newly
+  allow; (2) record each session's usage before it ends, so a later session is not needed to find it.
+- This change alters how work is run. Baseline: a look back found two required behaviours weakened to fit a limit with
+  the owner not asked. Judge: after three changes run on a reinstalled team. Reopen if one text is found weakened to fit
+  with no flag, or if flags that change nothing reach the owner more than once a change.
+- Escapes: none so far (no check was dropped or moved).
 
 ## Owner decisions
 

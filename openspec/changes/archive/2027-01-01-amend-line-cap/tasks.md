@@ -1,5 +1,5 @@
 Groups 1 and 2 are built. Group 3 replaces the section after the owner narrowed the rule to limits on written text; group
-4 follows it. Merging `origin/main` in is the lead's. Before merge: Q12 and Q15 in [review-notes.md](review-notes.md).
+4 follows it. Merging `origin/main` in is the lead's. The owner answered Q12 and Q15 ([review notes](review-notes.md#owner-decisions)).
 Exact texts: [design](design.md#decisions). No Security group: no file in the profile's production-code list changes,
 and no hard stop is in reach.
 

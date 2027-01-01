@@ -103,8 +103,7 @@ branch point.
 Caps:
 
 - **Principle 9, 10 net lines: passed, 14, 4 over.** The narrowed section is as long as the built one. The lines buy the
-  rule stated whole to every role (the README) and two restored sentences. Flagged: the owner approved 13 and then the
-  31st line; the lead records the owner's word on 14 (Q12) before merge.
+  rule stated whole to every role (the README) and two restored sentences. Flagged, and the owner approved 14 (Q12).
 - **Director skill, test-held:** 31 of 31, the owner's yes.
 - **AGENTS.md block, gate and check script caps, launch prompt.** Files not touched.
 
@@ -145,7 +144,7 @@ None beyond release and reinstall. Rollback is a revert.
 
 ## Open Questions
 
-None block the rework. Before merge, the owner's word on the new section's words (Q15) and the line figure (Q12), in
-[review-notes.md](review-notes.md).
+None. The owner approved the section's words (Q15) and the 14 net lines (Q12) on 2026-12-28
+([review notes](review-notes.md#owner-decisions)).
 
 ## Engineering notes
