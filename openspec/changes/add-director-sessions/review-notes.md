@@ -1,0 +1,179 @@
+# Review notes: add-director-sessions
+
+## Next, for the lead
+
+- **The proposal is approved by the owner as it stands** (2027-01-01, with its recommendations).
+  Do not reopen settled decisions. Run the change through the roles from the step after the
+  proposal (the Architect's design, spec deltas, test plan, tasks, build, reviews, archive), with the normal round caps.
+  Product's draft was written outside a lead: have the roles review it in the normal way, without redrafting what the
+  owner approved.
+- **Dependency:** this change depends on `keep-what-lasts`: its core rule, Capturing knowledge, and item 18's "unless its
+  skill or session rules hand them over". Design, spec deltas, test plan and tasks may be done before that change merges.
+  Build and merge come after it, rebased onto main.
+- **Check at design, before anything rests on it:** run once that an `@` import of a file under `.claude/` from the
+  installed block loads (Q14).
+- **The installer change is production code**, so Security reviews it.
+- **This repository is public:** two leak passes before any push or pull request, each by a fresh reader. Nothing
+  private in any file or commit message.
+- **Stop at a checkpoint before every merge:** the Director reads each diff first. No tag and no release: those are the
+  owner's. The next tag holds this change and `keep-what-lasts` together.
+- **At archive,** apply the knowledge rule to this change honestly (Capturing knowledge: roles propose, the Architect
+  admits and edits).
+
+## Product: proposal (round 0)
+
+For the owner. Q1 to Q6 are answered; none of them blocks this change.
+
+- Q1 (answered, owner decision of 2027-01-01 on the proposal): 61 net core lines accepted against principle 9's 10.
+  [cost](proposal.md#cost)
+- Q2 (answered, same decision): the installed `CLAUDE.md` block imports the file; leads and roles load it and skip it.
+  [how](proposal.md#2-how-the-rules-reach-the-session)
+- Q3 (answered, same decision): yes, with the director layer every typed session not started as a lead or role is a
+  Director session.
+- Q4 (answered, same decision): yes, the items not run as written ship, and the release says so.
+- Q5 (taken as drafted, **not asked as a question**): the one line on posting outside the project. It was described to
+  the owner as part of what ships. If a role objects, the lead's Product raises it.
+- Q6 (answered, same decision): yes, R53 right after R52, one tag for both. `keep-what-lasts` says R52 is released on
+  its own as soon as it merges; that line changes to one release for both.
+- Q7 **defer to roadmap** (R48; owner: team): a lead's status stays "waiting" when the Director merges for it (issue 58,
+  gap 1). Recommend R48: closing it is launcher behaviour, and this change leaves the launcher alone.
+- Q8 **assumed**: marks and retro ship on by default, as issue 58 and the tried rules both have them. A project can turn
+  them off in its profile.
+- Q9 **assumed**: no cost line in the retro. Cost across changes is R45.
+- Q10 **assumed**: a director install changes nothing for planning-only or delivery installs.
+- Q11 **assumed**: `keep-what-lasts` items 23 and 24 move here, so that change no longer edits the Director skill or
+  raises its limit. The copy of its proposal read for this draft still held them. For the lead: check that the other
+  edit removes them.
+- Q12 **assumed** (order of work): this change is built after `keep-what-lasts`. Its item 18 says a session outside a
+  change writes its own edit "unless its skill hands them over". A Director is handed over by these rules, not by a
+  skill, so those words need to cover both. For the lead: pass this to that change.
+- Q13 **assumed** (owner: Architect, at design): `.director/` is ignored by git only once the launcher has run, so the
+  rules have the Director write the ignore file first.
+- Q14 **assumed** (owner: Architect, at design): Claude Code loads an import of a file under `.claude/` from the block.
+  One run proves or disproves it before merge. If it does not load, the design returns to the owner.
+
+## How this relates to other Director work
+
+- R43 (owner queue, briefing): not absorbed. The opening report here reads the record, roadmap and status. R43 can
+  replace that step with its queue and start-of-day briefing.
+- R44 (provisional answers), R45 (cost across changes): untouched.
+- R48 (hardening): untouched; Q7 goes to it.
+- `docs/ideas/director-role.md`: the planning inbox stays future work. Lasting facts go by Capturing knowledge, as it
+  already says.
+
+## Not checked
+
+- No run shows a model following the rules, or the block import loading (Q14).
+- The profile template's new section and the installer's join are not written or tried.
+- Which existing tests compare a director install's `CLAUDE.md` with the delivery block.
+- No marks or retros from earlier use were read.
+- Spoken use: nothing here was run on a voice front.
+
+## Product: spec deltas (round 0)
+
+No blocker. Written: `specs/director-session/`, `specs/director-layer/`, `specs/specdonewright-core/`. A3 is taken up.
+
+- S1 **assumed** (for the Architect): `specdonewright-core` gets an ADDED requirement rather than a MODIFIED one. The
+  existing block requirements stay true, as director requires delivery.
+- S2 **assumed** (owner: Architect, at archive): the `director-layer` Purpose says "ships two files". A delta does not
+  change a Purpose, so the archive edits it to three files and one block line.
+- S3 **assumed**: the rules do not say what starts a wrap-up. The specs say "the owner wraps up" and add no trigger.
+- S4 **assumed** (for the SQE): most `director-session` scenarios describe model behaviour. Tests can show only that the
+  rules ship, load and hold the wording; design decision 6 samples the rest.
+
+## Architect: spec deltas review (round 1)
+
+**No blocker.** Every delta agrees with the approved rules text, describes behaviour, and fits the existing specs. One
+wording fix: "the brief" is "any brief" in "Work is proposed", since a proposal has no brief yet.
+
+- A7 **non-issue**: S1 holds. The existing block requirements stay true, so an ADDED requirement is enough.
+- A8 **non-issue**: S4 holds. A text test shows only that a rule ships; `tasks.md` asks the "Checked by" lines to say so.
+- A9 **assumed** (for the SQE): tasks are drafted before the test plan, so they name no check ids. The SQE adds tasks or
+  ids where the test plan asks for more.
+- A10 **assumed** (owner: Architect, at archive): no entry here is headed as a knowledge candidate. Tasks take it to be
+  the Q14 fact (a file under `.claude/` named in no import is not loaded; one imported from the `CLAUDE.md` block is).
+- A11 **assumed**: `ROADMAP.md` holds no R52 row on this branch yet. R53 goes after it, so group 3 waits for that row or
+  adds R53 where `keep-what-lasts` will put R52 before it, and says which.
+
+## SQE: test plan (round 0) and tasks review (round 1)
+
+Every scenario in the three deltas has a task. No blocker. One high.
+
+- T1 **high, open** (for the lead: task 2.10): run 1 does not say tools are off. With file tools the three-layer session
+  can find the rules file on disk and answer although the import did not load, so the must-pass check can pass for the
+  wrong reason. Add to 2.10: both sessions run with tools off, as the Q14 run did.
+  [test plan](test-plan.md#beyond-unit-tests)
+
+## Security: task group 1 code review (round 1)
+
+**Nothing flagged** (no critical or high). Read `git diff 44fecfb HEAD -- scripts/install.mjs` with the block collection
+and `planBlocks` around it; no hard stop is reached. Names still pass `BLOCK_NAME`, and the write goes through the same
+symbolic-link and malformed-marker refusals. Tests were not run.
+
+## SQE: task group 1 test review (round 1)
+
+**No blocker, no high.** The tests in `scripts/install.test.mjs` verify tasks 1.1 to 1.3 and the five
+`specdonewright-core` scenarios. Run here, with a name filter on the group's tests: 12 of 12 pass at `HEAD`; in a scratch
+copy with the installer from `44fecfb`, 9 fail and 3 pass (single-source, plain install, same file path), which pin
+behaviour that did not change. Not run here: the full suite (the lead's run), `team:check`, strict validate. The real
+layer text is task 2.4's.
+
+## Owner decisions
+
+- 2027-01-01: the release should ship with a Director that works well.
+- 2027-01-01: this is the next change, and the next tagged release includes it and `keep-what-lasts`.
+- 2027-01-01: the knowledge duties must not be weakened to fit a thinner Director. So this change ships the working
+  Director, and its knowledge duties are written here, once.
+- 2027-01-01 (reading first): the Director does not name to the owner the docs it has read.
+- 2027-01-01 (keeping what is said): agreed, including that the Director may start a `team-architect` agent, on a yes, to
+  make the edit.
+- 2027-01-01: an acceptance of line cost said for `keep-what-lasts` was not taken to cover this change (Q1).
+- 2027-01-01: the proposal is approved with its recommendations. It answers what was put to the owner: Q1 yes (61
+  lines), Q2 the import, Q3 yes, Q4 yes (ship, and say so in the release), Q6 yes (R53 after R52, one tag). The owner was
+  also told that the installer needs a small change which Security reviews, and that no test can show a model follows
+  the rules. Q5 was not put as a question: its one line was described as part of what ships and is taken as drafted.
+
+## Lead notes
+
+- 2027-01-01, lead: the branch was brought up to main (`keep-what-lasts` group 1 and `add-apprentice` are merged).
+- 2027-01-01, lead small fix (public repository): decisions are recorded as paraphrases, and history from use is said
+  generally here and in the proposal. No decision or rule text changed.
+- 2027-01-01, two leak passes by fresh readers over the commits and the diff: both flagged a quoted message and wording
+  in these notes. Fixed, and the unpushed commits were rebuilt so the earlier text is not published.
+- **Complexity: Complex** (changes what the installer writes; several layers). Architect on Opus for the first review and
+  design; tasks and confirmations on Sonnet. Changing what the installer writes is an escalation trigger; the owner's
+  approval of the proposal, which named it, covers it.
+- **Q14 checked** (closed, non-issue): in a throwaway install of all three layers (claude headless, haiku, tools off),
+  a fact held only in `.claude/team/README.md` was "not loaded" with the block as installed and answered correctly with
+  `@.claude/team/README.md` added to the `CLAUDE.md` block. The director rules file itself does not exist yet. Not
+  checked: an interactive session, which may ask before loading imports, and agents spawned inside a session.
+- **Q11 checked:** merged `keep-what-lasts` leaves `layers/director/` without knowledge duties.
+- **Q12 checked:** the merged core README says "unless its skill or session rules hand them over". Nothing to pass on.
+- **Lead choice (cost):** the proposal review and the design run as one Architect run, as for a small change, though this
+  one names three capabilities. The same reviews happen.
+
+## Architect: proposal review (round 1) and design (round 0)
+
+**Proposal: no blocker.** The text is 60 lines, 53 with text, as it says. It fits the merged Capturing knowledge wording.
+
+- A1 **closes Q13** (settled): the Director writes `.director/.gitignore`, as the approved text says; the installer does
+  not. [design, decision 4](design.md#4-q13-the-director-writes-directorgitignore-the-installer-does-not)
+- A2 **non-issue**: no other spec needs a delta. `any-session-rules` and `knowledge-capture` also describe the `CLAUDE.md`
+  block, and both stay true with a second line.
+- A3 **assumed** (for Product, at specs): the proposal says planning and delivery installs get "nothing". A new install
+  of any kind still gets the 3-line hint in its profile. The specs say "no new core file and no new block line".
+- A4 **non-issue**: an older clone's script asked for the new tag with the director layer stops before any write. It goes
+  in `CHANGELOG.md`. [design, decision 3](design.md#3---ref-and-npx-use-the-same-join)
+- A5 **assumed**: a project that moves the record in its profile ignores the new path itself. It goes in `CHANGELOG.md`.
+- A6 **assumed**: `CHANGELOG.md` gets an "Unreleased" entry in the archive pull request, as `keep-what-lasts` does; the
+  proposal says "at release".
+- Not checked: the join has not been run, only read through; an interactive session; an agent started inside one.
+
+## Lead notes, after the design
+
+- `keep-what-lasts` group 1 is merged and this branch holds it, so design decision 7's wait is met.
+- Skipped roles: Data and Backend (not enabled: no stored data, no server).
+
+- 2027-01-01, lead small fix: T1 closed; task 2.10 now runs both sessions with tools off.
+
+Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
