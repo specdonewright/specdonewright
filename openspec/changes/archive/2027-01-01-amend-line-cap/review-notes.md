@@ -244,6 +244,8 @@ project's folder.
   notes (`#roadmap-rows-proposed` to `#roadmap-rows`). `openspec validate --specs --strict` 26 of 26, as it reported.
 - Leak passes (two fresh readers, before the push): nothing private or secret; the lead trimmed two lines of the note
   above that were about running the session, and squashed the unpushed commits so the old lines are not published.
+- Checkpoint: pull request #59 is open and not merged; it waits for the diff to be read. After the merge: R50 to
+  `done`.
 - R50's row ships it in the M4 release (R33); the owner said it follows in the next release. The two agree unless a
   release is tagged before M4's.
 
