@@ -141,3 +141,24 @@ the slice runs (the owner approved each relaunch). Lessons: a slice against the 
 could (a protected path, a missing command, an unblockable push form, a fixture fault); cheap one-command experiments
 (cents) settled each before a build; the lead missed task 7.4's timing and ran it at archive.
 
+## 2027-01-01 amend-line-cap
+
+R50: a section in the planning README, "Limits on written text serve the team" (a role does not weaken text that adds
+value to fit a line cap; it keeps it whole and flags the cap), a sentence on principle 9, and two sentences restored
+that had been weakened to fit a cap.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; `npm test` and `team:check` pass; the tests check the words, not that a role follows them; real use waits on a release and reinstall |
+| Matches the intent *(owner)* | |
+| Rework | 1: the owner narrowed the rule after it was built, which took a second build and test-plan pass |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: tokens for the archive session only, in the change's review notes; the earlier sessions' records are not in
+this project's folder; cost not captured. Rounds: proposal 1, specs 1, tasks 1, plus the rework after the scope
+decision. Skipped roles: Security (no production code). Manual steps: none. Lesson: "every limit and process rule" was
+approved and then narrowed to written text after the build; showing what the wider rule would let a role challenge, when
+the scope was asked, might have saved the rework.
+

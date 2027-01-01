@@ -52,9 +52,11 @@ net-lines rule. Only the owner changes them; a change that would break one escal
 
 ## 9. Skills and core text stay short: a change adds at most 10 net lines, or needs the owner's yes
 
+- The limit serves the team: a role that cannot do the required work within it writes the work in full, flags what the
+  limit costs and what an exception would take, and the owner decides. Nothing is weakened to fit.
 - **Why:** every line in a skill or core file is read by every agent on every run, so growth costs on every change (S4).
 - **Enforced:** `delivery.md` step 11 (each design names, per file, the lines added and cut; a rule that no longer earns
-  its place is deleted); the Architect's design and tasks name the counts, and the SQE and the final check verify them.
-  Stated by the owner (an earlier "no net lines" rule relaxed to a cap of +10 per change); added
-  as a principle by the owner.
+  its place is deleted); the Architect's design and tasks name the counts, and the SQE and the final check verify them;
+  the core README's "Limits on written text serve the team" states the rule for every role. Stated by the owner (an
+  earlier "no net lines" rule relaxed to a cap of +10 per change); added as a principle by the owner.
 
