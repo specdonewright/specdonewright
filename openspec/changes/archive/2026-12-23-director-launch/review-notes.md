@@ -327,7 +327,7 @@ Design rework for owner decisions 8 and 9, round 16 (Architect):
   has no shell: the lead committed its proposal and notes as written.
 
 - Slice run sheet: scratch project built 2026-12-23 (task 4); the owner runs it, after merge. Scratch folder
-  `S=/tmp/claude-1000/-home-jlevsen-projects-agent-team/023daa38-db6b-4b8c-b94c-0d8f4990e060/scratchpad/r42-slice`
+  `S=<scratch folder>/r42-slice`
   (outside every repository; delete it after). Project `$S/proj`, `origin` the bare `$S/origin.git`, change
   `contributing-line` (worktree `$S/proj/.claude/worktrees/contributing-line`, branch `change/contributing-line`), item S1
   in `ROADMAP.md`. Throwaway `gh` at `$S/bin/gh` logs to `$S/gh.log`, answers `pr create`, `pr view`, `pr checks` as
