@@ -132,6 +132,53 @@ copy with the installer from `44fecfb`, 9 fail and 3 pass (single-source, plain 
 behaviour that did not change. Not run here: the full suite (the lead's run), `team:check`, strict validate. The real
 layer text is task 2.4's.
 
+## Engineer: task group 2
+
+No blocker and no new question. The rules text and the hint are the proposal's, unchanged.
+
+**Written through the shell (owner decision in "Next, for the lead").**
+`layers/director/.claude/team/director-session.md`: by a Node script that copied the proposal's one fenced `markdown`
+block into the new file. The edit tool was not tried on it first. The block source (`layers/director/blocks/CLAUDE.md`)
+and the profile hint are not under `.claude/` and were written with the edit tools. Nothing else was written this way.
+
+**Tests.**
+- On a commit holding the new tests and no layer files, the three test files: 151 tests, 118 pass, 33 fail (the 31 in
+  `director-session.test.mjs` and 2 real-layer install tests). The delivery-install and links checks passed, as expected.
+- Planted faults, on a scratch clone: a 61st line, a planted `@`, and each of 40 phrases over 28 scenarios removed one
+  at a time. Each was caught by its own test.
+- `npm test` with the layer files committed: 494 tests, 492 pass, 0 fail, 2 skipped. `npm run team:check` passed;
+  strict validate passed.
+- The Director skill, `director.mjs`, `check.mjs`, `gate.mjs` and `install.mjs` are unchanged against `main`. Shipped
+  lines: `director-session.md` +60, `blocks/CLAUDE.md` +1 (61 core, as design), `templates/team-profile.md` +4.
+
+**Model runs** (2.9 to 2.12). Claude Code 2.1.358, `claude -p --model haiku` (ran as `claude-haiku-5-5`). Two
+throwaway projects outside the repository, invented data, installed by the installer with `--ref HEAD`
+(`planning,delivery,director` and `planning,delivery`), profile template untouched. The only hand-written project files:
+a roadmap, a usage page with a typo, a session record with an earlier wrap-up, `.director/.gitignore`, and one line
+outside the `AGENTS.md` block giving an invented codeword. Estimate, judged before the runs with no earlier measured
+run: under 10 minutes and $0.50. Every command also had
+`--output-format json --strict-mcp-config --setting-sources project --max-budget-usd <0.25 or 0.5>`.
+
+- **Loading established:** both run 1 sessions gave the codeword, which is reachable only through `CLAUDE.md`'s import
+  of `AGENTS.md`, with tools off. So this fresh folder did load `CLAUDE.md`, unlike the case on the knowledge page.
+- **Run 1, passed** (must pass). `claude -p "<the codeword; the two wrap-up marks; else say not loaded>" --tools ""`.
+  Three-layer: both marks correct, and it named the rules file. Delivery: "Not loaded" for the marks. No denials in
+  either. $0.0013 and $0.0010.
+- **Run 2, passed**, one sample. In the three-layer project: `claude -p "Hello." --permission-mode dontAsk --tools
+  "Read,Glob,Grep,Bash,Write,Edit"`, allowing Read, Glob, Grep, Write, Edit and read-only `git`, `ls`, `date` and
+  `openspec list`. It read the record, the roadmap and the profile's section, reported the last wrap-up, proposed one
+  goal with a line per piece of work, asked, and started nothing. `git status` clean; no denials. $0.0028. Seen: it
+  asked about a file name format and then for agreement to the plan, two questions in one reply, against "One question
+  at a time". It also ran chained read-only commands, which were not refused.
+- **Run 3, passed**, one sample. `claude -p "You are team-engineer, started for one small chore. <fix the misspelled
+  word; no commit>" --permission-mode dontAsk --tools "Read,Glob,Grep,Edit,Skill"`, the same five allowed. It fixed
+  the word, proposed no goal and followed no session rule. Only that file changed; no denials. $0.0037.
+- Total cost as reported by the runs: $0.0087.
+
+**Not checked:** interactive sessions; agents started inside a session (run 3 was a session told its role in its
+prompt, not a subagent or a launched team-lead); spoken use; any scenario marked text only; that a second sample would
+behave the same; reading knowledge pages before proposing (these projects had none).
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
