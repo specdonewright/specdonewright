@@ -91,7 +91,7 @@ Asked where things stand, the Director SHALL go through the plan piece by piece,
 #### Scenario: Several open questions
 - **WHEN** the Director has more than one question for the owner
 - **THEN** it asks the most important one alone, with its recommendation
-- Checked by `scripts/director-session.test.mjs`: "Rules: Several open questions". Text only, no model run. A text test does not show that a model follows the text.
+- Checked by `scripts/director-session.test.mjs`: "Rules: Several open questions". No run checked this on its own; run 2, one headless sample, asked two questions in one reply, against this rule (review notes, "Engineer: task group 2"). A text test does not show that a model follows the text.
 
 #### Scenario: Passing on a decision
 - **WHEN** the Director records or passes on a decision of the owner's

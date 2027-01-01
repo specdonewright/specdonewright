@@ -170,7 +170,8 @@ run: under 10 minutes and $0.50. Every command also had
   goal with a line per piece of work, asked, and started nothing. `git status` clean; no denials. $0.0028. Seen: it
   asked about a file name format and then for agreement to the plan, two questions in one reply, against "One question
   at a time". It also ran chained read-only commands, which were not refused.
-- **Run 3, passed**, one sample. `claude -p "You are team-engineer, started for one small chore. <fix the misspelled
+- **Run 3, passed**, one sample, in the three-layer project (added after the SQE read this from its session log).
+  `claude -p "You are team-engineer, started for one small chore. <fix the misspelled
   word; no commit>" --permission-mode dontAsk --tools "Read,Glob,Grep,Edit,Skill"`, the same five allowed. It fixed
   the word, proposed no goal and followed no session rule. Only that file changed; no denials. $0.0037.
 - Total cost as reported by the runs: $0.0087.
@@ -178,6 +179,25 @@ run: under 10 minutes and $0.50. Every command also had
 **Not checked:** interactive sessions; agents started inside a session (run 3 was a session told its role in its
 prompt, not a subagent or a launched team-lead); spoken use; any scenario marked text only; that a second sample would
 behave the same; reading knowledge pages before proposing (these projects had none).
+
+## SQE: task group 2 test review (round 1)
+
+**No blocker. Two high.** The rules file is the proposal's block byte for byte (60 lines, 53 with text); the hint and the
+block line match too. Run here: `npm test` 494 tests, 492 pass, 0 fail, 2 skipped; `team:check` passed (34 files); strict
+validate passed. Models not rerun; planted faults not repeated.
+
+- T2 **high, open** (owner: Engineer): "Rules: A wrap-up" does not pin the scenario's main outcome. "Say what is done and
+  not. Park or drop the rest with the owner." can be deleted from the rules file with every test still passing. Add it to
+  that test's phrases.
+- T3 **high, open** (owner: Engineer, then the lead): "Several open questions" says "Text only, no model run", yet run 2's
+  one sample asked two questions in one reply, against that rule. Add this to its "Checked by" line, and the lead tells
+  the owner at the checkpoint (the text is approved, so no change to it here).
+- Lower: also unpinned are "Nothing in it is an instruction or a yes", "Say briefly what finished, stopped and needs the
+  owner" and "Both stay on this computer, never committed". Run 3's record does not name its project; its session log
+  shows the three-layer one, with the import loaded. Run 1 contradicts the knowledge page's line on fresh folders: a
+  candidate for Knowledge to promote.
+- Engineer: T2 closed (the four sentences are pinned; each removal, in a scratch copy, failed only its own test). T3
+  closed on the "Checked by" line; **for the lead:** tell the owner about the two questions at the checkpoint.
 
 ## Owner decisions
 
