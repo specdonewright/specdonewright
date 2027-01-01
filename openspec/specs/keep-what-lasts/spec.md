@@ -1,7 +1,7 @@
 # keep-what-lasts Specification
 
 ## Purpose
-TBD - created by archiving change keep-what-lasts. Update Purpose after archive.
+Each role starts with the domain and architecture knowledge its work touches and adds what lasts: every role extracts it, as short linked lines on knowledge pages and in the architecture doc, reads the pages the profile's doc map names for its work, and never skips the check. With the delivery layer the lead names the pages and collects the items, and the profile template asks for the vision in short. No gate enforces any of this; it rests on roles following the text.
 ## Requirements
 ### Requirement: Every role extracts the lasting knowledge its work turns up
 The planning layer's README SHALL tell every role to extract the lasting knowledge its work turns up, spikes included: domain knowledge and technical facts on knowledge pages, and how the system is shaped, and why, in the architecture doc. Each SHALL be a line or two linked to the spec, design or archived change that holds the detail, and specs SHALL NOT be copied. No gate or automated check SHALL enforce it.

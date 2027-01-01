@@ -13,8 +13,9 @@ None waiting; open owner questions are in the [roadmap](../../ROADMAP.md#open-fo
   real task under `/team-apprentice` on Sonnet or better and report its seven checks, among them that the permission
   prompt appears and that allowing it starts the agent. Unverified until run; does not block the archive.
 - knowledge-capture task 2.5 (check M1 in its `test-plan.md`): after the next reinstall, check that a session offers
-  capture at wrap-up, says nothing when nothing passes, and offers nothing at a bare session end. Report pass or fail
-  for each. Does not block anything.
+  capture at wrap-up, says nothing when nothing passes (once the installed release holds R52: says `Knowledge: none,
+  <why>` and asks nothing), and offers nothing at a bare session end. Report pass or fail for each. Does not block
+  anything.
 - agent-own-environment (R30) after-merge check (its `tasks.md`, "After merge"; scenarios The staged run and At merge
   in its `test-plan.md`): hold a port yourself (for example `python3 -m http.server <port>`), have an agent start a
   server, and report which port it used or that it stopped, and whether your process survived; then have a lead start a

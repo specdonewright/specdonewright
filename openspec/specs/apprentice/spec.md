@@ -1,7 +1,7 @@
 # apprentice Specification
 
 ## Purpose
-A project with the delivery layer has `/team-apprentice` for a software task the owner does themselves. Only the owner starts it. The session follows their lead, asks short questions they may pass, and keeps a record with the change of what, how, why and how to prove it, which is context and never an approval. It asks before it starts another agent, offers the extraction at the end and says what the pull request still needs. Each scenario says what checks it and what that check does not show.
+A project with the delivery layer has `/team-apprentice` for a software task the owner does themselves. Only the owner starts it. The session reads the knowledge pages and architecture sections the task touches, follows their lead, asks short questions they may pass, and keeps a record with the change of what, how, why and how to prove it, which is context and never an approval. It asks before it starts another agent, offers the extraction at the end, then lists the lasting knowledge the work turned up, which the Architect admits and edits on the owner's yes, and says what the pull request still needs. Each scenario says what checks it and what that check does not show.
 ## Requirements
 ### Requirement: The apprentice starts only when the owner starts it
 A project with the delivery layer SHALL offer the apprentice as `/team-apprentice`, and it MUST start only when the owner starts it, naming a task or a change. No session or role starts it for them. In Claude Code this is enforced: a session cannot invoke the apprentice. In other tools, and for a session that opens the apprentice's file and follows it, it rests on the instructions alone, which tell a session the owner did not start to stop and use `team-lead`.

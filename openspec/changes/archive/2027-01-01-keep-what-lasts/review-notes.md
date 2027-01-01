@@ -280,6 +280,13 @@ roles follow the rule.
 - Left out: tests that install from `HEAD` or forbid role names in planning files (the tests show it); a MODIFIED delta
   replacing the whole requirement (OpenSpec's behaviour, not this product's); the shell writes (run narrative).
 
+## Architect: final check (round 1)
+
+- No blocker or high, and nothing needs a decision. Fixed: the `keep-what-lasts` spec's Purpose; the `apprentice` and
+  `lead-run-rules` Purposes (left stale by the archive); the owner queue's `knowledge-capture` check, which expected
+  silence where this change has `Knowledge: none, <why>`.
+- `openspec validate --specs`: 28 passed, 0 failed. `npm test` was not run in this step.
+
 ## Lead notes
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved
