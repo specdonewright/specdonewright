@@ -199,6 +199,21 @@ validate passed. Models not rerun; planted faults not repeated.
 - Engineer: T2 closed (the four sentences are pinned; each removal, in a scratch copy, failed only its own test). T3
   closed on the "Checked by" line; **for the lead:** tell the owner about the two questions at the checkpoint.
 
+## Lead notes: checkpoint before the group 2 merge
+
+- 2027-01-01: group 2 is built (rules file, block line, profile hint, tests, runs), with `main` merged in. SQE found no
+  blocker; its two highs (T2, T3) are closed, and the lead read that fix's diff. `team:gate` passed against
+  `origin/main`; `npm test` on the fixed commit: 494 tests, 492 passed, 0 failed, 2 skipped. No production code under
+  `scripts/` changed (tests only), so Security's group 1 read stands.
+- **For the Director:** in run 2's single sample the model asked two questions in one reply, against "One question at a
+  time". The rules text is approved and was not changed.
+- **Not checked:** interactive sessions, agents started inside a session, a launched team-lead, spoken use, and a second
+  sample of any run.
+- For the archive: the Engineer's run 1 saw a fresh folder load `CLAUDE.md`, which differs from the
+  `headless-claude-lead` page; a candidate for task 3.5.
+- Agent tokens from completion notices (full record at archive): Engineer group 2 (Sonnet) 118k; SQE review 63k;
+  Engineer fix 49k.
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
