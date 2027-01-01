@@ -257,7 +257,7 @@ layout: a git project with a real worktree under `.claude/worktrees/`, used as c
 writes in its worktree are allowed, since run 1 never made one.
 
 ```sh
-X=/tmp/claude-1000/-home-jlevsen-projects-agent-team/023daa38-db6b-4b8c-b94c-0d8f4990e060/scratchpad/r42-exp
+X=<scratch folder>/r42-exp
 mkdir -p $X
 git init -q $X/proj
 git -C $X/proj -c user.name=exp -c user.email=exp@example.invalid commit -q --allow-empty -m init
