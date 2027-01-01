@@ -42,30 +42,43 @@ The skills refer to docs by role; the profile maps each role to files.
 | vision | Vision and strategy | Product, with the human |
 | roadmap | Milestones (goal, exit test, rows) and the ordered next-up list | Product and Architect propose; the human orders |
 | principles | Rules every change keeps | The human |
-| architecture | The system's shape, data and stack | Architect and engineers |
+| architecture | The system's shape, data and stack | Architect; engineers propose |
 | branching | Branch, pull request and CI rules | Architect |
 | ux | UX guidelines: principles, formats, visual tokens, accessibility floor | Product, with the human |
 | planning-notes | The folder for planning runs' dated notes files; `docs/planning/` if the profile names none | Product and Architect write; the human decides |
 | trials | The trials log: each trial run and its rubric scores, when the profile has a Trial section | The main session writes; the human scores |
-| knowledge | Lasting facts about how the product works, each linked to its source | Architect; Product reviews |
+| knowledge | Lasting facts about the domain and how the product works, each linked to its source; a row a page, its link text the subject | Architect; Product reviews |
 
 **One home per fact.** A status, a decision or a next step lives in one doc; the others link to it. Repeats are what go
 stale. A row or decision records what it is, whom it serves, its owner and state, and a decision's date and owner in one
 clause; history stays in the notes file and the archive, linked. Shared docs state the decision and link to detail; the
 roadmap review flags what grows past it.
 
-**Knowledge pages.** A page holds a fact only if it is lasting, a future session needs it, no code, spec or evidence
-record (a trial log, a finding, a change's notes) already holds it, and it links to its source. Method, run narrative,
-dated logs, commands and one change's reasoning stay in the change, linked; nothing is dropped. **Soft size limit:**
-about 250 lines a page; a profile may set another number. Before adding a line: (a) it passes the test above and is
-worth a future session's tokens; (b) it belongs here, not in the architecture doc (a line may point to architecture or
-an OpenSpec change for detail); (c) read the page, and remove or shorten what is stale or no longer earns its place.
-A page over the limit may not grow.
+**Keep what lasts.** An agent starts with only what it is told to read, so every role extracts the lasting knowledge
+its work turns up. Domain knowledge and technical facts go on knowledge pages; how the system is shaped, and why, goes
+in the architecture doc. Each is a line or two, linked to the spec, design or archived change that holds the detail.
+Specs are the home of behaviour; do not copy them.
 
-**Capturing knowledge.** When a piece of work wraps up or the user says they are done, and something learned passes
-the test above, list it, one line an item naming its page (a new one, with its doc-map row, if none fits) and its
-source, and ask once; one yes applies the list. Inside a change, the items go in the change's notes file under
-**Knowledge to promote**; outside one, they are a docs edit in its own pull request. If nothing passes, say nothing.
+**Knowledge pages.** A page holds a fact only if it is lasting, a future session needs it, in that a role not knowing it
+would likely decide or build something wrong, and it links to its source, or names it where no file holds it. The line
+states the fact, no more firmly than its source; the detail stays in the spec, design, finding or change. What the code
+plainly shows is not written. Method, run narrative, dated logs, commands and one change's reasoning stay in the change,
+linked; nothing is dropped. **Soft size limit:** about 250 lines a page; a profile may set another number. Before adding
+a line: (a) it passes the test above and is worth a future session's tokens; (b) it belongs here, not in the
+architecture doc (a line may point to architecture or an OpenSpec change for detail); (c) read the page, and remove or
+shorten what is stale or no longer earns its place. A page over the limit may not grow: split it by subject, a row each,
+or flag it. The architecture doc takes checks (a) and (c) too.
+
+**Capturing knowledge.** Every agent before it reports, and a session when work wraps up or the user says they are
+done, checks what it learned against the test above, for a knowledge page or the architecture doc. The check is never
+skipped; only the edit may be declined. Where something passes the test, list it, one line an item naming its page (a
+new one, with its doc-map row, if none fits) and its source; otherwise say `Knowledge: none, <why, about this work>`.
+Much work turns up none, and `Knowledge: none` is a good answer. A missing page or row is not a why. A session then
+asks: ask once; one yes applies the list. Inside a change, the items go in the change's notes file under
+**Knowledge to promote**; outside one, they are a docs edit in its own pull request. After the first run, roles propose
+and the Architect admits and makes the edit, to knowledge pages and the architecture doc; a session outside a change
+writes its own, which the Architect reads, unless its skill or session rules hand them over. What fails the test is left
+out or removed, with a few words why, in the notes where there are any. That is expected, and no fault in the lister.
 
 ## What to read
 
@@ -73,6 +86,8 @@ Reading is most of an agent's cost, so read what the step needs and no more. In 
 and those the handoff names. A skill's **Always** list is read every time; its **When relevant** list only if the step
 calls for it. Read long docs by section, specs only for the capabilities the change names, and archived changes only
 when something points there. A long doc is rewritten section by section, within the profile's token budget.
+Before working, find in the doc map the knowledge pages whose subject the work touches, and read them and the matching
+sections of the architecture doc. If a reading list names a doc the map has no row for, say so in the report and go on.
 
 ## Questions and the round cap
 

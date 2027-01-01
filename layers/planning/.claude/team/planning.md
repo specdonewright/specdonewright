@@ -27,12 +27,19 @@ and the profile, and works in this order, writing one-line proposals with a reas
 1. **Strategy:** does each point still hold, and is one missing?
 2. **Milestones:** does each give a user a result, its exit test observe every row, and no row hold history or run long?
 3. **Order:** is each item still wanted, one change, and placed after what it depends on and the risks it spikes?
+4. **Knowledge:** is there an architecture doc, and a row naming the subject of each page; is anything stale; what
+   archived since the last review is missing from them? Give the number of pages and the lines in each and in the
+   architecture doc, and propose what to merge, shorten, move out or drop. A split since the last review is flagged.
 
 Every item names its milestone and the strategy point it serves; one that cannot is listed as such, not ordered. An idea with no place yet is a line linking to a doc under `docs/ideas/`: not an item, not ordered, not counted toward an exit test, and never first on the ready list.
 
 **First run** of a new project, led by the planning lead, once the profile's doc map names the vision and roadmap files:
 Product drafts the vision and strategy, in short, for the owner to approve; then both roles draft the roadmap in this
-mode, for the owner to order and approve. It ends there, with the top ready item named.
+mode, for the owner to order and approve. It also seeds what roles will read, each with its doc-map row, only from what
+the owner said and the repository shows, for the owner to approve, in short: the Architect drafts an architecture doc
+(`## Shape`, `## Data`, `## Stack`, `## Decisions`), Product a knowledge page (`## Who uses it`, `## Their words`,
+`## How their world works`). A doc the map already names is kept, never overwritten or doubled. An unknown stays a
+one-line question, never a guess. It ends there, with the top ready item named.
 
 **Meeting run:** the owner plans with the team in the room, and the lead calls no agents until the close. It writes only
 what the room approves, where it says, and marks each changed row or heading `[not final]`. At the close one fresh
@@ -59,7 +66,7 @@ or tasks.
 2. **Approve.** The human approves the brief, and that is the only checkpoint.
 3. **Run.** One role works on a spike branch. Spike code is throwaway and is never merged.
 4. **Findings.** They go in the same doc. Product proposes any roadmap, strategy or vision edits, and the human decides.
-   Only that doc is merged, in one pull request.
+   Only that doc is merged, in one pull request. Lasting facts and decisions in the findings are captured (README).
 
 Anything worth keeping is built properly by a later change. The manual step rules, escalations and token recording apply
 as they do to a change.
