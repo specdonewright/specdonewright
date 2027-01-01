@@ -24,8 +24,30 @@ test('Trigger: the work wraps up or the user says they are done; offered when it
   assert.match(p, /list it/);
 });
 
-test('Nothing passes: say nothing', () => {
-  assert.match(paragraph(), /If nothing passes, say nothing/);
+test('The check is never skipped; only the edit may be declined', () => {
+  const p = paragraph();
+  assert.match(p, /Every agent before it reports, and a session when work wraps up or the user says they are done, checks/);
+  assert.match(p, /for a knowledge page or the architecture doc/);
+  assert.match(p, /The check is never skipped; only the edit may be declined/);
+});
+
+test('Nothing passes: `Knowledge: none` with a why about this work, and it is a good answer', () => {
+  const p = paragraph();
+  assert.match(p, /otherwise say `Knowledge: none, <why, about this work>`/);
+  assert.match(p, /Much work turns up none, and `Knowledge: none` is a good answer/);
+  assert.doesNotMatch(p, /say nothing/);
+});
+
+test('No page fits: a missing page or row is not a why', () => {
+  assert.match(paragraph(), /A missing page or row is not a why/);
+});
+
+test('Roles propose, the Architect admits and edits; what fails the test is left out with why, no fault', () => {
+  const p = paragraph();
+  assert.match(p, /After the first run, roles propose and the Architect admits and makes the edit, to knowledge pages and the architecture doc/);
+  assert.match(p, /a session outside a change writes its own, which the Architect reads, unless its skill or session rules hand them over/);
+  assert.match(p, /What fails the test is left out or removed, with a few words why, in the notes where there are any/);
+  assert.match(p, /no fault in the lister/);
 });
 
 test('The paragraph names no delivery-only file, and sits in the planning README', () => {
@@ -43,6 +65,8 @@ test('Items: one line an item, page and source, new page with doc-map row, ask o
   assert.match(p, /a new one, with its doc-map row/);
   assert.match(p, /ask once/);
   assert.match(p, /one yes applies the list/);
+  // Save what the Architect leaves out, with why.
+  assert.match(p, /the Architect admits.*What fails the test is left out or removed, with a few words why/);
 });
 
 test('Inside a change the items go under Knowledge to promote', () => {
@@ -57,11 +81,31 @@ test('delivery.md step 7: the pre-archive review writes the items to the knowled
   assert.ok(t.indexOf('Knowledge to promote') < t.indexOf('8. **Test plan and findings.**'));
 });
 
-test('Outside a change: a docs edit in its own PR; the session builds it, the Architect reads the diff', () => {
+const step7 = () => {
+  const t = flat(read(DELIVERY_PATH));
+  return t.slice(t.indexOf('7. **Pre-archive review.**'), t.indexOf('8. **Test plan and findings.**'));
+};
+
+test('delivery.md step 7: design decisions go to the architecture doc, and none says why', () => {
+  const s = step7();
+  assert.match(s, /to the knowledge pages and the architecture doc, as the README says/);
+  assert.match(s, /adds design decisions that still shape the system to the architecture doc, a line and a link/);
+  assert.match(s, /corrects or removes lines the change made untrue/);
+  assert.match(s, /With nothing to promote, it writes `none: <why>` under that heading/);
+});
+
+test('delivery.md step 7: check (c), lines added and removed, and why where one grew by more than 10', () => {
+  const s = step7();
+  assert.match(s, /It does check \(c\) on each page and the architecture doc it edits/);
+  assert.match(s, /states in the notes the lines added and removed in each/);
+  assert.match(s, /says why where one grew by more than 10/);
+});
+
+test('Outside a change: a docs edit in its own PR; the session builds it, the Architect reads the diff, or Product', () => {
   assert.match(paragraph(), /a docs edit in its own pull request/);
   assert.match(
     flat(read(DELIVERY_PATH)),
-    /A knowledge capture outside a change \(README\) is a chore the session builds; the Architect reads the diff\./,
+    /A knowledge capture outside a change \(README\) is a chore the session builds; the Architect reads the diff, or Product where the Architect made the edit\./,
   );
 });
 

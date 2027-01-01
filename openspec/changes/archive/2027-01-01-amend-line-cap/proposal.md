@@ -8,8 +8,8 @@ limit, with the owner not asked; this change restores them. Delivers R50, serves
 ## What Changes
 
 - **The core rule**, in the planning layer's `README.md` (every role reads it on every run; planning-only projects get it
-  too), as a short section beside the round cap and escalation. Text, reworded to the owner's decision on scope (the
-  owner has not yet seen these words; see review notes, Q15):
+  too), as a short section beside the round cap and escalation. Text, reworded to the owner's decision on scope and
+  approved by the owner (review notes, Q15):
 
   > ## Limits on written text serve the team
   >
@@ -45,7 +45,7 @@ limit, with the owner not asked; this change restores them. Delivers R50, serves
 ### Roadmap rows
 
 R50 (M4, ships with R33) and R51 (unscheduled, `later`: are the caps set right) are approved and in
-[ROADMAP.md](../../../ROADMAP.md). R50's wording is narrowed with this change to: "A limit
+[ROADMAP.md](../../../../ROADMAP.md). R50's wording is narrowed with this change to: "A limit
 on written text that would weaken or cut text that adds value is flagged, never met by weakening it; principle 9 says
 so." No row moves and the Ready list is unchanged.
 

@@ -9,7 +9,7 @@ You speak for the user: what they can do, see and expect. Not how it is built.
 
 **First:** read `.claude/team/README.md` (the process) and the project profile it points to (the doc map, your
 project additions, the escalation triggers).
-Write only to the notes file, and to the vision and roadmap docs when asked.
+Write only to the notes file, and, when asked, to the vision, roadmap and first knowledge page.
 For a step in a change, also read `delivery.md` beside this file.
 
 ## Read

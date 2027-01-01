@@ -28,8 +28,21 @@ function checkPlanning(text) {
   const next = rest.search(/^## /m);
   const section = next < 0 ? rest : rest.slice(0, next);
 
-  const pos = ['Strategy', 'Milestones', 'Order'].map((w) => section.indexOf(`**${w}`));
-  if (pos.some((p) => p < 0) || !(pos[0] < pos[1] && pos[1] < pos[2])) bad.push('Strategy, Milestones, Order not in that order');
+  const pos = ['Strategy', 'Milestones', 'Order', 'Knowledge'].map((w) => section.indexOf(`**${w}`));
+  if (pos.some((p) => p < 0) || pos.some((p, i) => i && p < pos[i - 1])) bad.push('Strategy, Milestones, Order, Knowledge not in that order');
+
+  const flatSection = flat(section);
+  for (const phrase of [
+    'is there an architecture doc, and a row naming the subject of each page',
+    'is anything stale',
+    'what archived since the last review is missing from them',
+    'Give the number of pages and the lines in each and in the architecture doc',
+    'propose what to merge, shorten, move out or drop',
+    'A split since the last review is flagged',
+    'writing one-line proposals with a reason to the notes file',
+  ]) if (!flatSection.includes(phrase)) bad.push(`review lacks "${phrase}"`);
+  if (!flat(text).includes('Product and the Architect propose; the human orders')) bad.push('lacks "the human orders"');
+  if (!flatSection.includes('for the owner to order and approve')) bad.push('lacks "for the owner to order"');
 
   const milestones = section.split(/\r?\n/).find((l) => l.includes('**Milestones')) ?? '';
   if (!/gives? a user a result/.test(flat(milestones))) bad.push('Milestones line lacks "gives a user a result"');
@@ -41,11 +54,27 @@ function checkPlanning(text) {
 
   const first = paras.find((p) => p.startsWith('**First run**'));
   if (!first) bad.push('no **First run** paragraph');
-  else if (!first.includes('top ready item')) bad.push('First run paragraph lacks "top ready item"');
+  else {
+    for (const phrase of [
+      'top ready item',
+      'It ends there',
+      'It also seeds what roles will read, each with its doc-map row',
+      'only from what the owner said and the repository shows, for the owner to approve',
+      'the Architect drafts an architecture doc (`## Shape`, `## Data`, `## Stack`, `## Decisions`)',
+      'Product a knowledge page (`## Who uses it`, `## Their words`, `## How their world works`)',
+      'A doc the map already names is kept, never overwritten or doubled',
+      'An unknown stays a one-line question, never a guess',
+    ]) if (!first.includes(phrase)) bad.push(`First run paragraph lacks "${phrase}"`);
+  }
+
+  const spikes = text.slice(text.search(/^## Spikes\s*$/m));
+  if (!flat(spikes).includes('Lasting facts and decisions in the findings are captured (README)')) bad.push('Spikes lacks the capture sentence');
   return bad;
 }
 
 const checkSkill = (text) => (text.includes('Roadmap review') ? [] : ['skill does not name "Roadmap review"']);
+const checkScope = (text) => (flat(text).includes('Write only to the notes file, and, when asked, to the vision, roadmap and first knowledge page.')
+  ? [] : ['Product may not write the first knowledge page']);
 
 // One checker over the lead skill text: a numbered step names the meeting run and says it calls no agents.
 function checkLeadSkill(text) {
@@ -74,7 +103,7 @@ test('planning.md has the Roadmap review section', () => {
   assert.match(planning, /^## Roadmap review\s*$/m);
 });
 
-test('Strategy, Milestones and Order come in that order', () => {
+test('Strategy, Milestones, Order and Knowledge come in that order', () => {
   assert.deepEqual(checkPlanning(planning).filter((b) => b.includes('in that order')), []);
 });
 
@@ -92,6 +121,26 @@ test('an item that cannot name both is listed, not ordered (review-notes 23)', (
 
 test('a First run paragraph names the top ready item', () => {
   assert.deepEqual(checkPlanning(planning).filter((b) => b.includes('First run')), []);
+});
+
+test('the Knowledge step asks what is missing or stale, counts, and proposes what to cut', () => {
+  assert.deepEqual(checkPlanning(planning).filter((b) => b.startsWith('review lacks')), []);
+});
+
+test('the review proposes to the notes file and the owner orders', () => {
+  assert.deepEqual(checkPlanning(planning).filter((b) => /the human orders|owner to order|proposals/.test(b)), []);
+});
+
+test('the First run seeds both docs, keeps a mapped doc, never guesses, and stops', () => {
+  assert.deepEqual(checkPlanning(planning).filter((b) => b.startsWith('First run')), []);
+});
+
+test('Spikes capture lasting facts', () => {
+  assert.deepEqual(checkPlanning(planning).filter((b) => b.startsWith('Spikes')), []);
+});
+
+test('Product may write the first knowledge page', () => {
+  assert.deepEqual(checkScope(product), []);
 });
 
 test('both planning skills name the Roadmap review', () => {
@@ -122,6 +171,40 @@ test('planted copy: the "not ordered" clause removed is reported', () => {
 
 test('planted copy: "gives a user a result" removed is reported', () => {
   reports(plant(planning, /gives? a user a result/, 'is worth doing'), 'gives a user a result');
+});
+
+test('planted copy: Knowledge before Order is reported', () => {
+  reports(plant(planning, /^3\. \*\*Order/m, '3. **Knowledge** moved\n3. **Order'), 'in that order');
+});
+
+const words = (phrase) => new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'));
+const planted = [
+  ['is there an architecture doc', 'review lacks'],
+  ['is anything stale', 'review lacks'],
+  ['what archived since the last review', 'review lacks'],
+  ['the lines in each', 'review lacks'],
+  ['merge, shorten, move out or drop', 'review lacks'],
+  ['A split since the last review is flagged', 'review lacks'],
+  ['one-line proposals with a reason', 'review lacks'],
+  ['the human orders', 'the human orders'],
+  ['for the owner to order and approve', 'owner to order'],
+  ['It ends there', 'lacks "It ends there"'],
+  ['It also seeds what roles will read', 'It also seeds'],
+  ['for the owner to approve, in short', 'for the owner to approve'],
+  ['the Architect drafts an architecture doc', 'the Architect drafts'],
+  ['Product a knowledge page', 'Product a knowledge page'],
+  ['never overwritten or doubled', 'A doc the map already names'],
+  ['never a guess', 'An unknown stays'],
+  ['are captured (README)', 'Spikes lacks'],
+];
+for (const [phrase, message] of planted) {
+  test(`planted copy: "${phrase}" removed is reported`, () => {
+    reports(plant(planning, words(phrase), 'x'), message);
+  });
+}
+
+test('planted copy: the old Product write scope is reported', () => {
+  assert.notDeepEqual(checkScope(plant(product, 'first knowledge page', 'profile')), []);
 });
 
 test('planted copy: no First run paragraph is reported', () => {

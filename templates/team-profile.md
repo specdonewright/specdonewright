@@ -11,8 +11,8 @@ live in the roadmap. Delete these comments as you fill the sections. -->
 
 *Layer: planning.*
 
-Every role works toward this. The vision and strategy are in [the vision doc](<path to the vision doc>); keep them there,
-not here.
+Every role works toward this. Give the vision and strategy in a few lines and link [the vision doc](<path to the
+vision doc>).
 
 ## Doc map
 
@@ -29,7 +29,8 @@ least vision and roadmap before calling Product or the Architect. Link paths are
 | roadmap | [<path>](<path>) |
 Add planning-notes only if planning runs' notes go somewhere other than docs/planning/:
 | planning-notes | [<path>/](<path>/) |
-Add a knowledge row for each page of lasting product facts, or write it as not used: | knowledge | Not used |
+Add a knowledge row for each page of lasting domain or product facts, its link text naming the subject, or write it as
+not used: `| knowledge | Not used |`. Not used means no page is kept; the check still runs.
 -->
 
 ## Roles
