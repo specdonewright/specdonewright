@@ -24,6 +24,17 @@
   owner's.
 - **The Director change** (`add-director-sessions`) is being proposed beside this one and will point to this change's
   core rule. Do not write Director session rules here.
+- **Next step:** group 2 is at the merge checkpoint. After the merge: rebase, then the archive (tasks group 3, Q26,
+  usage, trials log).
+- **Writing under `.claude/` through the shell (owner decision 15):** allowed for product source under `layers/` (and
+  `templates/` if the same refusal appears), in this change and `add-director-sessions` only, by a patch applied with
+  `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never settings
+  or permission files, never `.git/`. Record in these notes each file written this way and how.
+- **Less red tape (owner decision 15; this reading is the Director's):** take the shortest path that still gives a
+  correct result. Do not stop for a decision these notes already settle; combine small review rounds where a role would
+  only confirm; keep a checkpoint only before a merge. Not eased: the team gate passes; tests pass and are reported as
+  run; two leak passes before any push or pull request; the Director reads each diff before a merge; no tag and no
+  release; Security reads production code under `scripts/`.
 - **First trial:** this repository runs on the process itself, and its doc map has `architecture` as the README and one knowledge page of
   31 lines after six archived changes. At archive, apply the new rule to this change honestly (Capturing knowledge:
   roles propose, the Architect admits and edits). That is its first trial.
@@ -213,6 +224,34 @@ Q26 left open.
 
 Knowledge: none, the review checked shipped wording against its approval and turned up no new fact about the product.
 
+## Engineer: apply, group 2
+
+- 2.1 done: the branch holds `add-apprentice`'s archive, and the MODIFIED `apprentice` requirements differ from the
+  archived spec only where this change intends. No late edit.
+- Q27 (answered, owner decision 15: option b, the lead writes it through the shell; see "Next, for the lead"): 2.2 is
+  not built. The permission system (don't-ask mode) denied both edits
+  to `layers/delivery/.claude/skills/team-apprentice/SKILL.md`; no other way of writing it was tried. Options: the lead
+  or the owner applies the items 25, 26 and 15 text from a session allowed to edit that file (recommended), or the owner
+  allows the edit and this group is run again.
+- The tests for 2.2 are written in `scripts/apprentice.test.mjs` and left uncommitted, so no commit is red. On the old
+  text, W8 and the two new tests fail and the other 11 pass. 2.3 waits: `npm test` and `team:check` were not run.
+
+- 2.2 and 2.3 done (lead, owner decision 15): `layers/delivery/.claude/skills/team-apprentice/SKILL.md` written with
+  `git apply` of the patch the Director read; it is the only file written under `.claude/` by this run. The installed
+  copy was not touched. After merging main: `npm test` 463 tests, 461 pass, 0 fail, 2 skipped; `team:check` passed;
+  `openspec validate --strict` valid. The skill is +7 / -1 and 91 lines, as design decision 1 has it.
+
+## Engineer: review of group 2 (round 1)
+
+- No blocker or high finding. Items 15, 25 and 26 are in the skill in the proposal's words, placed as design decision 8
+  and the `apprentice` delta say; the tests pin them. `scripts/apprentice.test.mjs` rerun: 14 of 14 pass (full suite
+  not rerun). Behaviour of a model on this text is unverified.
+- Leak pass (diff and commit messages against `origin/main`): no names, emails, pasted messages, private project
+  details, secrets or home paths found.
+- Low: "Next step (owner decision 15...)" near the top is done and now stale.
+
+Knowledge: none, this review compared shipped wording with its approval and learned nothing new about the product.
+
 ## Lead notes
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved
@@ -221,8 +260,33 @@ Knowledge: none, the review checked shipped wording against its approval and tur
   merged. After the merge and `add-apprentice`'s archive (#60): rebase, compare the `apprentice` delta with the archived
   spec, build group 2, then the archive (Q26, knowledge capture, usage, trials log). Security not needed: no production
   code. Knowledge items from reports so far: none.
+- Lead (2027-01-01), **ESCALATED, Q27:** group 1 (#61), `add-apprentice` (#60) and `amend-line-cap` (#59) are merged;
+  the branch is fast-forwarded to main. Group 2 waits on one edit the harness refuses: a file under a `.claude/` folder,
+  protected in don't-ask mode ([knowledge](../../../docs/knowledge/headless-claude-lead.md)), here the product source.
+  The lead did not write it through the shell. The edit is a patch, checked with `git apply --check`, kept uncommitted
+  at `.director/status/keep-what-lasts-group2.patch` in the main checkout. Options: (a) recommended: the owner or
+  Director applies it from the change's worktree and relaunches; (b) they say the lead may apply it through the shell;
+  (c) they relaunch in a mode that allows the edit. The tests in `scripts/apprentice.test.mjs` stay uncommitted till
+  then.
+- Lead (2027-01-01), for the Director: group 1's builder, also in don't-ask mode, wrote
+  `layers/delivery/.claude/skills/team-lead/SKILL.md` with a script through the shell, as the session's records show.
+  That is the route not taken here; the merged text was reviewed, how it was written was not recorded.
+- Knowledge to promote: none, the protected-path behaviour this run met is already on the headless lead page.
 
-Usage: missing: the dollar figure is written when the session ends (cost to add).
+Usage: missing: this session's dollar figure is written when it ends (cost to add).
+
+- Session `862fc53f-d614-46cf-b04e-5c299a48ab8a` (to the group 1 checkpoint): $5.64 recorded (its cost-state, through
+  `team-usage`), filling the earlier "cost to add".
+- Session `36d091c9-06b2-4380-9761-f2634114cd36` (this run, part way): $0.94 recorded (cost-state). Sonnet tokens in / out / cache read
+  / cache write, main session 36 / 13,213 / 1,285,050 / 92,905; engineer (group 2, 0.9 min) 20 / 8,188 / 459,826 / 73,459.
+- Session `5fdea1ff-2bcb-4a5e-8e45-983877f97574` (group 2 to its checkpoint), part way: cost missing. Sonnet, same
+  order: main session 24 / 6,998 / 609,764 / 52,650; engineer review 12 / 3,644 / 148,183 / 43,630 (0.4 min); second
+  leak reader 6 / 1,728 / 54,995 / 35,837 (0.2 min).
+- Lead (2027-01-01), **checkpoint before merge:** group 2's pull request is open for the Director to read; it is not
+  merged. Main (with `add-director-sessions` group 1) is merged into the branch and the checks rerun. Two leak passes
+  on the diff and commit messages: no personal or private information. The second reader noted that these notes say
+  the shell can write where the edit tool is refused; the lines are kept, as the record of what was done and allowed.
+  Security not needed: no production code.
 
 - Session `862fc53f-d614-46cf-b04e-5c299a48ab8a`, to the checkpoint, tokens in / out / cache read / cache write:
   Sonnet 238 / 114,245 / 6,425,662 / 927,364 (main session and agents); Opus 16 / 25,167 / 452,167 / 129,433 (the
@@ -259,5 +323,10 @@ Each line is a short paraphrase.
   test, the vision wording, `Knowledge: none, why` on every session, apprentice items applied, roadmap row R52 first on
   the ready list, all items, the "Keeping it small" group), then archiving the two finished changes, building this one,
   and the Director change after it.
+- 2027-01-01 (15), answer to Q27: the Director put its three options and recommended (b), scoped: the two leads may
+  write product source files under `layers/` through the shell for this change and `add-director-sessions`, since the
+  permission mode refuses edits to any path under a `.claude/` folder and that catches the product's own source; the text
+  still stops at a checkpoint for the Director to read before any merge. Allowed, adding that security and other red tape
+  should be eased to get these changes in.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1

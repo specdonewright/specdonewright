@@ -18,9 +18,9 @@ planted copy. Copy approved text whole from the proposal.
 
 Starts only after `add-apprentice` is archived. If that happens before group 1 is ready, both groups share one branch and pull request.
 
-- [ ] 2.1 Rebase, then compare each MODIFIED `apprentice` requirement in this change's delta with the archived one; report any late edit to the Architect before building.
-- [ ] 2.2 `team-apprentice` skill, items 15, 25, 26, at no more than 91 lines (stop and flag if it does not fit), with `ap`: U4 moves from 85 to 91 with the reason in a comment; W8 keeps its title, requires the new sentence and the old one gone; new tests for item 25 inside "Start or pick up" and item 26 as step 3 of "When the work ends" (after step 2, covers no record, says none and why, the Architect edits on yes or hold).
-- [ ] 2.3 Commit, run `npm test` and `npm run team:check`, and report `git diff --numstat` against design decision 1.
+- [x] 2.1 Rebase, then compare each MODIFIED `apprentice` requirement in this change's delta with the archived one; report any late edit to the Architect before building.
+- [x] 2.2 `team-apprentice` skill, items 15, 25, 26, at no more than 91 lines (stop and flag if it does not fit), with `ap`: U4 moves from 85 to 91 with the reason in a comment; W8 keeps its title, requires the new sentence and the old one gone; new tests for item 25 inside "Start or pick up" and item 26 as step 3 of "When the work ends" (after step 2, covers no record, says none and why, the Architect edits on yes or hold).
+- [x] 2.3 Commit, run `npm test` and `npm run team:check`, and report `git diff --numstat` against design decision 1.
 
 ## 3. Archive pull request [agent: team-architect]
 
