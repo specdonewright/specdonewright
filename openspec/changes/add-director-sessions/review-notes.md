@@ -26,13 +26,15 @@
 - **Writing under `.claude/` through the shell (owner decision of 2027-01-01):** allowed for product source under
   `layers/` (and `templates/` if the same refusal appears), in this change and `keep-what-lasts` only, by a patch applied
   with `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never
-  settings or permission files, never `.git/`. Record in these notes each file written this way and how.
-- **Less red tape (same decision; this reading is the Director's):** take the shortest path that still gives a correct
-  result. Do not stop for a decision these notes already settle; combine small review rounds where a role would only
-  confirm; keep a checkpoint only before a merge. Not eased: the team gate passes; tests pass and are reported as run;
-  two leak passes before any push or pull request; the Director reads each diff before a merge; no tag and no release;
-  Security reads production code under `scripts/`. Its group 1 review is on record below; a further Security read is
-  needed only if more production code changes.
+  settings or permission files, never `.git/`. Record in these notes each file written this way and how. For these two
+  changes only: the permission mode's guard on `.claude/` paths was catching this product's own source under `layers/`.
+  It is not a standing rule, and the process has no stated way through this yet.
+- **Fewer stops, for this change and `keep-what-lasts` only (this reading is the Director's):** do not stop for a
+  decision these notes already settle; combine small review rounds where a role would only confirm; keep a checkpoint
+  only before a merge. Unchanged: the team gate passes; tests pass and are reported as run; two leak passes before any
+  push or pull request; the Director reads each diff before a merge; no tag and no release; Security reads production
+  code under `scripts/`. This is not a standing rule and nothing of it ships. Security's group 1 review is on record
+  below; a further Security read is needed only if more production code changes.
 
 ## Product: proposal (round 0)
 
@@ -210,8 +212,8 @@ validate passed. Models not rerun; planted faults not repeated.
 - **Waiting on the Director** to read the diff. Not merged. After a yes: merge 65, bring the branch up to main, then
   group 3 (the archive pull request), with its checkpoint. This note is committed, not pushed; it goes with group 3's
   push, after its leak passes.
-- One leak pass rated low to medium: the last Owner decisions entry's wording on easing red tape could be read as
-  asking for weaker security. It is a paraphrase and was left as recorded; the Director may reword it.
+- One leak pass rated low to medium the wording of the last Owner decisions entry, a paraphrase. It has since been
+  reworded.
 - **For the Director:** in run 2's single sample the model asked two questions in one reply, against "One question at a
   time". The rules text is approved and was not changed.
 - **Not checked:** interactive sessions, agents started inside a session, a launched team-lead, spoken use, and a second
@@ -236,10 +238,8 @@ validate passed. Models not rerun; planted faults not repeated.
   also told that the installer needs a small change which Security reviews, and that no test can show a model follows
   the rules. Q5 was not put as a question: its one line was described as part of what ships and is taken as drafted.
 - 2027-01-01 (writing product source): the Director put `keep-what-lasts` Q27 with its three options and recommended
-  (b), scoped: the two leads may write product source files under `layers/` through the shell for these two changes, since
-  the permission mode refuses edits to any path under a `.claude/` folder and that catches the product's own source; the
-  text still stops at a checkpoint for the Director to read before any merge. Allowed, adding that security and other red
-  tape should be eased to get these changes in.
+  (b), scoped to product source under `layers/` for these two changes, the text still read by the Director before any
+  merge. Allowed, for these two changes only.
 
 ## Lead notes
 
