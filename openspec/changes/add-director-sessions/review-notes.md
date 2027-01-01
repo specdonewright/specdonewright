@@ -205,6 +205,13 @@ validate passed. Models not rerun; planted faults not repeated.
   blocker; its two highs (T2, T3) are closed, and the lead read that fix's diff. `team:gate` passed against
   `origin/main`; `npm test` on the fixed commit: 494 tests, 492 passed, 0 failed, 2 skipped. No production code under
   `scripts/` changed (tests only), so Security's group 1 read stands.
+- Group 2 is in [pull request 65](https://github.com/specdonewright/specdonewright/pull/65); CI `checks` passed at
+  `bee131f`. Two fresh leak passes before the push found nothing blocking.
+- **Waiting on the Director** to read the diff. Not merged. After a yes: merge 65, bring the branch up to main, then
+  group 3 (the archive pull request), with its checkpoint. This note is committed, not pushed; it goes with group 3's
+  push, after its leak passes.
+- One leak pass rated low to medium: the last Owner decisions entry's wording on easing red tape could be read as
+  asking for weaker security. It is a paraphrase and was left as recorded; the Director may reword it.
 - **For the Director:** in run 2's single sample the model asked two questions in one reply, against "One question at a
   time". The rules text is approved and was not changed.
 - **Not checked:** interactive sessions, agents started inside a session, a launched team-lead, spoken use, and a second
