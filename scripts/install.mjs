@@ -257,7 +257,8 @@ function addScripts(target, wanted) {
 
 // ---- the blocks in AGENTS.md and CLAUDE.md ----
 // A layer's top-level blocks/ folder holds block sources: each file is written as a marked block into the project's root
-// file of the same name, never copied as a file. Everything outside the markers is kept byte for byte.
+// file of the same name, never copied as a file. Sources of the same name are joined, in layer order, into that one
+// block. Everything outside the markers is kept byte for byte.
 
 const BLOCK_NAME = /^[\w.-]+\.md$/;
 const BEGIN = '<!-- specdonewright:begin (written by the specdonewright install; upgrades replace it, edit the profile instead) -->';
@@ -381,8 +382,7 @@ export function run(argv) {
       if (path.startsWith('blocks/')) {
         const name = path.slice('blocks/'.length);
         if (!BLOCK_NAME.test(name)) throw new Stop(`Bad block source name in the ${layer} layer: ${path}\nNothing was copied.`);
-        if (blocks.has(name)) throw new Stop(`Two layers both provide ${path}.`);
-        blocks.set(name, normaliseBlock(source.read(layer, path)));
+        blocks.set(name, (blocks.get(name) ?? '') + normaliseBlock(source.read(layer, path)));
         continue;
       }
       if (files.has(path)) throw new Stop(`Two layers both provide ${path}.`);
