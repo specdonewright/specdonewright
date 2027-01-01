@@ -1195,11 +1195,20 @@ test('An OpenSpec older than the range is still told how to upgrade', () => {
 // ---- the director layer (director-launch) ----
 
 const DIRECTOR_FILES = ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md'];
+// Two layers supply CLAUDE.md: the install joins the two sources into one block. Fixture text, not the shipped text.
+const DELIVERY_LINE = '@AGENTS.md\n';
+const DIRECTOR_LINE = '@.claude/team/fixture-rules.md\n';
+const JOINED = `${DELIVERY_LINE}${DIRECTOR_LINE}`;
+const DELIVERY_BLOCK = 'layers/delivery/blocks/CLAUDE.md';
+const DIRECTOR_BLOCK = 'layers/director/blocks/CLAUDE.md';
 const directorClone = () => {
   const clone = makeClone();
   commitChange(clone, {
     'layers/director/.claude/team/director.mjs': '// director v1\n',
     'layers/director/.claude/skills/team-director/SKILL.md': 'director skill v1\n',
+    // The extra final newlines show that no blank line ends up between the two texts.
+    [DELIVERY_BLOCK]: `${DELIVERY_LINE}\n\n`,
+    [DIRECTOR_BLOCK]: DIRECTOR_LINE,
   });
   return clone;
 };
@@ -1236,6 +1245,7 @@ test('Director with planning and delivery: both files, layer listed, check passe
 
 test('A plain planning,delivery install writes the same file list with the director layer in the clone', () => {
   const plain = makeClone();
+  commitChange(plain, { [DELIVERY_BLOCK]: DELIVERY_LINE });
   const withLayer = directorClone();
   const a = makeProject();
   const b = makeProject();
@@ -1274,4 +1284,158 @@ test('Reinstalls leave .director/ alone; one without director removes both files
   assert.deepEqual(keep(), before);
   assert.deepEqual(manifestOf(project).layers, ['planning', 'delivery']);
   assert.equal(check(project).status, 0);
+});
+
+// ---- one block from two layers (add-director-sessions) ----
+
+test('Joined block: one pair of markers, both texts in layer order, no blank line, one manifest hash, check passes', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  const r = withDirector(clone, project);
+  assert.equal(r.status, 0, r.out);
+  assert.equal(read(project, 'CLAUDE.md'), framed(JOINED));
+  assert.deepEqual(manifestOf(project).blocks, { 'CLAUDE.md': innerHash(JOINED) });
+  const c = check(project);
+  assert.equal(c.status, 0, c.out);
+});
+
+test('Joined block: the order is the layer order however --layers is typed', () => {
+  const clone = directorClone();
+  for (const layers of ['director,delivery,planning', 'delivery,director,planning']) {
+    const project = makeProject();
+    const r = withDirector(clone, project, layers);
+    assert.equal(r.status, 0, r.out);
+    assert.equal(read(project, 'CLAUDE.md'), framed(JOINED), layers);
+  }
+});
+
+test('A block supplied by one layer is that text alone', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  assert.equal(withDirector(clone, project, 'planning,delivery').status, 0);
+  assert.equal(read(project, 'CLAUDE.md'), framed(DELIVERY_LINE));
+  assert.deepEqual(manifestOf(project).blocks, { 'CLAUDE.md': innerHash(DELIVERY_LINE) });
+});
+
+test('Joined block: a second install reports unchanged', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  assert.equal(withDirector(clone, project).status, 0);
+  const r = withDirector(clone, project);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /CLAUDE\.md: unchanged/);
+  assert.equal(read(project, 'CLAUDE.md'), framed(JOINED));
+});
+
+// v0.2.0 has the director layer with no block source of its own; v0.3.0 adds that source and a director file.
+const OLDER = 'v0.2.0';
+const NEWER = 'v0.3.0';
+const ADDED_FILE = '.claude/team/fixture-rules.md';
+function twoVersionClone() {
+  const clone = makeClone();
+  commitChange(clone, {
+    'layers/director/.claude/team/director.mjs': '// director v1\n',
+    'layers/director/.claude/skills/team-director/SKILL.md': 'director skill v1\n',
+    [DELIVERY_BLOCK]: DELIVERY_LINE,
+  }, { version: '0.2.0' });
+  commitChange(clone, { [DIRECTOR_BLOCK]: DIRECTOR_LINE, [`layers/director/${ADDED_FILE}`]: 'rules\n' }, { version: '0.3.0' });
+  return clone;
+}
+const threeAt = (clone, project, ref) =>
+  install(clone, project, '--layers', 'planning,delivery,director', '--ref', ref);
+
+test('Joined block: an upgrade from one source to two reports updated', () => {
+  const clone = twoVersionClone();
+  const project = makeProject();
+  assert.equal(threeAt(clone, project, OLDER).status, 0);
+  assert.equal(read(project, 'CLAUDE.md'), framed(DELIVERY_LINE));
+  const r = threeAt(clone, project, NEWER);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /CLAUDE\.md: updated/);
+  assert.equal(read(project, 'CLAUDE.md'), framed(JOINED));
+  assert.equal(manifestOf(project).blocks['CLAUDE.md'], innerHash(JOINED));
+});
+
+test('An older tag with the new script: the one-source block, and the director file it lacks is removed', () => {
+  const clone = twoVersionClone();
+  const project = makeProject();
+  assert.equal(threeAt(clone, project, NEWER).status, 0);
+  assert.ok(existsSync(join(project, ADDED_FILE)));
+  const r = threeAt(clone, project, OLDER);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /CLAUDE\.md: updated/);
+  assert.equal(read(project, 'CLAUDE.md'), framed(DELIVERY_LINE));
+  assert.ok(!existsSync(join(project, ADDED_FILE)));
+  assert.equal(check(project).status, 0);
+});
+
+test('Joined block: dropping director reports updated, keeps the delivery text and the text outside byte for byte', () => {
+  const clone = directorClone();
+  const outside = 'mine\r\nmore\n';
+  const project = makeProject({ extraFiles: { 'CLAUDE.md': outside } });
+  assert.equal(withDirector(clone, project).status, 0);
+  write(project, 'CLAUDE.md', `${read(project, 'CLAUDE.md')}\nbelow, no end of line`);
+  const before = read(project, 'CLAUDE.md');
+  const [head, tail] = before.split(framed(JOINED, '\r\n'));
+  assert.ok(head.startsWith(outside), before);
+  const r = withDirector(clone, project, 'planning,delivery');
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /CLAUDE\.md: updated/);
+  assert.equal(read(project, 'CLAUDE.md'), `${head}${framed(DELIVERY_LINE, '\r\n')}${tail}`);
+  assert.equal(check(project).status, 0);
+});
+
+test('Joined block: a planning-only reinstall reports removed', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  assert.equal(withDirector(clone, project).status, 0);
+  const r = withDirector(clone, project, 'planning');
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /CLAUDE\.md: removed/);
+  assert.equal(read(project, 'CLAUDE.md'), '');
+  assert.ok(!('blocks' in manifestOf(project)));
+});
+
+test('Joined block: a hand-edited line from either source fails the check and stops the install; --force replaces it', () => {
+  const clone = directorClone();
+  for (const line of [DELIVERY_LINE, DIRECTOR_LINE]) {
+    const project = makeProject();
+    assert.equal(withDirector(clone, project).status, 0);
+    write(project, 'CLAUDE.md', read(project, 'CLAUDE.md').replace(line, 'my edit\n'));
+    const c = check(project);
+    assert.notEqual(c.status, 0, line);
+    assert.match(c.out, /edited:\s+CLAUDE\.md \(specdonewright block\)/);
+    const before = snapshot(project);
+    const refused = withDirector(clone, project);
+    assert.notEqual(refused.status, 0, line);
+    assert.match(refused.out, /CLAUDE\.md \(specdonewright block\)/);
+    assert.deepEqual(snapshot(project), before);
+    const forced = install(clone, project, '--layers', 'planning,delivery,director', '--ref', 'HEAD', '--force');
+    assert.equal(forced.status, 0, forced.out);
+    assert.equal(read(project, 'CLAUDE.md'), framed(JOINED));
+  }
+});
+
+test('Joined block: a CRLF checkout is not an edit', () => {
+  const clone = directorClone();
+  const project = makeProject();
+  assert.equal(withDirector(clone, project).status, 0);
+  write(project, 'CLAUDE.md', toCrlf(read(project, 'CLAUDE.md')));
+  const c = check(project);
+  assert.equal(c.status, 0, c.out);
+  const r = withDirector(clone, project);
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /CLAUDE\.md: unchanged/);
+  assert.equal(read(project, 'CLAUDE.md'), framed(JOINED, '\r\n'));
+});
+
+test('Two layers with the same file path are still refused, nothing written', () => {
+  const clone = directorClone();
+  commitChange(clone, { 'layers/director/.claude/team/delivery.md': 'director copy\n' });
+  const project = makeProject();
+  const before = snapshot(project);
+  const r = withDirector(clone, project);
+  assert.notEqual(r.status, 0, r.out);
+  assert.match(r.out, /Two layers both provide \.claude\/team\/delivery\.md/);
+  assert.deepEqual(snapshot(project), before);
 });
