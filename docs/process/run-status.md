@@ -5,9 +5,10 @@ ran; this file carries what a new session needs.
 
 ## Where things stand
 
-- The team is installed here from `v0.1.7`, the latest release, with the `planning`, `delivery` and `director` layers
-  ([profile](team-profile.md)). Restart Claude Code in this folder to load it. The owner queue's after-reinstall checks
-  can now be run.
+- The team is installed here from `v0.1.7`, with the `planning`, `delivery` and `director` layers
+  ([profile](team-profile.md)). Restart Claude Code in this folder to load it. The latest release is `v0.1.8`
+  ([changelog](../../CHANGELOG.md)): the owner queue's `add-apprentice` trial needs a reinstall from it; the other
+  after-reinstall checks there can be run now.
 - **Next:** the roadmap's [Ready list](../../ROADMAP.md#ready-list), first row first. Run `git pull --ff-only` first.
   Start in a fresh session: `/model sonnet`, then `/team-lead` ("start <row>"). Rate its complexity from the drafted
   proposal (profile). Or launch a change from `/team-director`; the first launch here in `manual`, after the branch

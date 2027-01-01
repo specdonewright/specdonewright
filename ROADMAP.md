@@ -49,7 +49,7 @@ Order within a milestone is as approved. State: `next`, `later`, `blocked by <ID
 | R44 | Provisional answers and calibration: a lead goes on with a provisional answer carrying a confidence and whether it can be undone; the record of kept or overturned answers raises the bar one kind of question at a time | S9 | team | `blocked by R43` |
 | R45 | Cost across changes: usage per change kept beside the retro scores and the budget, outliers flagged with what drove them, and a fall in cost with rising rework shown as a warning | S9 | team | `next` |
 | **Unscheduled (outside the milestones)** | | | | |
-| R49 | A slim apprentice for software changes: a human-guided session that shadows the owner doing a task, asks questions they may answer or pass, and records what, how, why and how to prove it with the change. It never starts another agent on its own; it asks, or holds it for later | S8 | team | `next` |
+| R49 | A slim apprentice for software changes: a human-guided session that shadows the owner doing a task, asks questions they may answer or pass, and records what, how, why and how to prove it with the change. It never starts another agent on its own; it asks, or holds it for later ([notes](openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md)) | S8 | team | `done` |
 | R48 | Director hardening: leads told the allow-list up front, path-scoped writes, the limit that a launched lead cannot write `.claude/` or `.git/`, and the stall, spend-cap, SIGTERM-at-archive and `manual` states checked | S9 | team | `later` |
 | R36 | Copilot users run the roles: a translated copy of the agents under `.github/agents` (Copilot tool names and models) from the same source as `.claude/agents`, and a check that Copilot's coding agent and CLI load the `AGENTS.md` block | S1, S4 | team | `next` |
 | R37 | The gate fits a project whose Markdown is source and a release that edits code: a profile-set list of source Markdown paths the gate treats as code, a release that may edit comments, and this repository's CI running the gate (production code: Security reviews it) | S1, S5 | team | `later` |
@@ -79,13 +79,12 @@ A holding place for ideas with no place yet; each line links to a doc under `doc
 
 ## Ready list
 
-1. R49 (team): a slim apprentice for software changes.
-2. R43 (team): the Director's owner queue and briefing.
-3. R33 (M4 release, owner).
-4. R36 (team): Copilot users run the roles.
-5. R45 (team): cost across changes.
-6. R31 (team): an early look at a new screen.
-7. R12 (team drafts, owner approves): define the research track.
+1. R43 (team): the Director's owner queue and briefing.
+2. R33 (M4 release, owner).
+3. R36 (team): Copilot users run the roles.
+4. R45 (team): cost across changes.
+5. R31 (team): an early look at a new screen.
+6. R12 (team drafts, owner approves): define the research track.
 
 ## Open for the owner
 

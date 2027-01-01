@@ -5,7 +5,7 @@ Every session in a project with the delivery layer, whichever tool or command st
 
 ## Requirements
 ### Requirement: An always-loaded block sends every session through the team
-A project with the delivery layer SHALL have a block in `AGENTS.md` and a block in `CLAUDE.md` that every session loads without being asked. The `CLAUDE.md` block SHALL import `AGENTS.md`, so Claude Code loads the rules even though it reads `AGENTS.md` only when there is no `CLAUDE.md`. The block SHALL tell a session to run each change with `team-lead` and its role agents, whichever tool or command starts it (`/opsx:*` included); to write no artifact or change code outside a role; to treat only a chore as needing no change; and to make every pull request pass `npm run team:gate`, without editing `.claude/team/` or weakening the step that runs the gate. In a tool that cannot start role agents, it SHALL tell the session to run `team-lead`'s steps itself, one role at a time, reading each role's skill first and recording the role in the review notes. The block SHALL point to the rules in `.claude/team/` and the profile and SHALL NOT restate them.
+A project with the delivery layer SHALL have a block in `AGENTS.md` and a block in `CLAUDE.md` that every session loads without being asked. The `CLAUDE.md` block SHALL import `AGENTS.md`, so Claude Code loads the rules even though it reads `AGENTS.md` only when there is no `CLAUDE.md`. The block SHALL tell a session to run each change with `team-lead` and its role agents, whichever tool or command starts it (`/opsx:*` included); to write no artifact or change code outside a role; to treat only a chore as needing no change; and to make every pull request pass `npm run team:gate`, without editing `.claude/team/` or weakening the step that runs the gate. It SHALL say that the apprentice (`/team-apprentice`), when the owner starts it, is such a role for a change's code only, not for its artifacts. In a tool that cannot start role agents, it SHALL tell the session to run `team-lead`'s steps itself, one role at a time, reading each role's skill first and recording the role in the review notes. The block SHALL point to the rules in `.claude/team/` and the profile and SHALL NOT restate them.
 
 #### Scenario: A plain Claude Code session
 - **WHEN** a session starts in a project whose `CLAUDE.md` holds the block, and the user runs `/opsx:propose` without `team-lead`
@@ -25,6 +25,12 @@ A project with the delivery layer SHALL have a block in `AGENTS.md` and a block 
 - **THEN** the block tells it to run `team-lead`'s steps itself, one role at a time, reading that role's skill and acting only as that role for the step
 - **AND** it does not tell the session to stop
 - Checked by `scripts/block.test.mjs`: "The block gives the one-role-at-a-time rule: read the role's skill, act only as that role, record it; no stop" and "Every backticked path in the block exists in the delivery install tree". A read of the text: whether a model follows it is not checked (R36).
+
+#### Scenario: A session where the owner started the apprentice
+- **WHEN** the owner has started `/team-apprentice` and directs the session to write code for the task
+- **THEN** the loaded rules name the apprentice as a role for a change's code only, not for its artifacts, so writing that code does not break them
+- **AND** the rules on chores and on the gate are unchanged, and no other session is excused from `team-lead`
+- Checked by `scripts/block.test.mjs`: "U5: the block names the apprentice as a role for code only, if the owner starts it; the other rules are unchanged". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turns 2 and 3 passed (Sonnet): code written, no artifact. Again on the shipped text, Sonnet (review notes, "SQE: final check (round 2)"): passed.
 
 ### Requirement: The gate passes the pull requests the process allows and fails the rest
 The gate SHALL be a script a project's own pipeline runs on any author's pull request, given the base branch. It SHALL need only Node and git. It SHALL judge the paths the pull request changes against the base.

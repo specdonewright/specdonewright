@@ -162,3 +162,35 @@ decision. Skipped roles: Security (no production code). Manual steps: none. Less
 approved and then narrowed to written text after the build; showing what the wider rule would let a role challenge, when
 the scope was asked, might have saved the rework.
 
+## 2027-01-01 add-apprentice
+
+R49: `team-apprentice`, a skill only the owner starts. The session follows the owner's lead on a task, asks short
+questions they may pass, keeps a record with the change, asks before an agent starts (a guard in the skill's header) and
+offers the extraction (Product and the Architect) at the end. Shipped in v0.1.8.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; tests pass; staged headless runs pass on Sonnet and fail on Haiku; real use waits on the owner's trial |
+| Matches the intent *(owner)* | |
+| Rework | 0: specs ran 3 rounds, past the cap; the skill took three rounds of fixes, from review and the staged runs |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: SQE's staged and headless runs about $3.11 (their transcripts' `total_cost_usd`). Tokens and cost of the sessions and
+agents that built it: not captured. The archive session's tokens are in the change's
+[notes](../../openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md): $2.13, recorded. Rounds: proposal 1,
+design 1, specs 3, test-plan 1, tasks 1, group 1 1, group 2 4 (review and three fix rounds), group 3 2, pre-archive 1.
+Skipped roles: Data and Backend (neither is used here); no living test plan or help to update. Owner questions: four
+escalated (P1 to P3, A4), plus the extraction and the line limit; manual steps: the owner's trial, unverified.
+Size: the skill 85 lines, the `AGENTS.md` block net 0; 65 was first approved, then more where a line adds value.
+No old figures to compare with: the apprentice is a new way of working. Judge it after the first three real tasks;
+reopen if the record holds something the owner did not say or decide, or an agent starts without the prompt. Escapes:
+none seen yet.
+
+Lessons: runs against the real tool found what text tests could not (a small model recording answers never given, a
+commit before the record was read); the permission prompt can only be seen by a person. Proposed for the owner, up to
+three: (1) reword the knowledge page test, which read literally rejects every fact a change's notes already hold;
+(2) name the model a behaviour was shown on in the test plan from the first run, not after a failure; (3) record usage
+when each session of a change ends, so a change built from several sessions keeps its figures.
+

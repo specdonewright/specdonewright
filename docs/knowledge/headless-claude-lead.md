@@ -16,7 +16,11 @@ recheck after an upgrade. Sources: the [review notes](../../openspec/changes/arc
 - Allow-list rules match each command of a chain, so `a && b` is refused if either part is unlisted: tell the lead one
   command per call. Agents the lead calls are bound by the same list.
 - A launched lead learns the allow-list only by being refused, and may read one refused command as "all Bash denied" or
-  not know an allowed equivalent (`git switch` for `git checkout`). Name the allowed commands in its prompt.
+  not know an allowed equivalent (`git switch` for `git checkout`). Name the allowed commands in its prompt. A session
+  may also call `npx --no-install openspec` rather than `npx openspec`, so allow both.
+- A folder Claude Code does not trust, such as a fresh scratch project, loads neither `CLAUDE.md` nor `AGENTS.md`
+  under `claude -p`; pass the rules in with `--append-system-prompt`. Seen on 2.1.358
+  ([`add-apprentice` notes](../../openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md)).
 - Under `dontAsk`, `Write` to anything under `.claude/` is refused even when `Write` is allowed, the folder is passed
   with `--add-dir` and a path-scoped rule is added. A file at `<root>/.director/` or inside the worktree is written.
 - `--disallowedTools` with `Bash(git push ...)` rules refuses `--force`, `-f`, `+main` and `--delete` in any argument
