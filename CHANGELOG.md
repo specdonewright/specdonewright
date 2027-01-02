@@ -9,9 +9,17 @@ The supported range is the `openspec` field in `package.json`.
   `.claude/team/director-session.md` and telling a session that talks with you, and is not acting as a lead or role, to
   follow it and to read it if it is not loaded. The `CLAUDE.md` import stays. A pointer asks a model to read the file;
   it does not load it.
-- **To get it,** reinstall with `planning,delivery,director`, then restart open sessions. From an older clone, check out
-  the new tag first: an installer older than v0.1.9 stops, before writing anything, at
-  `Two layers both provide blocks/AGENTS.md.` Installs without the director layer get no new block line.
+- **Breaking: "park" is gone, and so is the next-session list.** What outlasts a Director session is kept in the roadmap:
+  an idea, an item marked next, or a note under the row it belongs to. The Director asks once when something outside the
+  goal comes up, holds the answer in the session record, and has the roadmap written at wrap-up in one pull request.
+  Lines parked before are sorted with you, once. A profile's parked-file setting now only names that old file.
+- **Ideas are gone through:** the roadmap review's order step now has you place, keep or drop each idea. This is in the
+  planning layer, so installs without the director layer get it too.
+- **Checked only this far:** in headless samples of the new session rules, both samples failed on the small model
+  (Haiku), and each passed once on a larger one (Sonnet). The wrap-up write-up has never been run end to end.
+- **To get it,** reinstall with the layers you have (`planning,delivery,director` for the session rules), then restart
+  open sessions. From an older clone, check out the new tag first: an installer older than v0.1.9 stops, before writing
+  anything, at `Two layers both provide blocks/AGENTS.md.` Installs without the director layer get no new block line.
 - **Profile change needed:** none.
 - **Supported OpenSpec:** `^1.3.0`.
 - **Not run under Copilot:** nothing here shows that it loads the block, follows the pointer or follows the rules, and

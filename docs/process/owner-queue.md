@@ -9,6 +9,10 @@ None waiting; open owner questions are in the [roadmap](../../ROADMAP.md#open-fo
 
 ## Manual steps waiting
 
+- one-home-for-ideas (R55) watch: in the first real Director session on a release that holds it, report whether the
+  question on something outside the goal offers all three choices (swap in, roadmap idea, next roadmap item) and whether a
+  left-over held item is finished before new work. Reword the rules only if either fails on the model in use
+  ([notes](../../openspec/changes/archive/2027-01-02-one-home-for-ideas/review-notes.md), Q24). Does not block anything.
 - add-apprentice (R49) trial (check M, "The owner's trial" in its `test-plan.md`): after the next reinstall, run one
   real task under `/team-apprentice` on Sonnet or better and report its seven checks, among them that the permission
   prompt appears and that allowing it starts the agent. Unverified until run; does not block the archive.

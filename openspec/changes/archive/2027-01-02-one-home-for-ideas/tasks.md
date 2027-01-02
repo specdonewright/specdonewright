@@ -60,14 +60,14 @@ After group 1, before the pull request. If the Engineer cannot run `claude`, the
 
 ## 3. Review, leak passes and merge [agent: team-sqe]
 
-- [ ] 3.1 Review the diff against `main` and both spec deltas, and read the sample results. Every scenario has its
+- [x] 3.1 Review the diff against `main` and both spec deltas, and read the sample results. Every scenario has its
   entry. Blockers go back to the Engineer.
-- [ ] 3.2 `npm test`, `npm run team:check`, `openspec validate one-home-for-ideas --strict` and `npm run team:gate`
+- [x] 3.2 `npm test`, `npm run team:check`, `openspec validate one-home-for-ideas --strict` and `npm run team:gate`
   pass.
-- [ ] 3.3 Before any push: two leak passes by two fresh readers (started by the lead), one after the other, over the
+- [x] 3.3 Before any push: two leak passes by two fresh readers (started by the lead), one after the other, over the
   whole diff from `main`, every commit and message on the branch, and the pull request text. The repository is public:
   no private names, personal details or quoted chat messages. A leak in an earlier commit goes to the lead before any
   push. Record both passes in `review-notes.md`. The same holds for the archive pull request.
-- [ ] 3.4 After 3.3, the lead pushes and opens the pull request. Read its diff before it merges, and the archive pull
+- [x] 3.4 After 3.3, the lead pushes and opens the pull request. Read its diff before it merges, and the archive pull
   request's diff before that merges; report "merge" or what to change. [manual: director]
-- [ ] 3.5 The lead merges once CI passes, no review blocker is open and 3.4 says merge. No tag or release.
+- [x] 3.5 The lead merges once CI passes, no review blocker is open and 3.4 says merge. No tag or release.

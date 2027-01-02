@@ -12,7 +12,7 @@ Builds on, and does not replace:
 - [R43](../../ROADMAP.md#items): the Director's owner queue and start-of-day briefing, which could feed the daily
   planning;
 - [R34](../../ROADMAP.md#items): the optional weekly planning meeting, and the meeting run it would use;
-- the [Director role](director-role.md#planning) idea: what is said in conversation goes to a planning inbox.
+- the [Director role](director-role.md#planning) idea: what is said in conversation is held and written to the roadmap at wrap-up.
 
 To settle:
 

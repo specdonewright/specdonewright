@@ -123,6 +123,10 @@ off. Only Claude Code follows the import. From the release after v0.1.9, one lin
 other tools to the file; that any tool follows the pointer is not proven. The rules are instructions to a model:
 nothing checks that a session followed them.
 
+Also from the release after v0.1.9, there is no parking and no next-session list: what outlasts a session goes in the
+roadmap, as an idea, an item marked next or a note under the row it belongs to. It is held in the session record and
+written at wrap-up, in one pull request. Lines parked before are sorted with you, once.
+
 ## Adding the delivery layer
 
 Run the same install again with both layers:

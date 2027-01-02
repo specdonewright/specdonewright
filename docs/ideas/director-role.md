@@ -48,17 +48,17 @@ roadmap; the Director does not edit the roadmap.
 
 ## Planning
 
-The owner will add direction in conversation with the Director. The Director writes what the owner says, as the planning
-lead's meeting run does, into a planning inbox: it decides nothing and changes no roadmap row. When the inbox holds
-enough, or a pattern or a finding needs placing, it launches a planning-lead session to run it through Product and the
-Architect, or tells the owner a planning session with them in the room is due. Roadmap, strategy and vision edits are
-the owner's to approve, never provisional.
+The owner will add direction in conversation with the Director. What is to outlast the session is held in the session
+record and written to the roadmap by Product at wrap-up; there is no separate inbox. When a pattern or a finding needs
+placing, the Director launches a planning-lead session to run it through Product and the Architect, or tells the owner a
+planning session with them in the room is due. Roadmap, strategy and vision edits are the owner's to approve, never
+provisional.
 
 ## Docs
 
 Roles keep updating their own docs in their own sessions, on their own branches; branches, CI and merges settle
 conflicts, as they do now. The Director edits only its own: the status roll-up, the owner queue and decision log, the
-planning inbox, the calibration and cost records, and its observations. It never edits a change's artifacts. What it
+calibration and cost records, and its observations. It never edits a change's artifacts. What it
 learns in conversation that a team needs goes to a knowledge page by "Capturing knowledge", so leads read it from the
 docs, not from the Director.
 
