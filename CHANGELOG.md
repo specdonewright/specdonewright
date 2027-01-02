@@ -3,6 +3,29 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
+## Unreleased
+
+- **Director session rules (R53):** the director layer adds `.claude/team/director-session.md`, imported by one new line
+  in the installed `CLAUDE.md` block. The session you talk to, typed or spoken, and not started as a lead or a role, is
+  to agree a goal and plan before work starts, read the knowledge pages and architecture the work touches, ask one
+  question about anything new, hand the work to leads and roles, and wrap up with a record the next session starts from.
+  The rules give no permission. Team-leads and role agents load the file too and are told to skip it. Only Claude Code
+  follows the import.
+- **To get it,** reinstall with `planning,delivery,director`, then restart Claude Code. From an older clone, check out
+  the new tag first: an older installer stops, before writing anything, at `Two layers both provide blocks/CLAUDE.md.`
+  Installs without the director layer get no new core file and no new block line.
+- **Profile change needed:** none. To change a default or turn the rules off, add a `## Director session` section to your
+  profile (new profiles get it as a comment; an existing profile is not rewritten). If you move the session record there,
+  have Git ignore the new path yourself.
+- **Not run as written** in earlier use: reading the pages before proposing or launching work; listing your lasting facts
+  at wrap-up; what a brief to a role holds; quoting you and labelling the Director's own reading; telling you before
+  something it has not read merges; one question at a time with a recommendation; short updates; and the rule on posting
+  outside the project.
+- **What was checked:** tests show the words are shipped. One headless sample each, on Haiku: the file loads, a greeting
+  gets a proposed plan and no work, and a session told it is a role skips the rules. In the greeting sample the model
+  asked two questions at once, against the rules. **Not checked:** interactive sessions, agents started inside a session,
+  spoken use, and that a model follows the rules beyond those samples.
+
 ## v0.1.8
 
 - **The apprentice (R49):** a new skill in the delivery layer, `team-apprentice`, for a task you do yourself with a

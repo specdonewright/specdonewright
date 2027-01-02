@@ -13,7 +13,7 @@ The team comes in two layers, and an optional third:
   They run a change from proposal to archive. It requires the planning layer. It also adds `team-apprentice`, for a
   task you lead yourself; see The apprentice below.
 - **director (optional):** the `team-director` skill and `director.mjs`, which starts a `team-lead` for a change with no
-  window and shows where each change stands. It requires delivery.
+  window and shows where each change stands, and session rules for the session you talk to. It requires delivery.
 
 Each layer is a folder under `layers/`, laid out at the paths it is installed to. The current version is in
 `package.json`, and `CHANGELOG.md` says what each version holds.
@@ -105,6 +105,14 @@ reinstall leaves alone. The launcher runs no shell, from fixed arguments and a f
 per launch, and ends a lead only by its recorded pid after checking it. Run `/team-director` to use it.
 A launch takes a mode: `default` (fixed list), `allow-all` (any command; owner's risk) or `manual` (a window; no cap).
 The deny list for forced and delete pushes is partial: protect the remote's branches before launching.
+
+From the next release the layer also adds `.claude/team/director-session.md`, rules for the session you talk to: agree
+one goal and a plan for the day, ask one question about anything new, hand the work over, and wrap up so that the next
+session has a start. One line in the installed `CLAUDE.md` block imports the file, so every session not started as a
+lead or a role follows it, with `/team-director` or without; leads and roles load it too and are told to skip it. To
+change a default, write it under `Director session` in your profile; `Director session: not used` there turns the rules
+off. Only Claude Code follows the import, so other tools get no session rules. The rules are instructions to a model:
+nothing checks that a session followed them.
 
 ## Adding the delivery layer
 

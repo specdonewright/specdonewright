@@ -18,9 +18,13 @@ recheck after an upgrade. Sources: the [review notes](../../openspec/changes/arc
 - A launched lead learns the allow-list only by being refused, and may read one refused command as "all Bash denied" or
   not know an allowed equivalent (`git switch` for `git checkout`). Name the allowed commands in its prompt. A session
   may also call `npx --no-install openspec` rather than `npx openspec`, so allow both.
-- A folder Claude Code does not trust, such as a fresh scratch project, loads neither `CLAUDE.md` nor `AGENTS.md`
-  under `claude -p`; pass the rules in with `--append-system-prompt`. Seen on 2.1.358
-  ([`add-apprentice` notes](../../openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md)).
+- A fresh scratch folder under `claude -p` has loaded neither `CLAUDE.md` nor `AGENTS.md`, and has also loaded them, both
+  on 2.1.358; why is not known. Check what a run loaded, or pass the rules in with `--append-system-prompt`
+  ([`add-apprentice` notes](../../openspec/changes/archive/2027-01-01-add-apprentice/review-notes.md),
+  [`add-director-sessions` notes](../../openspec/changes/archive/2027-01-01-add-director-sessions/review-notes.md)).
+- A file in `.claude/team/` that nothing imported was not loaded; with `@<its path>` in the `CLAUDE.md` block it was. A
+  core file meant for every session needs that import. Seen headless on Haiku; not in an interactive session or an agent
+  started inside one ([notes](../../openspec/changes/archive/2027-01-01-add-director-sessions/review-notes.md), "Q14 checked").
 - Under `dontAsk`, `Write` to anything under `.claude/` is refused even when `Write` is allowed, the folder is passed
   with `--add-dir` and a path-scoped rule is added. A file at `<root>/.director/` or inside the worktree is written.
 - `--disallowedTools` with `Bash(git push ...)` rules refuses `--force`, `-f`, `+main` and `--delete` in any argument

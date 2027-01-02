@@ -223,6 +223,38 @@ validate passed. Models not rerun; planted faults not repeated.
 - Agent tokens from completion notices (full record at archive): Engineer group 2 (Sonnet) 118k; SQE review 63k;
   Engineer fix 49k.
 
+## Architect: pre-archive review and group 3 (round 1)
+
+- No blocker or high. Nothing needs code; no task added. Tasks 3.1 to 3.3, 3.5 and 3.6 done; 3.4 waits in part for the
+  archive. No test was run in this step.
+- Docs edited: README (director layer), ROADMAP (R53), CHANGELOG ("Unreleased"), the `director-layer` Purpose, the
+  headless lead knowledge page. Vision, principles, the profile and the ideas docs need nothing from this change.
+- A12 **assumed**: R53 is `done`, not yet released, like the R52 row in pull request 66, so it is not on the Ready list,
+  though task 3.2 and the proposal's row say `next` and list it. No order changes. The Ready list has six items.
+- A11: the R52 row is not on this branch. R53 is the last M5 row; R52 arrives under "Unscheduled" with pull request 66.
+  No line in a project doc says R52 is released on its own.
+- Lines against design decision 8 (`git diff --numstat`): rules file +60, block source +1, template +4, `install.mjs`
+  +3 -3. Core 61 net, as accepted; no file is more than 10 over design.
+- Gap, deferred, not needed now: no run shows an interactive session loading the rules. The release notes say so; an
+  owner-queue check after the next reinstall would cover it (proposed, not added: pull request 66 edits that file).
+- Merging with pull request 66: both add `## Unreleased` to CHANGELOG (keep one heading, both sets of bullets). After
+  it, the profile's knowledge row for the headless page should also name what a session loads.
+- At archive: the ROADMAP row and the knowledge page already link `archive/2027-01-01-add-director-sessions/`; repoint
+  them if the folder gets another date. Give the `director-session` spec its Purpose.
+
+## Knowledge to promote
+
+Candidates and what became of them (3.5). The installed README's test, read literally, drops anything a change's notes
+hold, which every item here comes from; judged as the existing pages do, as a short line linked to those notes.
+
+- Admitted, `docs/knowledge/headless-claude-lead.md`: a file in `.claude/team/` reaches a session by an import in the
+  `CLAUDE.md` block (A10; "Q14 checked" and run 1). A role adding a core file would likely build it wrong without this.
+- Admitted, same page, by correcting a line: fresh folders have both loaded and not loaded `CLAUDE.md` on 2.1.358 (run 1
+  against the `add-apprentice` runs). The old line said more than its sources now support.
+- Dropped: the two questions in run 2 (one sample, already in the notes, the spec and CHANGELOG); the block join (the
+  spec and code hold it); the shell write (already with `keep-what-lasts` Q27); `openspec archive` leaving a new spec's
+  Purpose to be written (OpenSpec's behaviour, not this product's).
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
