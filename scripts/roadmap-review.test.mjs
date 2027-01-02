@@ -39,6 +39,7 @@ function checkPlanning(text) {
     'Give the number of pages and the lines in each and in the architecture doc',
     'propose what to merge, shorten, move out or drop',
     'A split since the last review is flagged',
+    'Each idea: place, keep or drop, for the owner to decide',
     'writing one-line proposals with a reason to the notes file',
   ]) if (!flatSection.includes(phrase)) bad.push(`review lacks "${phrase}"`);
   if (!flat(text).includes('Product and the Architect propose; the human orders')) bad.push('lacks "the human orders"');
@@ -73,7 +74,7 @@ function checkPlanning(text) {
 }
 
 const checkSkill = (text) => (text.includes('Roadmap review') ? [] : ['skill does not name "Roadmap review"']);
-const checkScope = (text) => (flat(text).includes('Write only to the notes file, and, when asked, to the vision, roadmap and first knowledge page.')
+const checkScope = (text) => (flat(text).includes('Write only to the notes file, and, when asked, to the vision, roadmap, idea docs and first knowledge page.')
   ? [] : ['Product may not write the first knowledge page']);
 
 // One checker over the lead skill text: a numbered step names the meeting run and says it calls no agents.
@@ -185,6 +186,7 @@ const planted = [
   ['the lines in each', 'review lacks'],
   ['merge, shorten, move out or drop', 'review lacks'],
   ['A split since the last review is flagged', 'review lacks'],
+  ['Each idea: place, keep or drop, for the owner to decide', 'review lacks'],
   ['one-line proposals with a reason', 'review lacks'],
   ['the human orders', 'the human orders'],
   ['for the owner to order and approve', 'owner to order'],
