@@ -100,6 +100,7 @@ Read only; no test or tool was run.
 | Q29 | Architect | test-plan | For SQE: the test plan still says A, 11 and "limit of 10 unchanged", and its "an 11th delivery line" no longer fails anything | assumed | SQE revises to the breakages in task 1.6. |
 | Q30 | SQE | tasks | Round 2 check of both deltas: every scenario has a task except `any-session-rules` "A block past the soft limit", checked by reading the notes. No blocker; closes Q29 | assumed | The record it asks for exists ("Block line review"), so no build task is needed; the task group's reviewer reads it and that the delivery source is unchanged (test plan). |
 | Q31 | SQE | tasks | Task 1.6's last breakage expects 1.4's "no longer names the file" to fail, but task 1.4 does not ask for that assertion, and its block equality passes that breakage | assumed | Engineer follows the test plan: 1.4 also asserts `AGENTS.md` does not contain `director-session.md`. |
+| Q32 | Architect | specs | `openspec/specs/specdonewright-core/spec.md`, "Two layers supply one block", still quotes the renamed test ("... AGENTS.md is as with delivery"), and no delta covers it | assumed | At archive, with Q16, that quoted name becomes "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line". Name only; the requirement does not change. Owner: lead. |
 
 ## Block line review
 
@@ -164,6 +165,37 @@ Knowledge: none from opening these notes; what was found is about this change, a
 Knowledge (Architect, specs review and tasks): none, nothing found beyond what the spec and design hold.
 Knowledge (Engineer, groups 1 and 2): none, the tests and specs hold what was found.
 Knowledge (Engineer, code review): none, what was checked is recorded above.
+Knowledge (Architect, pre-archive review): none, the knowledge pages stay true and the specs hold the rest.
+
+## Pre-archive review
+
+Architect, round 1, 2027-01-02, on `6a9ada1`. **No blocker, nothing escalated, no code task, no doc edit needed.**
+
+- Read against the doc map: README (install commands, director layer, Copilot), `AGENTS.md`, the changelog's
+  Unreleased entry and the roadmap's Items hold true. Vision, principles and the two knowledge pages: nothing this
+  change makes untrue. The README's "GitHub Copilot" wording stays with R36 (Q9).
+- Lines: design says +1 in skills and core; `git diff --numstat 8c706f4 HEAD` shows
+  `layers/director/blocks/AGENTS.md` 1/0 and nothing under `.claude/`. Within principle 9.
+- One gap for the archive: a living spec no delta covers quotes the old test name (Q32).
+- Roadmap edits, for the lead:
+  1. Add the row for this change (Q6), state `done`: the director session rules are pointed to from the `AGENTS.md`
+     block and the README shows the three-layer command; not released, not run under Copilot. Serves S1, S9; owner
+     team. Keep the four idea lines.
+  2. R51 says "the 10-line always-loaded block": now a soft limit of 10, up to 12 after a recorded review (Q7).
+     Wording only; the item and the order stay.
+- Next-up list: six entries, all `next`, so three ready items hold.
+
+## Final check
+
+Architect, round 1, 2027-01-02, on the archive edits. **No blocker, nothing escalated, no new question.**
+
+- The three specs the change touched have Purposes that are still true; the test names they quote in the changed blocks
+  exist in `scripts/*.test.mjs` (names searched, tests not run).
+- R54, R51, the idea links, the install commands, "Adding the director layer", `AGENTS.md`, the changelog's Unreleased
+  entry and the new trials entry: no contradiction found. The README's "GitHub Copilot" wording stays with R36 (Q9).
+- Fixed, whitespace only: in `any-session-rules`, a new blank line at the end (`git diff --check`) and the lost blank
+  line after the Purpose.
+- Knowledge (Architect, final check): none, nothing found beyond what the specs hold.
 
 ## Lead notes
 
@@ -206,6 +238,27 @@ Knowledge (Engineer, code review): none, what was checked is recorded above.
   - Architect, specs review and tasks (sonnet): 20 / 6066 / 261521 / 41684
   - SQE, test plan (sonnet): 10 / 4646 / 92457 / 30163
 
+- Archive, 2027-01-02 (session `04c26210-b0b1-4054-ab7d-0b936901482d`). Main (`a34c764`) merged into the branch, no
+  conflict. Phase flow step 8 has no SQE call: there is no living test plan, no help doc, and the test plan marks
+  nothing to promote.
+- Costs filled (`team-usage`, each session's cost-state): `d476c501` **$1.72**, `c608f7cd` **$2.64**, together $4.36.
+  The second session went on past the figures below: its final main-session tokens are 52 / 16892 / 2270485 / 101203.
+
+- Links repointed after `openspec archive`: in `design.md`, `../../../docs/knowledge/headless-claude-lead.md` to
+  `../../../../docs/knowledge/headless-claude-lead.md`. None left unresolved.
+- Lead fixes after the archive: the `director-layer` Purpose (Q16) and the old test name in `specdonewright-core` (Q32).
+  Roadmap: the R54 row (Q6), and R51's wording now says the block's limit is soft (pre-archive review).
+
+- Usage, archive session up to the leak passes (`04c26210-b0b1-4054-ab7d-0b936901482d`; tokens from the session
+  records; cost missing, to add). In / out / cache read / cache write, all sonnet:
+  - main: 34 / 9570 / 1075415 / 72777
+  - Architect, pre-archive review: 12 / 7252 / 172528 / 62286
+  - Architect, final check: 16 / 6625 / 298204 / 49533
+- Retro, drafted from the records; the owner decides up to three changes. Rounds: proposal 2, specs 2, tasks 2, code 1.
+  What slowed it: the block's line cap was held only by a test, so the limit question (Q7) stopped the run once and
+  planning was revised. Proposed change: none; R51 already covers naming each cap's reason. Lines added to core skills:
+  none. Not checked by anyone: that any tool follows the pointer.
+
 ## Owner decisions
 
 - 2027-01-02: the installed `AGENTS.md` block is to point to the session rules file, so the Director rules reach tools
@@ -222,5 +275,5 @@ Knowledge (Engineer, code review): none, what was checked is recorded above.
   or pull request; a checkpoint before each merge, where the Director reads each diff; no tag, no release.
 - 2027-01-02 (Q6): add a roadmap row for this change at archive, as the lead recommended.
 
-Usage: recorded (tokens; dollar cost missing)
+Usage: recorded (tokens; cost of the two build sessions recorded, the archive session's to add)
 Rounds: proposal 2 · design 0 · specs 2 · test-plan 0 · tasks 2

@@ -21,7 +21,7 @@ text with no code change, so upgrade, drop, edited-block and hash handling are t
   for what a file does).
 
 **2. The `CLAUDE.md` import stays.** An import loads the file; a pointer asks a model to read it. A file under
-`.claude/team/` that nothing imported was seen not to load ([headless lead page](../../../docs/knowledge/headless-claude-lead.md)),
+`.claude/team/` that nothing imported was seen not to load ([headless lead page](../../../../docs/knowledge/headless-claude-lead.md)),
 so dropping the import would weaken Claude Code. The cost is one extra line there, and "read it if not loaded" is meant
 to avoid a second read.
 - Rejected: an `@` import inside `AGENTS.md` replacing both. It is untried in Claude Code through two files, unknown in

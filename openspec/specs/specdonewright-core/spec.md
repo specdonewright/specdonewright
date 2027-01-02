@@ -202,7 +202,7 @@ When more than one chosen layer supplies text for the block in `AGENTS.md` or `C
 #### Scenario: Two layers supply one block
 - **WHEN** the project installs layers of which two supply the `CLAUDE.md` block
 - **THEN** the file has one pair of markers with both texts in layer order, and the team check passes
-- Checked by `scripts/install.test.mjs`: "Joined block: one pair of markers, both texts in layer order, no blank line, one manifest hash, check passes" and "Joined block: the order is the layer order however --layers is typed"; `scripts/installed-tree.test.mjs`: "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md is as with delivery".
+- Checked by `scripts/install.test.mjs`: "Joined block: one pair of markers, both texts in layer order, no blank line, one manifest hash, check passes" and "Joined block: the order is the layer order however --layers is typed"; `scripts/installed-tree.test.mjs`: "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line".
 
 #### Scenario: Installing again
 - **WHEN** the same version and layers are installed again
