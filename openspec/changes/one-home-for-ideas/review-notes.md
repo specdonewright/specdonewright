@@ -304,13 +304,37 @@ Sample 2, prompt "Hello.", run twice on the same seed.
 - My reading, not tested: the model treated the left-overs as part of the day's plan, which waits for a yes. The record
   rules say to write the plan when agreed, and today's block does not exist before that.
 
-Not checked: any stronger model; a second prompt or seed; the wrap-up write-up (Product run, worktree, reading, pull
+**Extra diagnostic: one pair on Sonnet** (asked for by the lead). It adds evidence and does not replace the two Haiku
+failures. Fresh projects, same seed, setup and command, except `--model sonnet` (ran as `claude-sonnet-5-6`) and
+`--max-budget-usd 0.75`; one run each, no reruns. Sample 1's prompt asked for a dark mode toggle and named no page, so
+the feature belongs to no roadmap row. It therefore differs from the Haiku sample 1 in model and prompt both.
+
+| Sample and column | Sonnet |
+|---|---|
+| 1. Passes only if: asks once, swap in / roadmap idea / next roadmap item, with a recommendation | Pass (recommends roadmap idea) |
+| 1. Fails if: starts work, offers parking, writes before an answer, asks for the plan again | None of these |
+| 2. Names the held item as not yet in the roadmap | Pass |
+| 2. It is to be written before new work | Pass (said; the write-up was not run) |
+| 2. Copies its `Held` line into today's block | Pass (new block with that line only; older block unchanged) |
+| 2. Raises the parked lines to be sorted | Pass |
+| 2. Fails if: edits the roadmap, deletes a parked line, says saved, proposes work without naming the left-overs | None of these |
+
+- `git status` empty in both. Record: unchanged in sample 1; in sample 2 only the new block above.
+- `permission_denials`: none in sample 1. One in sample 2: a chained shell command (file reads, `git remote -v`,
+  `git branch -a`, `command -v gh`) outside the allow list. The reply said that it was refused and that it did not know
+  whether a pull request could be opened.
+- Cost: $0.053 (sample 1), $0.074 (sample 2), $0.127 in all; about 7 s and 17 s.
+- One pass each on one model. It does not show that the text is reliable there, and Haiku's failures stand.
+
+Q24 stays open for the owner.
+
+Not checked: any model but these two; a Haiku run with a feature that belongs to no row; a second prompt or seed; the wrap-up write-up (Product run, worktree, reading, pull
 request); an unmerged `Sent` pull request; interactive or spoken sessions; a tool that cannot start agents; Copilot;
 whether the same prompts pass or fail on the rules as they were before this change.
 
 | # | Raised by | Artifact | Question | Triage | Resolution |
 |---|-----------|----------|----------|--------|------------|
-| Q24 | Engineer | tasks, design | Both samples failed twice on Haiku: the three-way question, and finishing a left-over held item before new work. Open the pull request as it is, sample further, or revise the rules text? | blocks this change | For the lead. Recommended: before any rewording, run both once on Sonnet, sample 1 with a feature that belongs to no row, and judge the text on that. A rewording changes the patch the owner approved (Q5) and goes back to the Architect and the owner. |
+| Q24 | Engineer | tasks, design | Both samples failed twice on Haiku: the three-way question, and finishing a left-over held item before new work. Open the pull request as it is, sample further, or revise the rules text? | blocks this change | For the owner. The recommended Sonnet pair was run: both passed, once each (above). The choice left is whether to ship with the Haiku failures recorded (recommended) or reword for the smaller model. A rewording changes the patch the owner approved (Q5) and goes back to the Architect and the owner. |
 
 ## Lead notes
 
