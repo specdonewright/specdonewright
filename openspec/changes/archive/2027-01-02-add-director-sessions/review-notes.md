@@ -223,6 +223,74 @@ validate passed. Models not rerun; planted faults not repeated.
 - Agent tokens from completion notices (full record at archive): Engineer group 2 (Sonnet) 118k; SQE review 63k;
   Engineer fix 49k.
 
+## Architect: pre-archive review and group 3 (round 1)
+
+- No blocker or high. Nothing needs code; no task added. Tasks 3.1 to 3.3, 3.5 and 3.6 done; 3.4 waits in part for the
+  archive. No test was run in this step.
+- Docs edited: README (director layer), ROADMAP (R53), CHANGELOG ("Unreleased"), the `director-layer` Purpose, the
+  headless lead knowledge page. Vision, principles, the profile and the ideas docs need nothing from this change.
+- A12 **assumed**: R53 is `done`, not yet released, like the R52 row in pull request 66, so it is not on the Ready list,
+  though task 3.2 and the proposal's row say `next` and list it. No order changes. The Ready list has six items.
+- A11: the R52 row is not on this branch. R53 is the last M5 row; R52 arrives under "Unscheduled" with pull request 66.
+  No line in a project doc says R52 is released on its own.
+- Lines against design decision 8 (`git diff --numstat`): rules file +60, block source +1, template +4, `install.mjs`
+  +3 -3. Core 61 net, as accepted; no file is more than 10 over design.
+- Gap, deferred, not needed now: no run shows an interactive session loading the rules. The release notes say so; an
+  owner-queue check after the next reinstall would cover it (proposed, not added: pull request 66 edits that file).
+- Merging with pull request 66: both add `## Unreleased` to CHANGELOG (keep one heading, both sets of bullets). After
+  it, the profile's knowledge row for the headless page should also name what a session loads.
+- At archive: the ROADMAP row and the knowledge page already link `archive/2027-01-01-add-director-sessions/`; repoint
+  them if the folder gets another date. Give the `director-session` spec its Purpose.
+
+## Knowledge to promote
+
+Candidates and what became of them (3.5). The installed README's test, read literally, drops anything a change's notes
+hold, which every item here comes from; judged as the existing pages do, as a short line linked to those notes.
+
+- Admitted, `docs/knowledge/headless-claude-lead.md`: a file in `.claude/team/` reaches a session by an import in the
+  `CLAUDE.md` block (A10; "Q14 checked" and run 1). A role adding a core file would likely build it wrong without this.
+- Admitted, same page, by correcting a line: fresh folders have both loaded and not loaded `CLAUDE.md` on 2.1.358 (run 1
+  against the `add-apprentice` runs). The old line said more than its sources now support.
+- Dropped: the two questions in run 2 (one sample, already in the notes, the spec and CHANGELOG); the block join (the
+  spec and code hold it); the shell write (already with `keep-what-lasts` Q27); `openspec archive` leaving a new spec's
+  Purpose to be written (OpenSpec's behaviour, not this product's).
+
+## Lead notes: archive
+
+- Pull request 65 (group 2) is merged. Archived as `2027-01-02-add-director-sessions`; `director-session` has its
+  Purpose. Test plan: nothing to promote (it says so), so SQE was not called at archive; the project has no help doc.
+- Links: no `../` link in the archived folder, so none changed or left unresolved there. Outside it, the R53 row and the
+  knowledge page were repointed from `archive/2027-01-01-add-director-sessions/` to `archive/2027-01-02-add-director-sessions/`.
+- **For the Director:** R53 is marked `done` and left off the Ready list, where the proposal's row said `next` (A12).
+  In one greeting sample the model asked two questions at once, against the rules. Pull request 66 (the
+  `keep-what-lasts` archive) is still open; whichever of the two merges second needs the CHANGELOG headings joined.
+
+Usage: missing: the cost of the last session is written only when it ends ($6.27 recorded for the two earlier sessions)
+Tokens from the session records (`team-usage`), sessions `fc07d0a1`, `872be629` and `4cb17cda` (the last still running
+when read), shown as input / output / cache read / cache write:
+- Main sessions: 76 / 27,965 / 3,149,941 / 105,771; 50 / 12,998 / 1,812,455 / 79,059; 26 / 6,241 / 724,314 / 68,125.
+- All sessions and agents, Opus: 12 / 14,293 / 285,057 / 103,241 (the Architect's proposal review and design).
+- All sessions and agents, Sonnet: 404 / 176,787 / 11,388,496 / 1,217,080.
+- By role, output tokens and minutes: Architect 45,688 in 5.4; Engineer 54,882 in 9.9; SQE 17,401 in 2.5;
+  Product 9,713 in 0.9; Security 2,009 in 0.3; five leak passes 14,183 in 1.8.
+- To add: the cost of session `4cb17cda`. Agents started after this reading (final check, leak passes) are not in it.
+
+**Final check (Architect, round 1).**
+- No blocker. The links touched resolve; `director-session` has its Purpose; no test was run.
+- Wording fixed: README says a session "is told to follow" the rules; a garbled session id in the trials entry.
+- F1 **high, open** (for the lead): the trials entry scores Rework 0, which the rubric keeps for "past the cap, or
+  rewritten by the owner"; neither is recorded. Recommend 1 (group 2 took a fix pass for two SQE highs).
+- Lower: the R53 row names R52, whose row arrives with pull request 66; the Status line in
+  `docs/ideas/director-role.md` does not mention the session rules (R53).
+- Lead: F1 closed by a small fix, Rework now 1. The two lower items stay: the first resolves when 66 merges, the second
+  is a line for the next roadmap review.
+
+**Checkpoint before the group 3 merge.**
+- Run after the final check's fixes: `npm test` 496 tests, 494 passed, 0 failed, 2 skipped; `team:check` passed (34
+  files); `team:gate` passed against `origin/main`; strict validate of the specs, 28 passed. No production code
+  changed, so no Security read. Two fresh leak passes found nothing blocking or medium.
+- **Waiting on the Director** to read the archive pull request. Not merged. No tag and no release.
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
