@@ -5,8 +5,10 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 - **Planning is done** (proposal, design, specs, test plan, tasks; all reviews without blockers). Q5 and Q6 are
   answered (2027-01-02, Owner decisions), which settles task 0.1.
-- **Now:** build (apply the patch, tests), review, open the pull request, stop at the checkpoint; then the archive with
-  its own checkpoint.
+- **Now (waiting for the owner):** build and review are done (groups 1 and 2; SQE review without blockers in `layers/`
+  or `scripts/`). At the checkpoint: the Director reads the pull request, and the owner answers **Q24** (ship with the
+  Haiku sample failures recorded, which the Engineer and the lead recommend, or reword the rules, which goes back to the
+  Architect and the owner). Merge only after "merge" and CI; then the archive with its own checkpoint.
 - **Before building:** bring the branch up to main (`cc47120`) and rerun `git apply --check`. Since the branch was cut,
   main took `cover-other-tools`, build and archive (the director layer's `AGENTS.md` block source with one pointer line,
   the soft block limit, README, row R54, an `Unreleased` changelog section, a trials entry), and four roadmap ideas under
@@ -336,6 +338,20 @@ whether the same prompts pass or fail on the rules as they were before this chan
 |---|-----------|----------|----------|--------|------------|
 | Q24 | Engineer | tasks, design | Both samples failed twice on Haiku: the three-way question, and finishing a left-over held item before new work. Open the pull request as it is, sample further, or revise the rules text? | blocks this change | For the owner. The recommended Sonnet pair was run: both passed, once each (above). The choice left is whether to ship with the Haiku failures recorded (recommended) or reword for the smaller model. A rewording changes the patch the owner approved (Q5) and goes back to the Architect and the owner. |
 
+## SQE, review round 1 (tasks 3.1 and 3.2)
+
+- **Verdict:** no blockers in the diff (`layers/`, `scripts/`). Q24 (the Haiku failures) stays open with the owner; this
+  verdict does not close it.
+- 3.1: every scenario in both deltas has its entry or check, as in the test plan. The rules text matches the specs, as
+  read. `layers/` holds no rule that still offers parking or a next-session list. The two absent phrases the Engineer
+  could not reach are among the lines the diff removes. The samples were read in these notes, not rerun.
+- 3.2, run here: `npm test` 512 tests, 510 pass, 0 fail, 2 skipped; `director-session.test.mjs` alone 45 of 45;
+  `npm run team:check` passed; `openspec validate one-home-for-ideas --strict` valid; `npm run team:gate -- origin/main`
+  passed, groups 0, 1, 2 (without the base ref it cannot judge).
+- The text tests show that the rules ship, not that a model follows them. Unverified: what the test plan lists under
+  "Not checked"; on Haiku, the two samples failed.
+- Group 3's boxes are left unticked, as the round 1 tasks entry says.
+
 ## Lead notes
 
 - Build (session `3507e5b7-72b2-4d19-8513-877765c47a96`): branch rebased onto main (`cc47120`); `git apply --check`
@@ -393,4 +409,4 @@ whether the same prompts pass or fail on the rules as they were before this chan
 - 2027-01-02 (Q6): add the roadmap row at archive, under Unscheduled, with the next free number, worded to match Q1.
 
 Usage: recorded (tokens; dollar figure missing), figures under Lead notes
-Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 1
+Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 1 · code 1
