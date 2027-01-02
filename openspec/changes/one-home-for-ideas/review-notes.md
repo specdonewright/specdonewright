@@ -167,6 +167,25 @@ Proposal rewritten to Q1 and Q2. How each "To work through" point was handled:
 
 Nothing new needs the owner. Q5 and Q6 remain open with them.
 
+### Architect, design (round 0)
+
+- **Q5: ESCALATED, blocks build.** The exact patch is in `design.md`. Rules file +27 −12, 75 lines against 60;
+  `planning.md` +2 −1; Product's skill +1 −1; the change is +16 net against principle 9's 10. `git apply --check` passes
+  on this base. The owner is asked for: the text; 75 lines for this file; +16 net; and who applies it. Recommend yes to
+  the whole, applied by the Engineer in an attended session with the owner approving the edit, or by the owner with the
+  one command in the design. Holding to 60, or to +10, would drop decided behaviour.
+- Q3, Q11: settled in D1. The Director makes the worktree, commit and pull request; Product writes the text there.
+- Q17: settled in D2 and D3. A few words in an open row, or a doc the row links; `Held` and `Sent` lines in the record.
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q18 | Architect | design, specs | The proposal notes a follow-up under an existing row or open change. What if the row is `done`, or the open change has no row? | assumed | A `done` row is not reread and another change's notes are on its lead's branch, so it becomes an idea or a next item that names the work (D2). Specs say so. |
+| Q19 | Architect | design, specs | Is an item "saved" once its pull request is open, or once merged? | assumed | Not until merged. The record says `Sent` when it opens, and an unmerged one is raised at the next new day; an old parked line is deleted only after the merge (D3). |
+
+## Knowledge to promote
+
+none: the design settles wording and hand-offs, which the specs and the rules file will hold.
+
 ## Lead notes
 
 - Complexity: **complex** (how roles hand off, and open questions), so the Architect runs on Opus for the proposal
