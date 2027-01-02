@@ -276,12 +276,29 @@ test('Director: the real layer installs its three files with planning and delive
   assert.deepEqual(staleSkillNames(project), []);
 });
 
-test('Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md is as with delivery', () => {
+const POINTER = '- Talking with the owner, not acting as a lead or role: follow `.claude/team/director-session.md`; read it if not loaded.';
+
+test('Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line', () => {
   const project = installReal('planning,delivery,director');
   const block = blockOf(project, 'CLAUDE.md');
   assert.equal(block, '@AGENTS.md\n@.claude/team/director-session.md\n');
   for (const line of block.trim().split('\n')) assert.ok(existsSync(join(project, line.slice(1))), line);
-  assert.equal(blockOf(project, 'AGENTS.md'), blockOf(installReal('planning,delivery'), 'AGENTS.md'));
+  const agents = blockOf(project, 'AGENTS.md');
+  assert.equal(agents, `${blockOf(installReal('planning,delivery'), 'AGENTS.md')}${POINTER}\n`);
+  assert.ok(existsSync(join(project, POINTER.match(/`([^`]+)`/)[1])), 'the file the pointer names is missing');
+  // The installed block's ceiling: the rule is beside BLOCK_CEILING in scripts/block.test.mjs.
+  const lines = agents.replace(/\n$/, '').split('\n').length;
+  assert.ok(lines <= 12, `installed AGENTS.md block is ${lines} lines`);
+});
+
+test('Director: dropping the layer from a real install leaves both blocks as a plain install\'s', () => {
+  const project = installReal('planning,delivery,director');
+  installReal('planning,delivery', project);
+  const plain = installReal('planning,delivery');
+  for (const name of ['AGENTS.md', 'CLAUDE.md']) assert.equal(blockOf(project, name), blockOf(plain, name), name);
+  assert.ok(!readFileSync(join(project, 'AGENTS.md'), 'utf8').includes('director-session.md'), 'AGENTS.md still names the file');
+  const r = check(project);
+  assert.equal(r.status, 0, r.out);
 });
 
 test('Director: every relative link and every file a skill or README says to read resolves with all three layers', () => {
@@ -293,4 +310,5 @@ test('Director: a plain planning,delivery install of the real layers has no dire
   for (const p of DIRECTOR_FILES) assert.ok(!existsSync(join(project, p)), p);
   assert.ok(!existsSync(join(project, '.claude/skills/team-director')));
   assert.equal(blockOf(project, 'CLAUDE.md'), '@AGENTS.md\n');
+  assert.ok(!readFileSync(join(project, 'AGENTS.md'), 'utf8').includes('director-session.md'), 'AGENTS.md names the file');
 });
