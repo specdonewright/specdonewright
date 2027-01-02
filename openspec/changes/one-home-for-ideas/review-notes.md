@@ -3,12 +3,23 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 ## Next, for the lead
 
-- **Planning is done** (proposal, design, specs, test plan, tasks; all reviews without blockers). **Waiting for the
-  owner:** Q5 (yes or no to the patch in `design.md`, the 75-line rules file, +16 net lines, and who applies it) and Q6
-  (roadmap row R54 under Unscheduled). Task 0.1 holds both.
-- **After the yes:** task group 1. The patch is applied by the owner or in an attended session, never unattended. Rebase
-  onto `origin/main` first and rerun `git apply --check`. Group 3's boxes stay unticked in the change's pull request and
-  are ticked in the archive pull request.
+- **Planning is done** (proposal, design, specs, test plan, tasks; all reviews without blockers). Q5 and Q6 are
+  answered (2027-01-02, Owner decisions), which settles task 0.1.
+- **Now:** build (apply the patch, tests), review, open the pull request, stop at the checkpoint; then the archive with
+  its own checkpoint.
+- **Before building:** bring the branch up to main (`cc47120`) and rerun `git apply --check`. Since the branch was cut,
+  main took `cover-other-tools`, build and archive (the director layer's `AGENTS.md` block source with one pointer line,
+  the soft block limit, README, row R54, an `Unreleased` changelog section, a trials entry), and four roadmap ideas under
+  `docs/ideas/`. This change's changelog bullets go under the existing `Unreleased` heading.
+- **Applying the patch (Q5):** the lead applies it through the shell, for this change only. Only the three product
+  source files it names under `layers/`, by `git apply` of the approved patch:
+  `layers/director/.claude/team/director-session.md`, `layers/planning/.claude/team/planning.md` and
+  `layers/planning/.claude/skills/team-product/SKILL.md`. Never the installed copy under the repository's top-level
+  `.claude/`, never settings or permission files, never `.git/`. Record here each file written this way. If the built
+  text must differ from the approved patch by more than a typo, stop and escalate with the difference.
+- **Unchanged:** the gate and tests pass and are reported as run; no claim that a model follows the rules beyond what a
+  real sample shows, and none about Copilot.
+- Group 3's boxes stay unticked in the change's pull request and are ticked in the archive pull request.
 - **Worked through in the revision, kept for reference:**
   - "Marked next" under the planning rules, where a roadmap has a Ready or Next list and an order the owner approves: the
     owner agreeing "next session" in a Director session is that approval; say so.
@@ -22,8 +33,8 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 - **Order (owner):** this change comes after `cover-other-tools`. Planning may overlap; build and merge come after it,
   rebased onto main.
 - **Show the owner the simplest option first.**
-- **`.claude/` edit (Q5):** prepare the exact patch and escalate for the owner's decision before build. The shell write
-  recorded for two earlier changes does not carry over to this one.
+- **`.claude/` edit (Q5):** answered; see "Applying the patch" above. It is not a standing rule: a stated way is to be
+  settled under the idea `docs/ideas/unattended-claude-source.md` on main.
 - **Checkpoint before every merge:** the Director reads each diff first.
 - **This repository is public:** two leak passes by fresh readers before any push or pull request, recorded here.
 - **No tag and no release.** Security reads any production code under `scripts/`.
@@ -95,8 +106,8 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 | Q2 | Product | proposal | The exact question the Director asks, and when: at park time, at wrap-up, or both? It must route an idea to the roadmap, not to parked or next session. | blocks this change | **ANSWERED** (owner, 2027-01-02). (a) Asked once, when something outside the goal comes up, with a recommendation; the proposed wording accepted except its ending, which the owner set. The question: "That is outside today's goal. Swap it in, save it as a roadmap idea or add as next roadmap item?" (b) The roadmap is written at wrap-up, once, not mid-session: room to think the items through rather than editing it in the middle of changes. This replaces the brief's "right then". Accepted with it, the Director's condition: from the owner's answer each item is held in the session record; the Director does not say it is saved until it is written there; a session that ends without a wrap-up leaves the items in the record, and the next session finishes the job first. |
 | Q3 | Product | proposal, design | The hand-off to Product: what is passed, what is written, and how the roadmap edit reaches main (a parked line is left uncommitted; the roadmap is a shared doc under branch rules). What do a spoken session and a tool without agents do? Which parts of the new behaviour (such as starting an agent for Product) cannot work in a tool that cannot start agents, and what does it do instead? | blocks this change | Proposed (proposal, What Changes): Product writes at once; one pull request at wrap-up; without agents the item waits in the record. Closes with the owner's yes to the proposal. Design: branch and worktree, and whether Product's skill already allows writing the idea doc. |
 | Q4 | Product | proposal, specs | How are existing parked lines, in the default or a profile's own file, brought over? | assumed | A one-time pass with the owner at the next session; a line is removed only once saved elsewhere or dropped by the owner; a profile's named file is read (D4, D5). Stated in the proposal. |
-| Q5 | Product | design, tasks | The edit under `.claude/`: who writes it, and what is the line count against the 60-line test and principle 9? | blocks this change | Open; blocks build, not the proposal. Exact patch and count first, then ESCALATED to the owner (D6). |
-| Q6 | Product | proposal | No roadmap row covers this change. Proposed edit, under M5 after R53: "R54: what outlasts a Director session is kept where it is read again: ideas in the roadmap, agreed work in the next session's record" (S9, S8; team; `next`). Why: a new item is the owner's to approve. | defer to roadmap | **ESCALATED.** Recommend adding it, under **Unscheduled** as R52 was, not under M5 (replaces the place in the question): a milestone's exit test must cover every row, and M5's observes neither this nor R53. Other option: M5 with an exit-test line added. Owner: Product. Ready list order unchanged; R43 (first on it) includes a start-of-day briefing, which should build on this change's session-start reading. |
+| Q5 | Product | design, tasks | The edit under `.claude/`: who writes it, and what is the line count against the 60-line test and principle 9? | blocks this change | **ANSWERED** (owner, 2027-01-02): approved as a whole: the patch text in `design.md`; the rules file at 75 lines (its test's limit moves to 75, with the reason beside the test); +16 net lines for this change; the lead applies the patch through the shell, for this change only (scope under "Next, for the lead"). |
+| Q6 | Product | proposal | No roadmap row covers this change. Proposed edit, under M5 after R53: "R54: what outlasts a Director session is kept where it is read again: ideas in the roadmap, agreed work in the next session's record" (S9, S8; team; `next`). Why: a new item is the owner's to approve. | defer to roadmap | **ANSWERED** (owner, 2027-01-02): yes, add the row at archive, under Unscheduled, with the next free number (R54 went to `cover-other-tools`), worded to match Q1: "what outlasts a Director session is kept in the roadmap, as an idea or an item marked next; there is no parked file and no next-session list". Earlier text: Recommend adding it, under **Unscheduled** as R52 was, not under M5 (replaces the place in the question): a milestone's exit test must cover every row, and M5's observes neither this nor R53. Other option: M5 with an exit-test line added. Owner: Product. Ready list order unchanged; R43 (first on it) includes a start-of-day briefing, which should build on this change's session-start reading. |
 | Q7 | Product | proposal, specs | An idea moves from a local file into the shared roadmap, which can be public. | assumed | The owner reads the exact added text before it is committed (Q14), once for the day's ideas. |
 | Q8 | Product | proposal, specs | Ideas are "no place yet": what about a small fix, or something that belongs to an existing row? | assumed | A small fix with no row is an idea; one that plainly belongs to existing work is said to the owner, who decides. |
 | Q9 | Architect | proposal | "Read again by: the roadmap review" is not true today. That review (`planning.md`) goes through strategy, milestones and items, and says an idea is "not an item"; no step asks about ideas. The meeting run touches an idea only if the room raises it ("never place or drop an idea unasked"). So parked lines would move to a better place that still nothing goes through, which is the gap the owner asked to close. | blocks this change | Author to fix. Recommend one clause in the review's Order step: "each idea: place, keep or drop, for the owner to decide". It edits the planning layer, so Impact ("no change to the planning rules") changes too. Cheaper but weaker: the Director, which reads the roadmap when it opens a new day, says how many ideas wait. If neither, the proposal must say nothing goes through Ideas. |
@@ -289,6 +300,9 @@ none: the design settles wording and hand-offs, which the specs and the rules fi
   file; the record keeps only the wrap-up's "First" step.
 - 2027-01-02 (Q2): one question, ending "roadmap idea or add as next roadmap item"; the roadmap is written once, at
   wrap-up, each item held in the session record until then.
+- 2027-01-02 (Q5): approved as a whole: the patch in `design.md`, the 75-line rules file, +16 net lines for this change,
+  and the lead applying the patch through the shell, for this change only.
+- 2027-01-02 (Q6): add the roadmap row at archive, under Unscheduled, with the next free number, worded to match Q1.
 
 Usage: recorded (tokens; dollar figure missing), figures under Lead notes
 Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 1
