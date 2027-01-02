@@ -1,15 +1,21 @@
-Both groups may go in one pull request from `change/cover-other-tools`. Build waits for the owner's answer to Q7; the
-tasks assume option A. No `install.mjs` or other production code changes, and nothing under `.claude/` or `layers/*/.claude/`:
+Both groups may go in one pull request from `change/cover-other-tools`. The owner's answer to Q7 sets the block's
+ceiling at 12 (design, Decision 3). No `install.mjs` or other production code changes, and nothing under `.claude/` or `layers/*/.claude/`:
 if one turns out to be needed, stop. How and why: [design](design.md).
 
 ## 1. Pointer line and its tests [agent: team-engineer]
 
 - [ ] 1.1 Add `layers/director/blocks/AGENTS.md`: exactly the one line of design Decision 4
-- [ ] 1.2 In `scripts/installed-tree.test.mjs`, rename to "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line"; assert the block equals the `planning,delivery` block plus exactly that line, the backticked path exists, and the block is at most 11 lines
+- [ ] 1.2 In `scripts/installed-tree.test.mjs`, rename to "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line"; assert the block equals the `planning,delivery` block plus exactly that line, the backticked path exists, and the block is at most 12 lines (comment: the rule is beside `BLOCK_CEILING` in `scripts/block.test.mjs`)
 - [ ] 1.3 In "Director: a plain planning,delivery install of the real layers has no director file and a one-line block", also assert `AGENTS.md` does not contain `director-session.md`
 - [ ] 1.4 Add "Director: dropping the layer from a real install leaves both blocks as a plain install's": install all three layers, reinstall `planning,delivery` in the same project; both blocks equal a plain install's and the team check passes
-- [ ] 1.5 Commit the source and tests before running them (`installReal` installs `--ref HEAD`); leave the delivery limit of 10 in `scripts/block.test.mjs` as it is
-- [ ] 1.6 Show the new assertions can fail, each on a temporary commit that is then removed: a second line in the director source; the source removed; an 11th delivery line; the pointer line also in the delivery source (test plan). Record what failed in the review notes
+- [ ] 1.5 In `scripts/block.test.mjs`, add `BLOCK_CEILING = 12` with the comment of design Decision 3 and use it in both size assertions on the delivery source. Commit the source and tests before running them (`installReal` installs `--ref HEAD`)
+- [ ] 1.6 Show the size and pointer assertions, each on a temporary commit that is then removed; record what failed and passed in the review notes:
+  - a second line in the director source: 1.2's equality fails
+  - the director source removed: 1.2 fails
+  - one line added to the delivery source (installed block 12): no size assertion fails
+  - two lines added (delivery 12, installed 13): 1.2's ceiling fails; the size assertions in `scripts/block.test.mjs` pass
+  - three lines added (delivery 13): both size assertions in `scripts/block.test.mjs` fail
+  - the pointer line also in the delivery source: 1.3 and 1.4's "no longer names the file" fail
 - [ ] 1.7 `npm test`, `npm run team:check` and `openspec validate cover-other-tools --strict` pass
 
 ## 2. Docs [agent: team-engineer]

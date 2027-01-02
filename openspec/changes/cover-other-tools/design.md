@@ -3,8 +3,8 @@
 Why and what: [the proposal](proposal.md). `scripts/install.mjs` already joins the block sources of each installed layer
 by file name, in layer order, into one marked block with one manifest hash. Only `CLAUDE.md` has a director source today.
 
-**This design assumes Q7 is answered A** (11 lines with the director layer). The owner has not answered; nothing is built
-until then. Decision 3 says what changes under B.
+The owner answered Q7 (review notes): the installed block's limit is soft at 10 lines, up to 12 after a recorded review,
+and beyond that the owner is asked. The `any-session-rules` delta states it; Decision 3 says how it is tested.
 
 ## Goals / Non-Goals
 
@@ -27,11 +27,24 @@ to avoid a second read.
 - Rejected: an `@` import inside `AGENTS.md` replacing both. It is untried in Claude Code through two files, unknown in
   Copilot, and would put a proven path at risk to save one line.
 
-**3. Option A's limit and test.** The delivery source keeps its limit of 10. The installed three-layer block is limited
-to 11 and must equal the delivery text plus exactly the pointer line.
-- **Under B:** no director source. One delivery line is reworded to hold the pointer and "if that file exists"; every
-  delivery project gets that text on upgrade. The spec delta moves to `any-session-rules`, the installed-block limit
-  is 10, and the test that the two installs have the same block stays. Decisions 2, 5 and 6 hold.
+**3. The tests hold only the ceiling, 12, with the rule's words beside the number.** In `scripts/block.test.mjs`, one
+constant replaces both `<= 10` assertions on the delivery source ("The block sizes hold to Decision 12" and U5), which
+is the whole block in a plain install:
+
+```js
+// Soft size limit of the installed AGENTS.md block, all its layers together: 10 lines. Up to 2 more (12) after a review
+// of whether anything can be removed or compressed without losing valuable information, recorded in the change's notes.
+// Beyond that, ask the owner. Nothing of value is cut to fit. Tests fail only past 12 (spec any-session-rules).
+const BLOCK_CEILING = 12;
+```
+
+The installed three-layer block must be at most 12 (`scripts/installed-tree.test.mjs`, a comment pointing to that
+constant) and must equal the delivery text plus exactly the pointer line. That equality, not the count, is what catches
+a stray director line.
+- Rejected: the delivery source stays at 10 (a hard limit for every plain install, which the owner's answer removes);
+  a test that fails or warns past 10 (the review is read from the notes, and a warning nobody reads checks nothing);
+  a shared constant in `helpers.mjs` (moves the rule's words away from the block's tests to save one repeated number).
+- The review this change owes is done: review notes, "Block line review". No line is cut.
 
 **4. The pointer's exact words** (one line, no longer than the longest delivery line):
 
@@ -68,7 +81,9 @@ repository's `AGENTS.md` about +5, README, CHANGELOG and tests.
 - [Another tool ignores the pointer, or does not load the block] → Not claimed; README and changelog say unproven.
 - [A role started by another tool takes the pointer as its own] → "not acting as a lead or role", and the file repeats it.
 - [A Claude Code session reads the file twice] → "read it if not loaded"; the worst case is one short read.
-- [Later layers grow the block unnoticed] → the limit now reads the installed block.
+- [Later layers grow the block unnoticed] → the ceiling is now read on the installed block.
+- [The block passes 10 with no review] → no test can see a review; the spec and the comment beside the number ask for it,
+  and the change's reviewers read the notes.
 
 ## Migration Plan
 
@@ -83,7 +98,7 @@ repository's `AGENTS.md` about +5, README, CHANGELOG and tests.
 
 ## Open Questions
 
-- Q7, the owner's: 11 lines with the director layer, or B. Blocks build.
+None.
 
 ## Engineering notes
 
@@ -95,11 +110,11 @@ repository's `AGENTS.md` about +5, README, CHANGELOG and tests.
 - `scripts/installed-tree.test.mjs`:
   - The test "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md is as with delivery":
     rename its last clause, and replace the equality with: block = the delivery install's block + the exact pointer line.
-    Assert the backticked path exists in the project, and that the block is at most 11 lines.
+    Assert the backticked path exists in the project, and that the block is at most 12 lines.
   - "Director: a plain planning,delivery install ...": also assert `AGENTS.md` does not contain `director-session.md`.
   - New: install all three layers, reinstall `planning,delivery` in the same project; both blocks equal a plain
     install's, and the check passes.
-- `scripts/block.test.mjs`: the delivery limit of 10 stays as it is (two places). Nothing to loosen.
+- `scripts/block.test.mjs`: Decision 3's constant and comment; both `<= 10` assertions use it.
 - `scripts/install.test.mjs`: no change. Its joined-block tests use fixture text and the join does not depend on the name.
-- Show each new assertion can fail: a second line in the director source; the source removed; an 11th delivery line.
+- Show each new assertion can fail: task 1.6 lists the breakages and what each must and must not fail.
 - Renaming a test breaks "Checked by" text in the `director-layer` spec; the delta must quote the new names.

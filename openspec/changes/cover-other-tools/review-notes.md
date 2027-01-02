@@ -104,6 +104,32 @@ Read only; no test or tool was run.
 | Q22 | SQE | tasks | Task 1.7 names `npm test` but not `npm run team:check`, the profile's other check | assumed | Engineer runs it with 1.7; the test plan lists it. |
 | Q23 | Product | specs | Revision for Q7: the block's limit is the block's rule, not the layer's. Where is it stated? | assumed | An added requirement in a new `any-session-rules` delta; `director-layer` refers to it. Supersedes Q13's and Q15's remarks on option A and B. |
 | Q24 | Product | tasks | `scripts/block.test.mjs` caps the delivery text at 10, which is the whole block in a plain install, so the soft limit would stay hard there | assumed | That number moves to 12, with the reason beside it, and the installed three-layer test allows 12, not 11. Design (Decision 3, "Under B", Open Questions, Engineering notes), tasks and test plan still say 10 and 11: Architect and SQE revise. |
+| Q25 | Architect | specs | Round 2 review of the revised proposal and deltas: no blocker. They match the owner's answer, the proposal's count (11, or 10 without the layer) is what the installer's join gives, and no living spec or project doc states another limit | non-issue | Design and tasks revised. Specs were not edited, so `validate` was not rerun. |
+| Q26 | Architect | specs | `any-session-rules` says "the tests hold only its ceiling"; the ceiling's test also carries the rule's words in a comment | assumed | The comment restates the rule and names the spec, which stays its home; no spec edit. |
+| Q27 | Architect | tasks | Q24: what do the delivery-source assertions allow? | assumed | 12, through one constant with the rule beside it; the soft limit of 10 is not asserted (design, Decision 3). |
+| Q28 | Architect | design | The block line review found one line removable with no information lost: the blank line 2. Cut it? | assumed | Not cut, and the change is not widened: it is layout, saves about one token, and would change every delivery project's block and the approved proposal. Cutting it would put the three-layer block at 10. The owner can ask for it at the checkpoint. |
+| Q29 | Architect | test-plan | For SQE: the test plan still says A, 11 and "limit of 10 unchanged", and its "an 11th delivery line" no longer fails anything | assumed | SQE revises to the breakages in task 1.6. |
+
+## Block line review
+
+The review `any-session-rules` requires before the block passes 10 lines. Architect, 2027-01-02, each line of
+`layers/delivery/blocks/AGENTS.md` for removal or compression without losing valuable information. Read only.
+
+| Line | Holds | Result |
+|------|-------|--------|
+| 1 | Heading | Keep: it marks whose rules these are inside the project's own `AGENTS.md`. |
+| 2 | Blank | Removable, no information lost. Not cut (Q28). |
+| 3 | Every change goes through OpenSpec and the team, from any tool | Keep: the rule the rest serves, and the tool-neutral claim. |
+| 4 | Run with `team-lead`; `/opsx:*` does not replace it | Keep: both halves are pinned by tests and neither repeats line 3. |
+| 5 | A tool that cannot start agents: one role at a time | Keep: the only text such a session gets. |
+| 6 | Where the role's skill is; act only as it; record it (line 5 continued) | Keep. Joining 5 and 6 would only make one line of about 225 characters. |
+| 7 | Nothing written outside a role; the apprentice | Keep: line 4 says how to run a change, not that nothing is written outside a role. |
+| 8 | Chores, and where the rules are | Keep: the only exception, and the only pointer to the rules and profile. |
+| 9 | The gate, and do not weaken it | Keep: a guard. |
+| 10 | Capturing knowledge at wrap-up | Keep: nothing else loads that rule unasked. |
+
+Result: no cut to information. The pointer makes the installed three-layer block 11 lines, inside the 2 the rule allows
+after this review.
 
 ## Knowledge to promote
 
