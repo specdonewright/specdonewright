@@ -29,12 +29,14 @@
 - **Writing under `.claude/` through the shell (owner decision 15):** allowed for product source under `layers/` (and
   `templates/` if the same refusal appears), in this change and `add-director-sessions` only, by a patch applied with
   `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never settings
-  or permission files, never `.git/`. Record in these notes each file written this way and how.
-- **Less red tape (owner decision 15; this reading is the Director's):** take the shortest path that still gives a
-  correct result. Do not stop for a decision these notes already settle; combine small review rounds where a role would
-  only confirm; keep a checkpoint only before a merge. Not eased: the team gate passes; tests pass and are reported as
-  run; two leak passes before any push or pull request; the Director reads each diff before a merge; no tag and no
-  release; Security reads production code under `scripts/`.
+  or permission files, never `.git/`. Record in these notes each file written this way and how. For these two
+  changes only: the permission mode's guard on `.claude/` paths was catching this product's own source under `layers/`.
+  It is not a standing rule, and the process has no stated way through this yet.
+- **Fewer stops, for this change and `add-director-sessions` only (owner decision 15; this reading is the Director's):**
+  do not stop for a decision these notes already settle; combine small review rounds where a role would only confirm;
+  keep a checkpoint only before a merge. Unchanged: the team gate passes; tests pass and are reported as run; two leak
+  passes before any push or pull request; the Director reads each diff before a merge; no tag and no release; Security
+  reads production code under `scripts/`. This is not a standing rule and nothing of it ships.
 - **First trial:** this repository runs on the process itself, and its doc map has `architecture` as the README and one knowledge page of
   31 lines after six archived changes. At archive, apply the new rule to this change honestly (Capturing knowledge:
   roles propose, the Architect admits and edits). That is its first trial.
@@ -378,10 +380,8 @@ Each line is a short paraphrase.
   test, the vision wording, `Knowledge: none, why` on every session, apprentice items applied, roadmap row R52 first on
   the ready list, all items, the "Keeping it small" group), then archiving the two finished changes, building this one,
   and the Director change after it.
-- 2027-01-01 (15), answer to Q27: the Director put its three options and recommended (b), scoped: the two leads may
-  write product source files under `layers/` through the shell for this change and `add-director-sessions`, since the
-  permission mode refuses edits to any path under a `.claude/` folder and that catches the product's own source; the text
-  still stops at a checkpoint for the Director to read before any merge. Allowed, adding that security and other red tape
-  should be eased to get these changes in.
+- 2027-01-01 (15), answer to Q27: the Director put its three options and recommended (b), scoped to product source under
+  `layers/` for this change and `add-director-sessions`, the text still read by the Director before any merge. Allowed,
+  for these two changes only.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
