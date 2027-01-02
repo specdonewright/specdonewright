@@ -102,6 +102,8 @@ Read only; no test or tool was run.
 | Q20 | SQE | tasks | Round 1 check: every scenario has a task (1.2, 1.3, 1.4). No blocker | non-issue | Closes Q19. Q15's two names are used as quoted in tasks 1.2 and 1.4. |
 | Q21 | SQE | tasks | Task 1.6's three breakages do not make 1.3's assertion or the 1.4 test fail | assumed | The test plan adds a fourth: the pointer line also in the delivery source, with 1.4 asserting the file is no longer named. Engineer follows the test plan. |
 | Q22 | SQE | tasks | Task 1.7 names `npm test` but not `npm run team:check`, the profile's other check | assumed | Engineer runs it with 1.7; the test plan lists it. |
+| Q23 | Product | specs | Revision for Q7: the block's limit is the block's rule, not the layer's. Where is it stated? | assumed | An added requirement in a new `any-session-rules` delta; `director-layer` refers to it. Supersedes Q13's and Q15's remarks on option A and B. |
+| Q24 | Product | tasks | `scripts/block.test.mjs` caps the delivery text at 10, which is the whole block in a plain install, so the soft limit would stay hard there | assumed | That number moves to 12, with the reason beside it, and the installed three-layer test allows 12, not 11. Design (Decision 3, "Under B", Open Questions, Engineering notes), tasks and test plan still say 10 and 11: Architect and SQE revise. |
 
 ## Knowledge to promote
 

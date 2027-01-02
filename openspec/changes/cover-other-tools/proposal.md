@@ -19,17 +19,19 @@ serves S1 (the same process whichever tool starts the work) and S9 (the owner st
 - A pointer asks a model to read a file; it does not load it. Claude Code keeps loading the file as surely as it does
   today. Whether its existing import in `CLAUDE.md` stays beside the pointer is for the design.
 
-**Line count.** The installed `AGENTS.md` block is 10 lines today, and its tested limit is 10. With the director layer
-it becomes **11**; without it, it stays 10. The limit's test reads only the delivery text, so it would stay green
-without noticing.
+**The block's size limit.** The installed `AGENTS.md` block is 10 lines today, and its tested limit is a flat 10. With
+the director layer it becomes **11**; without it, it stays 10. The owner has decided that the limit is soft, like the
+docs files' limit, so that a valuable addition is not lost to a number (review notes, Q7):
 
-| Option | Effect |
-|---|---|
-| A. Allow 11 with the director layer, and test the installed block (recommended) | Delivery text keeps its 10; the director's one line is counted and limited |
-| B. Fold the pointer into an existing delivery line | Stays at 10, but every project is pointed to a file it may not have |
-| C. Cut a delivery rule to make room | Stays at 10 and weakens the team's rules; not proposed |
+- The soft limit is 10 lines.
+- Up to 2 lines more (12) are allowed after a review of whether anything can be removed or compressed without losing
+  valuable information. The review is recorded in the change's notes. Trimming what no longer earns its place, with
+  nothing of value lost, comes first; nothing is weakened to fit.
+- Beyond 12, the owner is asked.
+- The test reads the installed block and fails only past 12. No test checks that the review happened.
 
-This passes today's limit, so **the owner decides before build** (review notes, Q7).
+This change makes that review before it adds the line: each of the 10 delivery lines is looked at for removal or
+compression, and the result is recorded in the notes. The 11th line is allowed once that is done.
 
 **2. The README shows the three-layer command.**
 
@@ -79,6 +81,8 @@ None.
 - `director-layer`: the layer also adds one line to the `AGENTS.md` block, pointing to the session rules; without the
   layer, or after dropping it, the line is absent. Its Purpose and the "block is the same" scenario change with it. If
   the design removes the `CLAUDE.md` import, that requirement changes too.
+- `any-session-rules`: gains the block's size limit as a requirement. It is the block's rule, whichever layer adds a
+  line, and no spec states it today.
 
 ## Impact
 
@@ -87,4 +91,5 @@ None.
 - **This repository:** two lines in `AGENTS.md` for contributors, and the README and changelog text above.
 - **Technical (Architect):** one new source, `layers/director/blocks/AGENTS.md`, joined by the installer as it stands: no
   change to `install.mjs` or other production code, and nothing under `layers/*/.claude/`. Tests in
-  `scripts/installed-tree.test.mjs` change. Core text grows by 1 net line. The `CLAUDE.md` import stays (design, Decision 2).
+  `scripts/installed-tree.test.mjs` and the block size test in `scripts/block.test.mjs` change. Core text grows by 1 net
+  line, unless the review finds lines to remove or compress. The `CLAUDE.md` import stays (design, Decision 2).

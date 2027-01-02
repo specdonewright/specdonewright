@@ -6,13 +6,13 @@
 ## MODIFIED Requirements
 
 ### Requirement: The layer ships three files and a line in each block, and only when asked for
-The `director` layer SHALL hold the Director's skill, the launcher script, which includes the usage reader, and the session rules, at their install paths. It SHALL add one line to the installed `CLAUDE.md` block, after `@AGENTS.md`, that imports the session rules, so that a Claude Code session in that project loads them. It SHALL also add one line to the installed `AGENTS.md` block that names `.claude/team/director-session.md`, tells a session talking with the owner, and not acting as a lead or role, to follow it, and to read it if it is not loaded. With the layer, the installed `AGENTS.md` block SHALL be at most 11 lines. A project that does not ask for the layer SHALL get no new core file and no new block line. The line in `AGENTS.md` asks a tool to read the file and does not load it; that any tool follows it is not claimed.
+The `director` layer SHALL hold the Director's skill, the launcher script, which includes the usage reader, and the session rules, at their install paths. It SHALL add one line to the installed `CLAUDE.md` block, after `@AGENTS.md`, that imports the session rules, so that a Claude Code session in that project loads them. It SHALL also add one line to the installed `AGENTS.md` block that names `.claude/team/director-session.md`, tells a session talking with the owner, and not acting as a lead or role, to follow it, and to read it if it is not loaded. That line takes the installed `AGENTS.md` block from 10 lines to 11, past its soft limit, which is allowed once the review that `any-session-rules` requires ("The installed AGENTS.md block has a soft size limit") is recorded in the change's notes. A project that does not ask for the layer SHALL get no new core file and no new block line. The line in `AGENTS.md` asks a tool to read the file and does not load it; that any tool follows it is not claimed.
 
 #### Scenario: The layer is asked for
 - **WHEN** `director` is installed with delivery
 - **THEN** `.claude/team/director.mjs`, `.claude/skills/team-director/SKILL.md` and `.claude/team/director-session.md` are written
 - **AND** the `CLAUDE.md` block is `@AGENTS.md` followed by `@.claude/team/director-session.md`
-- **AND** the `AGENTS.md` block is the block without the layer plus the one line that points to the session rules, at most 11 lines in all
+- **AND** the `AGENTS.md` block is the block without the layer plus the one line that points to the session rules
 - **AND** the file that line names exists in the project
 - Checked by `scripts/installed-tree.test.mjs`: "Director: the real layer installs its three files with planning and delivery and the check passes" and "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line"; run 1, one headless sample, for the import loading (review notes, "Engineer: task group 2"). That a tool follows the `AGENTS.md` line is not checked.
 
