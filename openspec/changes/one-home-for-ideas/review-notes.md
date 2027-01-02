@@ -3,7 +3,8 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 ## Next, for the lead
 
-- **Start at the proposal.** No proposal, spec or code exists yet.
+- **Waiting for the owner:** Q1, then Q2 (with Q10's when-to-write choice), then Q6; the yes also closes Q3. The
+  proposal passed review (round 2). Then design (Architect, Opus), which also settles Q5's patch.
 - **Order (owner):** this change comes after `cover-other-tools`. Planning may overlap; build and merge come after it,
   rebased onto main.
 - **Show the owner the simplest option first.**
@@ -118,12 +119,29 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 - Q12: taken. Without agents the session does Product's step itself; waiting is only for a failed run or no roadmap.
 - Q13, Q14, Q15: stated in the proposal.
 
+### Architect, proposal round 2: the named blockers
+
+- Q9: closed. What Changes, Impact and capabilities (`roadmap-review-mode`) now have the review go through each idea.
+- Q10: closed. Noted in the record at once, one write-up at wrap-up, else at the next start; "right then" is put as the owner's choice.
+- Q11: closed for the proposal. It names the Director for the branch and pull request and adds idea docs to Product's write list; mechanics are design's (Q3), where Q5's patch and count should cover every `.claude/` file touched, planning ones too.
+- Q12: closed. Without agents the session does Product's step itself; waiting is only for a failed write-up or no roadmap file; nothing claimed for Copilot.
+- Q1, Q2, Q6: no option found that misstates a fact.
+
 ## Lead notes
 
 - Complexity: **complex** (how roles hand off, and open questions), so the Architect runs on Opus for the proposal
   review and design.
 - Product (Sonnet) drafted the proposal; it has no shell, so the lead committed its edits as written.
 - Skipped: Data and Backend (no stored data, no server; not enabled).
+- Usage, session `cfcc6ad2-2ae9-4e42-b908-13bf2af636ca` up to this stop, summed from the session records. Dollar figure:
+  missing (no `cost-state` yet; cost to add).
+
+| Who | Model | in / out | cache read / write | Time |
+|---|---|---|---|---|
+| Main session | Sonnet | 30 / 5,973 | 751,021 / 49,542 | not given |
+| Product, draft and revise | Sonnet | 20 / 18,290 | 304,695 / 61,984 | 3.4 min, first to last record |
+| Architect, review | Opus | 12 / 8,071 | 183,003 / 57,771 | 1.2 min |
+| Architect, confirm | Sonnet | 12 / 4,585 | 119,370 / 25,639 | 0.5 min |
 
 ## Owner decisions
 
@@ -132,5 +150,5 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
   acceptable. The mechanics in the brief are a suggestion, and one layer or two is still open (Q1).
 - 2027-01-02: this change comes after `cover-other-tools`.
 
-Usage: missing: no lead run yet
-Rounds: proposal 1 · design 0 · specs 0 · test-plan 0 · tasks 0
+Usage: recorded (tokens; dollar figure missing), figures under Lead notes
+Rounds: proposal 2 · design 0 · specs 0 · test-plan 0 · tasks 0
