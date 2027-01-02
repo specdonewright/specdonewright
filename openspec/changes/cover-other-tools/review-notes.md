@@ -154,11 +154,27 @@ Task 1.7 on `6f653ea`: `npm test` 497 tests, 495 pass, 0 fail, 2 skipped; `npm r
 Not verified: that any tool loads the block or follows the pointer; the changelog's older-installer message (read in
 v0.1.8's `install.mjs`, not run); the new README command (not run).
 
+## Code review: task groups 1 and 2, round 1
+
+Engineer (review), 2027-01-02, on `137b480`. **No blocker and no high-severity finding.** No new question.
+
+- `npm test`: 497 tests, 495 pass, 0 fail, 2 skipped.
+- Task 1.6's six breakages rerun in a throwaway clone (`block.test.mjs`, `installed-tree.test.mjs`): same failures and
+  passes as recorded above.
+- The test names the two deltas quote all exist. `layers/delivery/blocks/` is not in the diff and the block is still the
+  10 lines reviewed under "Block line review". No `.claude/` file or production code is in the diff.
+- README and CHANGELOG: nothing found untrue; neither claims a tool follows the pointer.
+- Older installer, now run: v0.1.7 and v0.1.8 stop with `Two layers both provide blocks/AGENTS.md.` and write nothing;
+  v0.1.9 installs this commit. A v0.1.9 three-layer install upgraded to it reports `AGENTS.md: updated`, `CLAUDE.md: unchanged`.
+- Not verified: the `npx` form of the README command (a v0.1.9 three-layer install was run with `install.mjs`); that any
+  tool loads the block or follows the pointer. `team:check`, `validate` and leak passes were not run in this review.
+
 ## Knowledge to promote
 
 Knowledge: none from opening these notes; what was found is about this change, and specs and tests hold it.
 Knowledge (Architect, specs review and tasks): none, nothing found beyond what the spec and design hold.
 Knowledge (Engineer, groups 1 and 2): none, the tests and specs hold what was found.
+Knowledge (Engineer, code review): none, what was checked is recorded above.
 
 ## Lead notes
 
