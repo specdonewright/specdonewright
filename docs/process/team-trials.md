@@ -4,6 +4,28 @@ One entry per change SpecDoneWright's own team runs, scored on the [profile's ru
 about developing SpecDoneWright stay here; lessons about the team itself become [findings](../findings/README.md). Open
 owner scores are in the [owner queue](owner-queue.md).
 
+## 2027-01-02 cover-other-tools
+
+R54: a director install's `AGENTS.md` block points to the session rules, the block's limit became soft (10, up to 12
+after a recorded review), the README shows the three-layer command, and `AGENTS.md` here says how a change serves both
+Claude Code and Copilot.
+
+| Item | Score |
+|------|-------|
+| Works | 2: `npm test`, `team:check` and the gate passed on the build; no tool has been seen to follow the pointer |
+| Matches the intent *(owner)* | |
+| Rework | 1: the proposal and specs took a second round for the soft limit; the code review found no blocker |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: $4.36 for the two planning and build sessions (the archive session's cost to add); tokens per role in the
+[notes](../../openspec/changes/archive/2027-01-02-cover-other-tools/review-notes.md#lead-notes). Opus for the
+Architect's first review and design, Sonnet otherwise. Rounds: proposal 2, specs 2, tasks 2, code 1. Skipped roles:
+Data, Backend, Security (no production code). Owner questions: 1 escalation (the block limit) and 1 roadmap row;
+manual steps: none. Lesson: a size cap that a test holds decided the plan late; its rule now sits beside the test and
+in a spec.
+
 ## 2026-12-14 meeting-run
 
 A meeting run in the planning lead (part of R34): no agents during the meeting, edits marked `[not final]`, an Ideas
