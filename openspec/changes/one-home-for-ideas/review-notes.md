@@ -212,6 +212,16 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
 - Slip, undone: a check run with `--apply` applied the patch to the three `layers/` files; reversed with
   `git apply -R`, and `git status` then showed only `design.md`.
 
+### SQE, test plan (round 0)
+
+- `test-plan.md` drafted: every scenario in both deltas mapped, two headless samples added. No test or sample was run;
+  `git apply --check` passes.
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q22 | SQE | tasks | The Engineering notes' order applies the patch before the tests are edited, so the new checks in `director-session.test.mjs` would never be seen failing. | assumed | Tasks put the test edits and a failing run first, then the patch (test plan, "Seen failing"). |
+| Q23 | SQE | specs | "A held item is sent" says the held line is left as it was; the patch protects only older blocks, and in today's block relies on "Then `Sent:`" adding a line. | assumed | Read as an added line; the test holds both phrases and the patch stays as it is. |
+
 ## Knowledge to promote
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
