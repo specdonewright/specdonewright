@@ -26,7 +26,8 @@ and the profile, and works in this order, writing one-line proposals with a reas
 
 1. **Strategy:** does each point still hold, and is one missing?
 2. **Milestones:** does each give a user a result, its exit test observe every row, and no row hold history or run long?
-3. **Order:** is each item still wanted, one change, and placed after what it depends on and the risks it spikes?
+3. **Order:** is each item still wanted, one change, and placed after what it depends on and the risks it spikes? Each
+   idea: place, keep or drop, for the owner to decide.
 4. **Knowledge:** is there an architecture doc, and a row naming the subject of each page; is anything stale; what
    archived since the last review is missing from them? Give the number of pages and the lines in each and in the
    architecture doc, and propose what to merge, shorten, move out or drop. A split since the last review is flagged.

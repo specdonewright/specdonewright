@@ -53,7 +53,7 @@ const TEAM_DIR = '.claude/team';
 
 // Files that a skill or the README names that are written later, or live in the project: not part of the tree.
 const PROJECT_OR_LATER = new Set(['manifest.json', 'package.json', 'config.yaml', 'review-notes.md', 'tasks.md', 'apprentice-notes.md',
-  'handoff.md', 'parked.md']); // the Director writes these two in the project, later
+  'handoff.md', 'parked.md']); // in a project: the Director's record, and an old parked file it sorts out
 
 function unresolved(project, layers) {
   const bad = [];

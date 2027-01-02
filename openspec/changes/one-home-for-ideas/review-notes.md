@@ -254,7 +254,24 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
 
+## Build: tests before the patch (Engineer, tasks 1.2 to 1.5)
+
+- `director-session.test.mjs` on the unchanged rules file: 45 tests, 25 pass, 20 fail. The 20 are exactly the 16 new and
+  4 changed entries; the 75-line limit and every entry of 1.3 pass.
+- `roadmap-review.test.mjs` before the patch: 43 tests, 39 pass, 4 fail: the Product write list, the new planted idea
+  row, and the Knowledge step and whole-text tests, both reporting only the missing idea clause.
+- The planted "old Product write scope" row passes before the patch and so shows nothing until the patch is committed.
+- The absent phrases ("The owner says park it", "A wrap-up") were not reached, as an earlier phrase fails first; by
+  reading, the unchanged rules file holds all three.
+- Not run: `npm test`, `npm run team:check`, the samples. The patch is not applied.
+
 ## Lead notes
+
+- Build (session `3507e5b7-72b2-4d19-8513-877765c47a96`): branch rebased onto main (`cc47120`); `git apply --check`
+  passed. Task 1.6: the lead applied the patch with `git apply openspec/changes/one-home-for-ideas/design.md`, as the
+  owner's Q5 answer allows (this replaces the task's two options). Files written that way, and no others:
+  `layers/director/.claude/team/director-session.md`, `layers/planning/.claude/team/planning.md`,
+  `layers/planning/.claude/skills/team-product/SKILL.md`. The built text is the approved patch, unedited.
 
 - Complexity: **complex** (how roles hand off, and open questions), so the Architect runs on Opus for the proposal
   review and design.

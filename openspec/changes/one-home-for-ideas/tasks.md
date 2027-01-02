@@ -5,7 +5,7 @@ release. Docs (README, roadmap row) change in the archive pull request, not here
 
 Nothing below starts without it (Q5).
 
-- [ ] 0.1 Read "For the owner: the patch and its size" in `design.md`, then report yes or no to each of: (a) the patch
+- [x] 0.1 Read "For the owner: the patch and its size" in `design.md`, then report yes or no to each of: (a) the patch
   text; (b) 75 lines for the rules file in place of 60; (c) +16 net lines against principle 9's 10; (d) who applies it,
   the Engineer in an attended session with you approving the edit, or you with the command in 1.6. In the same message,
   answer Q6 (a roadmap row for this change; it does not block the build). The answers go under Owner decisions in
@@ -16,9 +16,9 @@ Nothing below starts without it (Q5).
 
 Phrases for each entry are in `test-plan.md`, "Scenario coverage". This order keeps the new checks seen failing (Q22).
 
-- [ ] 1.1 Confirm the branch holds the current `main` (with `cover-other-tools`), rebasing if not, and that
+- [x] 1.1 Confirm the branch holds the current `main` (with `cover-other-tools`), rebasing if not, and that
   `git apply --check openspec/changes/one-home-for-ideas/design.md` passes. If it does not, stop and report.
-- [ ] 1.2 `scripts/director-session.test.mjs`, entries `Rules: <scenario>`. Set `MAX_LINES` to 75, with the owner's
+- [x] 1.2 `scripts/director-session.test.mjs`, entries `Rules: <scenario>`. Set `MAX_LINES` to 75, with the owner's
   date beside it. Add: "An item is held", "The held line is not written", "Held items are written up", "A tool that
   cannot start agents", "The items cannot reach the roadmap", "A session ended without a wrap-up", "A pull request has
   not merged", "A next item is chosen", "Lines from before", "Not yet in the roadmap", "Items marked next", "It belongs
@@ -26,18 +26,18 @@ Phrases for each entry are in `test-plan.md`, "Scenario coverage". This order ke
   item is sent", "A spoken wrap-up with held items". Change: "Something outside the goal", "Work that is not the
   Director's", "A wrap-up" (with its absent phrase), "A changed default". Remove "Parked" and "Taken to a new session".
   "A held item is sent" holds both the `Held` then `Sent` line and "never rewrite older blocks" (Q23).
-- [ ] 1.3 Leave these entries as they are, and confirm each is still present: "A new day", "The plan is changed", "An
+- [x] 1.3 Leave these entries as they are, and confirm each is still present: "A new day", "The plan is changed", "An
   unwrapped plan from a short while ago", "An older unwrapped plan", "Nothing to start from", "Swapped in", "Something
   unread is about to merge", "Posting outside the project", "Lasting facts", "A mark is not given", "The first record in
   a project", "A later session", "A spoken opening", "Turned off", "A profile that claims too much", and "The template
   hint".
-- [ ] 1.4 `scripts/roadmap-review.test.mjs`: `checkScope` takes the new write-list sentence; for "The ideas are gone
+- [x] 1.4 `scripts/roadmap-review.test.mjs`: `checkScope` takes the new write-list sentence; for "The ideas are gone
   through", add the idea clause to `checkPlanning` and a `planted` row that removes it. The existing tests for "The
   steps come in order", "The knowledge step" and "A review proposes, the owner orders" stay. Fix the stale parked-file
   comment in `scripts/installed-tree.test.mjs`.
-- [ ] 1.5 Run both test files before the patch. Every new and changed entry of 1.2 fails (the line limit passes), and
+- [x] 1.5 Run both test files before the patch. Every new and changed entry of 1.2 fails (the line limit passes), and
   the new checks of 1.4 fail. One that passes checks nothing: fix it. Record the result in `review-notes.md`.
-- [ ] 1.6 Apply the patch as the owner chose in 0.1: the Engineer in an attended session, or the owner runs
+- [x] 1.6 Apply the patch as the owner chose in 0.1: the Engineer in an attended session, or the owner runs
   `git apply openspec/changes/one-home-for-ideas/design.md` from this worktree. Unattended sessions are refused edits
   under a `.claude/` folder. If refused, stop and report; do not write the files another way. Report that it applied.
   [manual: owner]
