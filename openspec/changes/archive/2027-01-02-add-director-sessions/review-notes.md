@@ -255,6 +255,26 @@ hold, which every item here comes from; judged as the existing pages do, as a sh
   spec and code hold it); the shell write (already with `keep-what-lasts` Q27); `openspec archive` leaving a new spec's
   Purpose to be written (OpenSpec's behaviour, not this product's).
 
+## Lead notes: archive
+
+- Pull request 65 (group 2) is merged. Archived as `2027-01-02-add-director-sessions`; `director-session` has its
+  Purpose. Test plan: nothing to promote (it says so), so SQE was not called at archive; the project has no help doc.
+- Links: no `../` link in the archived folder, so none changed or left unresolved there. Outside it, the R53 row and the
+  knowledge page were repointed from `archive/2027-01-01-add-director-sessions/` to `archive/2027-01-02-add-director-sessions/`.
+- **For the Director:** R53 is marked `done` and left off the Ready list, where the proposal's row said `next` (A12).
+  In one greeting sample the model asked two questions at once, against the rules. Pull request 66 (the
+  `keep-what-lasts` archive) is still open; whichever of the two merges second needs the CHANGELOG headings joined.
+
+Usage: missing: the cost of the last session is written only when it ends ($6.27 recorded for the two earlier sessions)
+Tokens from the session records (`team-usage`), sessions `fc07d0a1`, `872be629` and `4cb17cda` (the last still running
+when read), shown as input / output / cache read / cache write:
+- Main sessions: 76 / 27,965 / 3,149,941 / 105,771; 50 / 12,998 / 1,812,455 / 79,059; 26 / 6,241 / 724,314 / 68,125.
+- All sessions and agents, Opus: 12 / 14,293 / 285,057 / 103,241 (the Architect's proposal review and design).
+- All sessions and agents, Sonnet: 404 / 176,787 / 11,388,496 / 1,217,080.
+- By role, output tokens and minutes: Architect 45,688 in 5.4; Engineer 54,882 in 9.9; SQE 17,401 in 2.5;
+  Product 9,713 in 0.9; Security 2,009 in 0.3; five leak passes 14,183 in 1.8.
+- To add: the cost of session `4cb17cda`. Agents started after this reading (final check, leak passes) are not in it.
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
