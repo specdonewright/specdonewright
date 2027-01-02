@@ -14,6 +14,11 @@ const END = '<!-- specdonewright:end -->';
 
 const lineCount = (text) => text.replace(/\n$/, '').split('\n').length;
 
+// Soft size limit of the installed AGENTS.md block, all its layers together: 10 lines. Up to 2 more (12) after a review
+// of whether anything can be removed or compressed without losing valuable information, recorded in the change's notes.
+// Beyond that, ask the owner. Nothing of value is cut to fit. Tests fail only past 12 (spec any-session-rules).
+const BLOCK_CEILING = 12;
+
 // The text between the markers of an installed root file.
 function innerOf(text) {
   const lines = text.split('\n');
@@ -35,7 +40,7 @@ function installReal(layers) {
 test('The block sizes hold to Decision 12', () => {
   assert.ok(existsSync(join(SOURCE, 'AGENTS.md')), 'layers/delivery/blocks/AGENTS.md is missing');
   assert.ok(existsSync(join(SOURCE, 'CLAUDE.md')), 'layers/delivery/blocks/CLAUDE.md is missing');
-  assert.ok(lineCount(source('AGENTS.md')) <= 10, `AGENTS.md block is ${lineCount(source('AGENTS.md'))} lines`);
+  assert.ok(lineCount(source('AGENTS.md')) <= BLOCK_CEILING, `AGENTS.md block is ${lineCount(source('AGENTS.md'))} lines`);
   assert.equal(lineCount(source('CLAUDE.md')), 1);
 });
 
@@ -89,7 +94,7 @@ test('U5: the block names the apprentice as a role for code only, if the owner s
     '- Only a chore needs no change (`.claude/team/delivery.md`, Chores); the rules are in `.claude/team/` and the profile.',
     '- Every pull request must pass `npm run team:gate`. Do not edit `.claude/team/` or weaken the step that runs the gate.',
   ]) assert.ok(text.split('\n').includes(line), `a line changed: ${line}`);
-  assert.ok(lineCount(text) <= 10, `AGENTS.md block is ${lineCount(text)} lines`);
+  assert.ok(lineCount(text) <= BLOCK_CEILING, `AGENTS.md block is ${lineCount(text)} lines`);
   const project = installReal('planning,delivery');
   assert.ok(existsSync(join(project, '.claude/skills/team-apprentice/SKILL.md')), 'the named skill is not installed');
 });

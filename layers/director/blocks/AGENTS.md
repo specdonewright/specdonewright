@@ -1,0 +1,1 @@
+- Talking with the owner, not acting as a lead or role: follow `.claude/team/director-session.md`; read it if not loaded.
