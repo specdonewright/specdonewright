@@ -188,6 +188,24 @@ Knowledge (Engineer, code review): none, what was checked is recorded above.
   merge. Nothing is pushed; no leak pass has run yet. Under B, redo the spec delta, design tests and tasks first.
 - Resumed 2027-01-02 (session `c608f7cd-a443-4cf8-a0be-a1b0cffc9fb7`): planning revised for Q7, round 2, no
   blocker. The Architect's design revision was not reviewed again. Lead fix: task 1.4 now asks for Q31's assertion.
+- Build done: code review round 1, no blocker. Security skipped (no production code). `team:gate` passed against
+  `origin/main` at 97d3112.
+- Leak passes, 2027-01-02, before the first push: two fresh readers (private projects; personal data and secrets) read
+  the diff, the history with its messages and the branch name at 97d3112. Both clean. This note was added after them;
+  the lead read its lines.
+- **Checkpoint: stopped before merge.** The Director reads the pull request's diff. Open for the owner there: Q28 (cut
+  the block's blank line, making the three-layer block 10 lines; recommendation: leave it) and Q6 (a roadmap row for
+  this work at archive; recommendation: add one). Then merge, and archive (phase flow steps 7 to 10).
+- Usage, second run to the checkpoint (session `c608f7cd-a443-4cf8-a0be-a1b0cffc9fb7`, `team-usage`, tokens summed from
+  session records; cost missing, to add). Tokens as in / out / cache read / cache write, all sonnet:
+  - main: 38 / 13550 / 1467554 / 95318
+  - Product, revision: 10 / 7977 / 104577 / 44760
+  - Architect, review and revision: 10 / 12925 / 126733 / 54154
+  - SQE, test plan: 10 / 5934 / 103313 / 39114
+  - Engineer, build: 38 / 20519 / 1114650 / 85590
+  - Engineer, review: 14 / 7300 / 227190 / 49994
+  - Leak pass 1: 10 / 1971 / 175070 / 74067
+  - Leak pass 2: 10 / 1854 / 187643 / 72641
 - Usage, first run (session `d476c501-5531-4706-807d-8edfe732356a`, summed from session records, up to the stop;
   cost missing, to add). Tokens as in / out / cache read / cache write:
   - main (sonnet): 24 / 6212 / 561129 / 48911
