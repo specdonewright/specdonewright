@@ -63,7 +63,7 @@ range does. `openspec init` asks which tools to set up. The install does not run
 from the project's folder:
 
 ```
-npx github:specdonewright/specdonewright#v0.1.9 install --layers planning
+npx github:specdonewright/specdonewright#v0.1.10 install --layers planning
 ```
 
 The install copies the files, writes `.claude/team/manifest.json`, creates `docs/team-profile.md` if there is none,
@@ -105,7 +105,7 @@ experimental, version 0.
 Opt in with all three layers (it is refused without delivery):
 
 ```
-npx github:specdonewright/specdonewright#v0.1.9 install --layers planning,delivery,director
+npx github:specdonewright/specdonewright#v0.1.10 install --layers planning,delivery,director
 ```
 
 It adds `.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.director/`,
@@ -119,11 +119,11 @@ one goal and a plan for the day, ask one question about anything new, hand the w
 session has a start. One line in the installed `CLAUDE.md` block imports the file, so every session not started as a
 lead or a role is told to follow it, with `/team-director` or without; leads and roles load it too and are told to skip it. To
 change a default, write it under `Director session` in your profile; `Director session: not used` there turns the rules
-off. Only Claude Code follows the import. From the release after v0.1.9, one line in the `AGENTS.md` block also points
+off. Only Claude Code follows the import. From v0.1.10, one line in the `AGENTS.md` block also points
 other tools to the file; that any tool follows the pointer is not proven. The rules are instructions to a model:
 nothing checks that a session followed them.
 
-Also from the release after v0.1.9, there is no parking and no next-session list: what outlasts a session goes in the
+Also from v0.1.10, there is no parking and no next-session list: what outlasts a session goes in the
 roadmap, as an idea, an item marked next or a note under the row it belongs to. It is held in the session record and
 written at wrap-up, in one pull request. Lines parked before are sorted with you, once.
 
@@ -132,7 +132,7 @@ written at wrap-up, in one pull request. Lines parked before are sorted with you
 Run the same install again with both layers:
 
 ```
-npx github:specdonewright/specdonewright#v0.1.9 install --layers planning,delivery
+npx github:specdonewright/specdonewright#v0.1.10 install --layers planning,delivery
 ```
 
 Add `,director` to `--layers` if you want or already have [the director layer](#adding-the-director-layer).
@@ -192,7 +192,7 @@ removes them, keeping the files. Review the result with `git diff`, and open a p
 To install the exact tag from a local clone, without `npx`:
 
 ```
-node <specdonewright>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.1.9
+node <specdonewright>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.1.10
 ```
 
 It reads each file from that tag with `git show`, so uncommitted and later work in the clone is not installed. In a
