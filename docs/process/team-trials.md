@@ -226,3 +226,35 @@ grows past its limit, or if roles end reports with neither items nor a reason. E
 Lessons: this product's own source under `layers/*/.claude/` is refused to an unattended session, which cost an
 escalation. Proposed for the owner, up to three: (1) settle at launch how a lead writes that source; (2) have the usage
 record name each session when it ends, so a later run need not search for it.
+
+## 2027-01-02 add-director-sessions
+
+R53: rules for the session the owner talks to (a goal and plan before work, one question on anything new, work handed
+over, a wrap-up the next session starts from), shipped by the director layer and imported from the `CLAUDE.md` block;
+the installer now joins two layers' block sources. Not released yet.
+
+| Item | Score |
+|------|-------|
+| Works | 2: validates; `npm test` and `team:check` pass; one headless sample each shows the rules load and are followed or skipped; one sample asked two questions at once |
+| Matches the intent *(owner)* | |
+| Rework | 1: one review round an artifact; a fix pass on group 2 for two SQE highs, closed by four pinned sentences and a "Checked by" line |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: $6.27 for two of the three sessions; the third is to add (`4cb17cda`); tokens by role in the change's
+[notes](../../openspec/changes/archive/2027-01-02-add-director-sessions/review-notes.md). Rounds: proposal 1, design 0,
+specs 1, test-plan 0, tasks 1, group 1 1, group 2 1, pre-archive 1. Skipped roles: Data and Backend (neither is used
+here). Escalations: none from the lead; the owner decided one thing mid-change (writing product source under a
+`.claude/` path through the shell). Stops: one checkpoint before each merge. Manual steps: none. Chores merged since the
+last entry: pull request 63 (a local path in two archived notes).
+
+This change alters how work is run. Old figures: no session rules and so no measure of them; core text loaded by the
+typed session grows by the rules file's 60 lines. Judge it after the first five Director sessions on a release that
+holds it. Reopen if two of them start work with no agreed goal, or end with no record the next one can start from.
+Escapes: none seen yet.
+
+Lessons: a text test pins only the sentences it names, so a scenario's main outcome can be deleted with every test
+passing; a headless sample found a rule not followed that no test could. Proposed for the owner, up to three: (1) give
+the process a stated way to write product source under a `.claude/` path; (2) have the test plan name the sentence that
+carries each scenario's main outcome; (3) reword the knowledge page test, as the last entry proposed.

@@ -106,6 +106,10 @@ Default numbers; keep or change them. Going over stops nothing.
 
 <!-- Which roles run on every change, and which only when a change touches their area. -->
 
+## Director session
+<!-- Only with the director layer. Changes to `.claude/team/director-session.md`: paths, defaults, a voice front.
+     `Director session: not used` turns the rules off. Delete this section to keep the defaults. -->
+
 ## Trial
 
 *Layer: planning and delivery, only while the team is on trial.*

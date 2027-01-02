@@ -1194,10 +1194,11 @@ test('An OpenSpec older than the range is still told how to upgrade', () => {
 
 // ---- the director layer (director-launch) ----
 
-const DIRECTOR_FILES = ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md'];
+const RULES_FILE = '.claude/team/director-session.md';
+const DIRECTOR_FILES = ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md', RULES_FILE];
 // Two layers supply CLAUDE.md: the install joins the two sources into one block. Fixture text, not the shipped text.
 const DELIVERY_LINE = '@AGENTS.md\n';
-const DIRECTOR_LINE = '@.claude/team/fixture-rules.md\n';
+const DIRECTOR_LINE = `@${RULES_FILE}\n`;
 const JOINED = `${DELIVERY_LINE}${DIRECTOR_LINE}`;
 const DELIVERY_BLOCK = 'layers/delivery/blocks/CLAUDE.md';
 const DIRECTOR_BLOCK = 'layers/director/blocks/CLAUDE.md';
@@ -1206,6 +1207,7 @@ const directorClone = () => {
   commitChange(clone, {
     'layers/director/.claude/team/director.mjs': '// director v1\n',
     'layers/director/.claude/skills/team-director/SKILL.md': 'director skill v1\n',
+    [`layers/director/${RULES_FILE}`]: 'director rules v1\n',
     // The extra final newlines show that no blank line ends up between the two texts.
     [DELIVERY_BLOCK]: `${DELIVERY_LINE}\n\n`,
     [DIRECTOR_BLOCK]: DIRECTOR_LINE,
@@ -1227,7 +1229,7 @@ test('Director alone and planning,director: refused, says director requires deli
   }
 });
 
-test('Director with planning and delivery: both files, layer listed, check passes, usage and Next name it', () => {
+test('Director with planning and delivery: its three files, layer listed, check passes, usage and Next name it', () => {
   const clone = directorClone();
   const project = makeProject();
   const r = withDirector(clone, project);
@@ -1265,14 +1267,17 @@ test('An edited installed director.mjs fails the check and names it', () => {
   assert.match(r.out, /director\.mjs/);
 });
 
-test('Reinstalls leave .director/ alone; one without director removes both files and keeps the data', () => {
+test('Reinstalls leave .director/ alone; one without director removes its three files and block line and keeps the data', () => {
   const clone = directorClone();
   const project = makeProject();
   assert.equal(withDirector(clone, project).status, 0);
   write(project, '.director/a-change.json', '{"sessions":[]}\n');
   write(project, '.director/.gitignore', '*\n');
+  write(project, 'docs/ideas/parked.md', '2027-01-01: an idea\n');
+  assert.equal(read(project, 'CLAUDE.md'), framed(JOINED));
   const keep = () => ({
     j: read(project, '.director/a-change.json'), g: read(project, '.director/.gitignore'),
+    p: read(project, 'docs/ideas/parked.md'),
   });
   const before = keep();
   assert.equal(withDirector(clone, project).status, 0);
@@ -1281,6 +1286,7 @@ test('Reinstalls leave .director/ alone; one without director removes both files
   assert.equal(r.status, 0, r.out);
   for (const p of DIRECTOR_FILES) assert.ok(!existsSync(join(project, p)), p);
   assert.ok(!existsSync(join(project, '.claude/skills/team-director')));
+  assert.equal(read(project, 'CLAUDE.md'), framed(DELIVERY_LINE));
   assert.deepEqual(keep(), before);
   assert.deepEqual(manifestOf(project).layers, ['planning', 'delivery']);
   assert.equal(check(project).status, 0);
@@ -1330,7 +1336,7 @@ test('Joined block: a second install reports unchanged', () => {
 // v0.2.0 has the director layer with no block source of its own; v0.3.0 adds that source and a director file.
 const OLDER = 'v0.2.0';
 const NEWER = 'v0.3.0';
-const ADDED_FILE = '.claude/team/fixture-rules.md';
+const ADDED_FILE = RULES_FILE;
 function twoVersionClone() {
   const clone = makeClone();
   commitChange(clone, {
