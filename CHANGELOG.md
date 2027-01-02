@@ -3,7 +3,7 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
-## Unreleased
+## v0.1.10
 
 - **A pointer to the session rules:** the director layer adds one line to the installed `AGENTS.md` block, naming
   `.claude/team/director-session.md` and telling a session that talks with you, and is not acting as a lead or role, to
@@ -12,7 +12,7 @@ The supported range is the `openspec` field in `package.json`.
 - **Breaking: "park" is gone, and so is the next-session list.** What outlasts a Director session is kept in the roadmap:
   an idea, an item marked next, or a note under the row it belongs to. The Director asks once when something outside the
   goal comes up, holds the answer in the session record, and has the roadmap written at wrap-up in one pull request.
-  Lines parked before are sorted with you, once. A profile's parked-file setting now only names that old file.
+  Lines parked before are sorted with you, once.
 - **Ideas are gone through:** the roadmap review's order step now has you place, keep or drop each idea. This is in the
   planning layer, so installs without the director layer get it too.
 - **Checked only this far:** in headless samples of the new session rules, both samples failed on the small model
@@ -20,7 +20,7 @@ The supported range is the `openspec` field in `package.json`.
 - **To get it,** reinstall with the layers you have (`planning,delivery,director` for the session rules), then restart
   open sessions. From an older clone, check out the new tag first: an installer older than v0.1.9 stops, before writing
   anything, at `Two layers both provide blocks/AGENTS.md.` Installs without the director layer get no new block line.
-- **Profile change needed:** none.
+- **Profile change needed:** none. A profile's parked-file setting now only names the old parked file.
 - **Supported OpenSpec:** `^1.3.0`.
 - **Not run under Copilot:** nothing here shows that it loads the block, follows the pointer or follows the rules, and
   no other tool was tried either.
