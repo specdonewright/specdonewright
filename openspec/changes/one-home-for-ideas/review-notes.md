@@ -140,6 +140,33 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 - Q12: closed. Without agents the session does Product's step itself; waiting is only for a failed write-up or no roadmap file; nothing claimed for Copilot.
 - Q1, Q2, Q6: no option found that misstates a fact.
 
+### Product, revision to the owner's answers
+
+Proposal rewritten to Q1 and Q2. How each "To work through" point was handled:
+
+- Marked next: choosing "next roadmap item" is the owner's approval of the item, its mark and its place on a Ready or
+  Next list, and of nothing else; the Director rules say so (design fits it beside "These rules give no permission").
+- Roadmap edits: one Product run at wrap-up, one pull request the Director reads.
+- Spoken and no-agent tools: stated under "When things do not go to plan".
+- One-time pass: every line sorted into next, idea or dropped (or under its row); file removed or left empty; a moved
+  file is read.
+- Rules-file patch and count: still design's, then the owner's (Q5). Not in this revision.
+- Earlier entries, where Q1 and Q2 differ: Q4 now sorts into the roadmap, written at wrap-up; Q8's small follow-up hangs
+  under its row, otherwise idea or next item; Q10's "right then" choice is gone (wrap-up); Q11 stands and also covers next
+  items; Q13 is superseded (no next-session list, so no copying or carried-over-twice rule); Q15 stands; D1's record
+  holds items only until written. Rejected-options table removed, as the choice is made.
+- Other tools, checked on this base: `layers/director/blocks/AGENTS.md` now points other tools to the rules file. This
+  replaces the "no `AGENTS.md` block" line under "Checked against the files". Nothing claimed for Copilot.
+- Q6, replacement row text for the owner (Unscheduled, as recommended there): "R54: what outlasts a Director session
+  ends up in the roadmap, where it is read again: ideas under Ideas, agreed work marked next" (S9, S8; team; `next`).
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q16 | Product | proposal, specs | Where on the Ready or Next list does a new next item go? | assumed | Proposed at the top; the owner reads the text, with its place, before commit and can move it. |
+| Q17 | Product | design | In what form does a follow-up hang under a table row, given the row length flag, and where is a held item marked as written so it is not written twice? | assumed | Design settles both; the proposal only says under its row, and held until written. |
+
+Nothing new needs the owner. Q5 and Q6 remain open with them.
+
 ## Lead notes
 
 - Complexity: **complex** (how roles hand off, and open questions), so the Architect runs on Opus for the proposal
