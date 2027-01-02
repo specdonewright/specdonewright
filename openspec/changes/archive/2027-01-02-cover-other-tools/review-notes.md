@@ -259,6 +259,14 @@ Architect, round 1, 2027-01-02, on the archive edits. **No blocker, nothing esca
   planning was revised. Proposed change: none; R51 already covers naming each cap's reason. Lines added to core skills:
   none. Not checked by anyone: that any tool follows the pointer.
 
+- On the archive commit `88e9c68`: `team:gate` passed against `origin/main`, `team:check` passed, `npm test` 497
+  tests, 495 pass, 0 fail, 2 skipped.
+- Leak passes, 2027-01-02, before the archive push: two fresh readers (private projects; personal data and secrets) read
+  the diff against main, the commit messages and the branch name at `88e9c68`. Both clean. This note was added after
+  them; the lead read its lines.
+  - Their usage (sonnet, completion-notice totals): 62362 and 42102 tokens.
+- **Checkpoint: stopped before the archive merge.** The Director reads the pull request's diff.
+
 ## Owner decisions
 
 - 2027-01-02: the installed `AGENTS.md` block is to point to the session rules file, so the Director rules reach tools
