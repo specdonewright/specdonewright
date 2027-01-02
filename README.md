@@ -109,7 +109,7 @@ The deny list for forced and delete pushes is partial: protect the remote's bran
 From the next release the layer also adds `.claude/team/director-session.md`, rules for the session you talk to: agree
 one goal and a plan for the day, ask one question about anything new, hand the work over, and wrap up so that the next
 session has a start. One line in the installed `CLAUDE.md` block imports the file, so every session not started as a
-lead or a role follows it, with `/team-director` or without; leads and roles load it too and are told to skip it. To
+lead or a role is told to follow it, with `/team-director` or without; leads and roles load it too and are told to skip it. To
 change a default, write it under `Director session` in your profile; `Director session: not used` there turns the rules
 off. Only Claude Code follows the import, so other tools get no session rules. The rules are instructions to a model:
 nothing checks that a session followed them.

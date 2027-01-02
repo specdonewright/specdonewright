@@ -207,12 +207,12 @@ the installer now joins two layers' block sources. Not released yet.
 |------|-------|
 | Works | 2: validates; `npm test` and `team:check` pass; one headless sample each shows the rules load and are followed or skipped; one sample asked two questions at once |
 | Matches the intent *(owner)* | |
-| Rework | 0: one review round an artifact; two SQE highs on group 2, closed by four pinned sentences and a "Checked by" line |
+| Rework | 1: one review round an artifact; a fix pass on group 2 for two SQE highs, closed by four pinned sentences and a "Checked by" line |
 | Reviews found real problems *(owner)* | |
 | Escalations and manual prompts *(owner)* | |
 | Worth the cost *(owner)* | |
 
-Recorded: $6.27 for two of the three sessions; the third is to add (u00604cb17cdau0060); tokens by role in the change's
+Recorded: $6.27 for two of the three sessions; the third is to add (`4cb17cda`); tokens by role in the change's
 [notes](../../openspec/changes/archive/2027-01-02-add-director-sessions/review-notes.md). Rounds: proposal 1, design 0,
 specs 1, test-plan 0, tasks 1, group 1 1, group 2 1, pre-archive 1. Skipped roles: Data and Backend (neither is used
 here). Escalations: none from the lead; the owner decided one thing mid-change (writing product source under a

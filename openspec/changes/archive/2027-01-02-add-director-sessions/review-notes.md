@@ -275,6 +275,16 @@ when read), shown as input / output / cache read / cache write:
   Product 9,713 in 0.9; Security 2,009 in 0.3; five leak passes 14,183 in 1.8.
 - To add: the cost of session `4cb17cda`. Agents started after this reading (final check, leak passes) are not in it.
 
+**Final check (Architect, round 1).**
+- No blocker. The links touched resolve; `director-session` has its Purpose; no test was run.
+- Wording fixed: README says a session "is told to follow" the rules; a garbled session id in the trials entry.
+- F1 **high, open** (for the lead): the trials entry scores Rework 0, which the rubric keeps for "past the cap, or
+  rewritten by the owner"; neither is recorded. Recommend 1 (group 2 took a fix pass for two SQE highs).
+- Lower: the R53 row names R52, whose row arrives with pull request 66; the Status line in
+  `docs/ideas/director-role.md` does not mention the session rules (R53).
+- Lead: F1 closed by a small fix, Rework now 1. The two lower items stay: the first resolves when 66 merges, the second
+  is a line for the next roadmap review.
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
