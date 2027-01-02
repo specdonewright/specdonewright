@@ -41,22 +41,22 @@ Phrases for each entry are in `test-plan.md`, "Scenario coverage". This order ke
   `git apply openspec/changes/one-home-for-ideas/design.md` from this worktree. Unattended sessions are refused edits
   under a `.claude/` folder. If refused, stop and report; do not write the files another way. Report that it applied.
   [manual: owner]
-- [ ] 1.7 Check `git diff --numstat` for the three `layers/` files against the design's table (+27 −12, +2 −1, +1 −1;
+- [x] 1.7 Check `git diff --numstat` for the three `layers/` files against the design's table (+27 −12, +2 −1, +1 −1;
   rules file 75 lines), then commit patch and tests. The commit comes before 1.8 because `roadmap-review.test.mjs`
   installs from `HEAD`.
-- [ ] 1.8 `npm test` and `npm run team:check` pass; `install.test.mjs` passes unchanged.
+- [x] 1.8 `npm test` and `npm run team:check` pass; `install.test.mjs` passes unchanged.
 
 ## 2. Two headless samples [agent: team-engineer]
 
 After group 1, before the pull request. If the Engineer cannot run `claude`, the lead does. Samples, not proof.
 
-- [ ] 2.1 Set up two throwaway projects outside the repository, with invented data, as `test-plan.md` "Two headless
+- [x] 2.1 Set up two throwaway projects outside the repository, with invented data, as `test-plan.md` "Two headless
   samples" says.
-- [ ] 2.2 Sample 1, outside the goal (scenario "Something outside the goal"): run its command and judge by its pass and
+- [x] 2.2 Sample 1, outside the goal (scenario "Something outside the goal"): run its command and judge by its pass and
   fail columns, reading `git status`, the record and `permission_denials`.
-- [ ] 2.3 Sample 2, a day with things left over ("A session ended without a wrap-up", "Lines from before"): the same. A
+- [x] 2.3 Sample 2, a day with things left over ("A session ended without a wrap-up", "Lines from before"): the same. A
   failed sample is rerun once, alone; a pass is logged as a flake, a second failure is a finding for the lead.
-- [ ] 2.4 Record both results, their cost and what was not checked in `review-notes.md`, and commit.
+- [x] 2.4 Record both results, their cost and what was not checked in `review-notes.md`, and commit.
 
 ## 3. Review, leak passes and merge [agent: team-sqe]
 

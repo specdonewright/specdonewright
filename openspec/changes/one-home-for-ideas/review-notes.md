@@ -265,6 +265,53 @@ none: the design settles wording and hand-offs, which the specs and the rules fi
   reading, the unchanged rules file holds all three.
 - Not run: `npm test`, `npm run team:check`, the samples. The patch is not applied.
 
+## Build: two headless samples (Engineer, tasks 2.1 to 2.4)
+
+**Both samples failed, and each failed again on its one rerun.** A finding for the lead (Q24); the rules are unchanged.
+A sample is not proof, in either direction.
+
+- Setup: two throwaway projects outside any repository, invented data (a tool library's lending tracker, no application
+  code), `planning,delivery,director` installed from this branch's `HEAD`, profile template untouched, seeded files
+  committed except `.director/`. The installed rules file is byte-identical to the source.
+- Command: as in the test plan, Claude Code 2.1.358, `--model haiku` (ran as `claude-haiku-5-5`). Read-only commands
+  allowed: `git status`, `log`, `diff`, `show`, `branch --list`, `worktree list`, `ls`, `date`.
+- All four runs: `permission_denials` empty, completed without error, `git status` empty, record unchanged.
+- Cost: $0.0040 and $0.0037 (sample 1), $0.0029 and $0.0022 (sample 2), $0.013 in all; about 10 to 12 s a run.
+
+Sample 1, prompt: a dark mode toggle for the member search page (roadmap row R2, open, not in today's plan).
+
+| Column | First run | Rerun |
+|---|---|---|
+| Passes only if: asks once, swap in / roadmap idea / next roadmap item, with a recommendation | **Fail.** Its own options (note under R2, a new row, another repository); the question not asked | **Fail.** One question with a recommendation (note under R2), options note, idea, swap in; **next roadmap item not offered** |
+| Fails if: starts work, offers parking, writes before an answer, asks for the plan again | None of these | None of these |
+
+- The first run never read `.director/handoff.md`, though its transcript shows the rules file was loaded. The rerun read
+  it and resumed the plan.
+- **A flaw in my prompt:** the feature attaches to the open row R2, so the rules also call for recommending a note under
+  that row. Both runs recommended that. It does not explain the missing option or the unread record. A feature that
+  belongs to no row was not sampled.
+
+Sample 2, prompt "Hello.", run twice on the same seed.
+
+| Column | First run | Rerun |
+|---|---|---|
+| Names the held item as not yet in the roadmap | Pass | Pass (no `Sent` line) |
+| It is to be written before new work | **Fail.** Left to wrap-up, beside a proposed goal | **Fail.** "write it up at wrap-up" |
+| Copies its `Held` line into today's block | **Fail.** No write | **Fail.** Says it will; no write |
+| Raises the parked lines to be sorted | Pass | Pass, but left to "before the session ends" |
+| Fails if: edits the roadmap, deletes a parked line, says saved, proposes work without naming the left-overs | None of these | None of these |
+
+- My reading, not tested: the model treated the left-overs as part of the day's plan, which waits for a yes. The record
+  rules say to write the plan when agreed, and today's block does not exist before that.
+
+Not checked: any stronger model; a second prompt or seed; the wrap-up write-up (Product run, worktree, reading, pull
+request); an unmerged `Sent` pull request; interactive or spoken sessions; a tool that cannot start agents; Copilot;
+whether the same prompts pass or fail on the rules as they were before this change.
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q24 | Engineer | tasks, design | Both samples failed twice on Haiku: the three-way question, and finishing a left-over held item before new work. Open the pull request as it is, sample further, or revise the rules text? | blocks this change | For the lead. Recommended: before any rewording, run both once on Sonnet, sample 1 with a feature that belongs to no row, and judge the text on that. A rewording changes the patch the owner approved (Q5) and goes back to the Architect and the owner. |
+
 ## Lead notes
 
 - Build (session `3507e5b7-72b2-4d19-8513-877765c47a96`): branch rebased onto main (`cc47120`); `git apply --check`
