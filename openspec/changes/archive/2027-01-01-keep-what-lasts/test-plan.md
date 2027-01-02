@@ -47,7 +47,7 @@ keeps old words is shown able to fail with a planted copy.
 | The user says yes | unit: `kc` "Items" | add: save what the Architect leaves out, with why (not in design 9's table) |
 | No page fits | unit: `kc` "Items" | new page and doc-map row on the line |
 | A yes inside a change | unit: `kc` "Inside a change" | |
-| A yes in an apprentice session | unit: `ap`, new; `kc` | G2 for the skill; `kc` asserts the README limits the wait to a delivery-flow run |
+| A yes in an apprentice session | unit: `ap`, new; `kc` | G2 for the skill; `kc` asserts the README's "Inside a change" sentence, and that a skill or session rules may hand edits over (Q26) |
 | The pre-archive review | unit: `kc` step 7 | architecture doc, design decisions, `none: <why>`, lines added and removed, over 10 |
 | A yes outside a change | unit: `kc` "Outside a change" | |
 | The Architect made the edit | unit: `kc` "Outside a change" | Product reads the diff |

@@ -1,7 +1,7 @@
 # lead-run-rules Specification
 
 ## Purpose
-What the lead does around a merge and for a role with no shell: merge only once the project's checks are seen registered and passed, remove the builder's worktree and branch afterwards, keep small fixes in the builder's worktree and shared status docs out of builders' hands, commit for a role with no shell as written, keep its notes above Owner decisions with Rounds last, and repoint an archived change's relative links with the profile's command, or by a fixed rule when it names none, so no one repeats these steps by hand. Two tests (`names.test.mjs` and `installed-tree.test.mjs`) read the skill's file, but only for project names, relative links and backticked file names; no test checks these rules, and each scenario is checked by a read or a named git command.
+What the lead does around a merge and for a role with no shell: merge only once the project's checks are seen registered and passed, remove the builder's worktree and branch afterwards, keep small fixes in the builder's worktree and shared status docs out of builders' hands, commit for a role with no shell as written, keep its notes above Owner decisions with Rounds last, and repoint an archived change's relative links with the profile's command, or by a fixed rule when it names none, and repoint links to the moved folder from other docs, so no one repeats these steps by hand. Two tests (`names.test.mjs` and `installed-tree.test.mjs`) read the skill's file, but only for project names, relative links and backticked file names. `keep-what-lasts.test.mjs` pins the text of the other-docs repoint in `delivery.md`; no test checks the other rules, and each scenario is checked by a read or a named git command.
 ## Requirements
 ### Requirement: The lead merges only after the project's checks are seen registered and passed
 The lead SHALL merge a pull request only once the project's checks have shown up and then passed, if the project has any. A "no checks" result SHALL NOT count as a pass. A project with no checks SHALL NOT be blocked from merging. If checks never show, the lead SHALL look for a merge conflict with the main branch instead of waiting as if it hung.
@@ -126,4 +126,15 @@ After `openspec archive` moves a change folder one level down, the lead SHALL re
 - **WHEN** the Engineer builds a scratch folder outside the repository laid out as an archived change, holding the design's fixture (same-folder, file, anchored, reference-style, directory, broken-in-both-places, resolves-both-ways, web, `#`, absolute-path and quoted links), and follows step 9 as written
 - **THEN** the links to files, a link with an anchor, a reference-style definition and a directory link, each broken by the move with its target present, gain one `../` (the anchor kept); the broken-in-both-places link is left and listed; the resolves-both-ways and same-folder links are left; the web, `#`, absolute-path and quoted links are untouched
 - **AND** the Engineer's notes record the run and the comparison with an expected copy written first (a manual run, not `npm test`; review step: read the notes)
+
+### Requirement: At archive the lead repoints links to the moved folder from other docs
+After `openspec archive` moves a change folder, the lead SHALL also search the other docs for the folder's name (`git grep`) and repoint their links to it. It SHALL do this whether or not the profile names a repoint command: the rule that a named command runs "and nothing else" covers the folder's own links only.
+
+#### Scenario: Another doc links into the change
+- **WHEN** a doc outside the change folder links to a file in it and the change is archived
+- **THEN** the link is repointed to the archived folder
+
+#### Scenario: The profile names a command
+- **WHEN** the profile names a repoint command
+- **THEN** step 9 in `delivery.md` still has the lead repoint the links from other docs (review step)
 

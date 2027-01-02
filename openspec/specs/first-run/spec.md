@@ -1,7 +1,7 @@
 # first-run Specification
 
 ## Purpose
-A new project starts from an empty doc map to an approved vision, strategy and roadmap with the top ready item named, using only the planning layer, and a planning-only install is never pointed at a step it does not have.
+A new project starts from an empty doc map to an approved vision, strategy and roadmap with the top ready item named, and to a seeded architecture doc and first knowledge page for roles to read, using only the planning layer, and a planning-only install is never pointed at a step it does not have.
 ## Requirements
 ### Requirement: A new project has a first run
 The planning layer SHALL define a first run for a new project: after the install and once the profile's doc map names the vision and roadmap files, a planning run drafts the vision and strategy, in short, and then a first roadmap using the roadmap-review mode. The owner SHALL approve the vision, the strategy and the roadmap, and SHALL order the roadmap.
@@ -16,10 +16,10 @@ The planning layer SHALL define a first run for a new project: after the install
 - **THEN** the draft is not approved until the owner says so
 
 ### Requirement: The first run ends at a named top ready item
-The first run SHALL end at the approved vision, strategy and roadmap, with the roadmap's top ready item named. It SHALL stop there. Its text SHALL NOT name a delivery step or `team-lead`; starting work on an item belongs to the delivery layer.
+The first run SHALL end at the approved vision, strategy and roadmap, and the approved docs it seeded for roles to read, with the roadmap's top ready item named. It SHALL stop there. Its text SHALL NOT name a delivery step or `team-lead`; starting work on an item belongs to the delivery layer.
 
 #### Scenario: The run ends at the handover
-- **WHEN** the owner has approved the three docs
+- **WHEN** the owner has approved the vision, strategy, roadmap and seeded docs
 - **THEN** the run names the roadmap's top ready item and ends
 - **AND** it starts no work on that item
 
@@ -51,4 +51,19 @@ With the delivery layer installed, `team-lead` SHALL point a project whose roadm
 #### Scenario: A ready item exists
 - **WHEN** `team-lead` is started on a project whose roadmap has a ready item
 - **THEN** it works as it does today, and the pointer to the planning lead does not apply
+
+### Requirement: The first run seeds what roles will read
+Before it ends, the first run SHALL have the Architect draft an architecture doc (shape, data, stack, decisions) and Product a first knowledge page (who uses the product, their words, how their world works), each short, with its doc-map row, for the owner to approve. Both SHALL hold only what the owner said and the repository shows. An unknown SHALL stay a one-line question and SHALL NOT be guessed. A doc the map already names SHALL be kept, never overwritten or doubled. Product's planning skill SHALL let it write that first page when asked.
+
+#### Scenario: A new project
+- **WHEN** the first run reaches its end on a project whose map names no architecture doc and no knowledge page
+- **THEN** both are drafted, each with its doc-map row, and put to the owner for approval
+
+#### Scenario: A doc already named
+- **WHEN** the doc map already names an architecture doc or knowledge page
+- **THEN** that doc is left as it is and no second one is made
+
+#### Scenario: Something is unknown
+- **WHEN** neither the owner nor the repository says what a section needs
+- **THEN** the doc holds a one-line question, not a guess
 

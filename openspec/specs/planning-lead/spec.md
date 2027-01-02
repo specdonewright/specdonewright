@@ -1,7 +1,7 @@
 # planning-lead Specification
 
 ## Purpose
-Planning runs have one runner: the planning lead names the run, calls Product and the Architect (except in a meeting run, which calls no agent until the close and then only Product), keeps the notes and the round cap (a meeting run has neither), asks the owner one question at a time, and hands over at approved docs.
+Planning runs have one runner: the planning lead names the run, calls Product and the Architect (except in a meeting run, which calls no agent until the close and then only Product), keeps the notes and the round cap (a meeting run has neither), asks the owner one question at a time, and hands over at approved docs. Its handoffs name the knowledge pages and architecture sections a run touches, and before stopping it lists what was said that lasts, which the Architect admits and edits on the owner's yes.
 ## Requirements
 ### Requirement: The planning lead runs planning
 The planning layer SHALL include a planning lead that runs these planning runs: vision and strategy creation, roadmap creation (the first run), reviews of the roadmap, vision and strategy using the roadmap-review mode, and the meeting run, which the owner asks for when planning with the team in the room. In every run except the meeting run it SHALL call Product and the Architect for their work and SHALL NOT do their work itself. In a meeting run it SHALL call no agent during the meeting, as set out in the requirement "The meeting run calls no agents during the meeting".
@@ -202,4 +202,20 @@ A meeting run SHALL end when the person running the session closes it by saying 
 - **WHEN** a session ends with `[not final]` still in the roadmap
 - **THEN** the next meeting run starts by listing each `[not final]` it finds
 - **AND** asks the room to close or settle them
+
+### Requirement: The planning lead names the pages and keeps what was said
+The planning lead SHALL name in its handoffs the architecture sections and knowledge pages the run touches. Before stopping, it SHALL check for lasting facts the owner or the room said and list them under the README's capture rule, or say none and why. It SHALL edit no knowledge page or architecture doc itself; on the owner's yes the Architect admits and edits. In a meeting run the facts SHALL be listed in the closing message, and the Architect MAY be called only after that message and the owner's yes, so no agent is called during the meeting and the closing message still lists Product as the only agent called.
+
+#### Scenario: A handoff in a planning run
+- **WHEN** the planning lead hands work to Product or the Architect
+- **THEN** the handoff names the architecture sections and knowledge pages the run touches
+
+#### Scenario: Facts at the end of a run
+- **WHEN** the owner has said something lasting and the run is about to stop
+- **THEN** the planning lead lists it and asks, and starts the Architect only on a yes
+
+#### Scenario: A meeting run
+- **WHEN** a meeting is closed in which the room said something lasting
+- **THEN** the closing message lists it and shows Product as the only agent called
+- **AND** the Architect starts only after that message and the owner's yes
 

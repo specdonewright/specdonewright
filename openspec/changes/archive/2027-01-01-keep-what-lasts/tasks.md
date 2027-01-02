@@ -24,8 +24,8 @@ Starts only after `add-apprentice` is archived. If that happens before group 1 i
 
 ## 3. Archive pull request [agent: team-architect]
 
-- [ ] 3.1 Add S8 to `docs/VISION.md`, and update the R52 row in `ROADMAP.md` with its state at that time.
-- [ ] 3.2 Add a `CHANGELOG.md` "Unreleased" entry, with the note to run a roadmap review after upgrading.
-- [ ] 3.3 In the profile's `knowledge` row, make the link text its subject.
-- [ ] 3.4 Correct the stale Purpose lines of the `knowledge-capture`, `knowledge-home`, `first-run`, `roadmap-review-mode` and `planning-lead` specs.
-- [ ] 3.5 Run this change's own knowledge capture under the new rule and report it as one sample, not as proof that roles follow it.
+- [x] 3.1 Add S8 to `docs/VISION.md`, and update the R52 row in `ROADMAP.md` with its state at that time.
+- [x] 3.2 Add a `CHANGELOG.md` "Unreleased" entry, with the note to run a roadmap review after upgrading.
+- [x] 3.3 In the profile's `knowledge` row, make the link text its subject.
+- [x] 3.4 Correct the stale Purpose lines of the `knowledge-capture`, `knowledge-home`, `first-run`, `roadmap-review-mode` and `planning-lead` specs.
+- [x] 3.5 Run this change's own knowledge capture under the new rule and report it as one sample, not as proof that roles follow it.

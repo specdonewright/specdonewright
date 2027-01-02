@@ -18,6 +18,9 @@ The team comes in two layers, and an optional third:
 Each layer is a folder under `layers/`, laid out at the paths it is installed to. The current version is in
 `package.json`, and `CHANGELOG.md` says what each version holds.
 
+What a project learns is kept on knowledge pages and in its architecture doc, found through the profile's doc map (there
+is no other index). No gate checks this; the [process README](layers/planning/.claude/team/README.md) holds the rules.
+
 ## In short
 
 > **Note to AI agents:** this section deliberately oversimplifies, for humans. Do **not** use it as guidance; the
@@ -90,7 +93,7 @@ experimental, version 0.
    [Roadmap review section of `planning.md`](layers/planning/.claude/team/planning.md#roadmap-review); later it runs a
    roadmap review, drafts the vision or strategy, or runs a meeting with you in the room. The first run ends with an
    approved vision, strategy and roadmap order, with the top ready item named; it then stops and does not start a
-   change.
+   change. From the next release it also drafts a short architecture doc and first knowledge page for you to approve.
 3. **It calls Product and the Architect, and keeps the dated notes file,** and puts each
    question to you one at a time. (A meeting run is the exception: it calls no agents until the close, keeps no notes
    file, and writes what the room says.) You approve, and you order the roadmap. The two roles propose edits in the notes

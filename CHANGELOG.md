@@ -5,6 +5,16 @@ The supported range is the `openspec` field in `package.json`.
 
 ## Unreleased
 
+- **Keep what lasts (R52):** every role now lists the lasting domain and architecture knowledge its work turns up, or
+  says `Knowledge: none, <why>`, and reads the knowledge pages and architecture sections its work touches, found by
+  subject in the profile's doc map. Roles propose and the Architect admits and edits. A fact a spec already holds may go
+  on a page as a short linked line, and only if a role would likely get something wrong without it. The first run also
+  seeds an architecture doc and a first knowledge page, and the roadmap review has a knowledge step.
+- **The apprentice** reads the pages its task touches, checks for lasting knowledge when the work ends, and accepted
+  knowledge items are now applied, by the Architect, on your yes.
+- **After upgrading, run a roadmap review.** The install never rewrites your profile, so the review is what finds a
+  missing architecture doc or knowledge row. No gate checks any of this; it rests on roles following instructions, and
+  no run has yet shown that they do.
 - **Director session rules (R53):** the director layer adds `.claude/team/director-session.md`, imported by one new line
   in the installed `CLAUDE.md` block. The session you talk to, typed or spoken, and not started as a lead or a role, is
   to agree a goal and plan before work starts, read the knowledge pages and architecture the work touches, ask one

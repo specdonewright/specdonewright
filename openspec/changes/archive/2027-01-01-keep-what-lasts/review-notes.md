@@ -24,17 +24,19 @@
   owner's.
 - **The Director change** (`add-director-sessions`) is being proposed beside this one and will point to this change's
   core rule. Do not write Director session rules here.
-- **Next step:** group 2 is at the merge checkpoint. After the merge: rebase, then the archive (tasks group 3, Q26,
-  usage, trials log).
+- **Next step:** both groups are merged (#61, #64). The archive pull request stops at its checkpoint; after that merge
+  the change is archived.
 - **Writing under `.claude/` through the shell (owner decision 15):** allowed for product source under `layers/` (and
   `templates/` if the same refusal appears), in this change and `add-director-sessions` only, by a patch applied with
   `git apply` or by a script. Never the installed copy under this repository's own top-level `.claude/`, never settings
-  or permission files, never `.git/`. Record in these notes each file written this way and how.
-- **Less red tape (owner decision 15; this reading is the Director's):** take the shortest path that still gives a
-  correct result. Do not stop for a decision these notes already settle; combine small review rounds where a role would
-  only confirm; keep a checkpoint only before a merge. Not eased: the team gate passes; tests pass and are reported as
-  run; two leak passes before any push or pull request; the Director reads each diff before a merge; no tag and no
-  release; Security reads production code under `scripts/`.
+  or permission files, never `.git/`. Record in these notes each file written this way and how. For these two
+  changes only: the permission mode's guard on `.claude/` paths was catching this product's own source under `layers/`.
+  It is not a standing rule, and the process has no stated way through this yet.
+- **Fewer stops, for this change and `add-director-sessions` only (owner decision 15; this reading is the Director's):**
+  do not stop for a decision these notes already settle; combine small review rounds where a role would only confirm;
+  keep a checkpoint only before a merge. Unchanged: the team gate passes; tests pass and are reported as run; two leak
+  passes before any push or pull request; the Director reads each diff before a merge; no tag and no release; Security
+  reads production code under `scripts/`. This is not a standing rule and nothing of it ships.
 - **First trial:** this repository runs on the process itself, and its doc map has `architecture` as the README and one knowledge page of
   31 lines after six archived changes. At archive, apply the new rule to this change honestly (Capturing knowledge:
   roles propose, the Architect admits and edits). That is its first trial.
@@ -252,6 +254,41 @@ Knowledge: none, the review checked shipped wording against its approval and tur
 
 Knowledge: none, this review compared shipped wording with its approval and learned nothing new about the product.
 
+## Architect: pre-archive review and group 3 (round 1)
+
+- No blocker or high. Nothing needs code; no task added. Tasks 3.1-3.5 done. No test was run in this step.
+- Q26 (closed, non-issue): no README words, no code. "Inside a change" is right for the delivery flow, and the
+  apprentice skill's own step hands its yes to the Architect (pinned in `scripts/apprentice.test.mjs`). The test plan's
+  row now says what `kc` asserts.
+- Docs fixed: VISION S8, roadmap R52, CHANGELOG, the profile's knowledge rows (one a page), five spec Purpose lines,
+  README (where knowledge lives; what the first run will also draft).
+- Lines against design decision 1 (`git diff --numstat` from the change's first commit, `layers/`): skills and core +41
+  net, against 44 designed and 48 approved. No file grew more than designed by over 10.
+- The next-up list has six items; R52 is done, so it is not added there.
+- At archive: `docs/knowledge/headless-claude-lead.md` and the R52 row link this folder; repoint both (`git grep`).
+- Not checked: the apprentice and `lead-run-rules` Purpose lines (not in 3.4) were left as they are; the installed
+  `.claude/` copy still has the old rules until the owner reinstalls.
+
+Knowledge capture under the new rule (3.5): one sample, by the session that was told to do it. It is not proof that
+roles follow the rule.
+
+## Knowledge to promote
+
+- A lead run under `dontAsk` is refused edits to this product's own `layers/*/.claude/` source: headless lead page (Q27).
+- Added 2 lines to `docs/knowledge/headless-claude-lead.md`, removed 0.
+- Knowledge is found through the doc map, with no other index, and no gate checks it: architecture doc (README, design
+  and proposal item 7).
+- Added 4 lines to `README.md`, removed 1: 3 new for this item, 1 rewrapped by the first-run docs fix.
+- Left out: tests that install from `HEAD` or forbid role names in planning files (the tests show it); a MODIFIED delta
+  replacing the whole requirement (OpenSpec's behaviour, not this product's); the shell writes (run narrative).
+
+## Architect: final check (round 1)
+
+- No blocker or high, and nothing needs a decision. Fixed: the `keep-what-lasts` spec's Purpose; the `apprentice` and
+  `lead-run-rules` Purposes (left stale by the archive); the owner queue's `knowledge-capture` check, which expected
+  silence where this change has `Knowledge: none, <why>`.
+- `openspec validate --specs`: 28 passed, 0 failed. `npm test` was not run in this step.
+
 ## Lead notes
 
 - Lead (2027-01-01): owner decisions are kept as short paraphrases; the proposal's Why is worded generally (approved
@@ -262,7 +299,7 @@ Knowledge: none, this review compared shipped wording with its approval and lear
   code. Knowledge items from reports so far: none.
 - Lead (2027-01-01), **ESCALATED, Q27:** group 1 (#61), `add-apprentice` (#60) and `amend-line-cap` (#59) are merged;
   the branch is fast-forwarded to main. Group 2 waits on one edit the harness refuses: a file under a `.claude/` folder,
-  protected in don't-ask mode ([knowledge](../../../docs/knowledge/headless-claude-lead.md)), here the product source.
+  protected in don't-ask mode ([knowledge](../../../../docs/knowledge/headless-claude-lead.md)), here the product source.
   The lead did not write it through the shell. The edit is a patch, checked with `git apply --check`, kept uncommitted
   at `.director/status/keep-what-lasts-group2.patch` in the main checkout. Options: (a) recommended: the owner or
   Director applies it from the change's worktree and relaunches; (b) they say the lead may apply it through the shell;
@@ -273,7 +310,19 @@ Knowledge: none, this review compared shipped wording with its approval and lear
   That is the route not taken here; the merged text was reviewed, how it was written was not recorded.
 - Knowledge to promote: none, the protected-path behaviour this run met is already on the headless lead page.
 
-Usage: missing: this session's dollar figure is written when it ends (cost to add).
+Usage: missing: the archive session's dollar figure is written when it ends (cost to add).
+
+- Through `team-usage` at the archive: `862fc53f` $5.64, `36d091c9` $0.94 and `5fdea1ff` $0.89 recorded (final
+  cost-states), $7.48 recorded in all, which replaces the part-way notes below. Missing: the archive session
+  `b9fe846a-8c06-409c-b663-64cb3ef25260`.
+- Archive session, part way, Sonnet tokens in / out / cache read / cache write: main session 18 / 4,748 / 433,957 /
+  59,447; Architect (pre-archive and group 3, 1.9 min) 28 / 18,056 / 910,667 / 99,831.
+- Lead (2027-01-01): group 2's pull request (#64) is merged; the branch is fast-forwarded to main. SQE is not called at
+  archive: there is no living test plan and no help to update.
+- Links repointed after `openspec archive`: `../../../docs/VISION.md` to `../../../../docs/VISION.md` (proposal);
+  `../../../docs/knowledge/headless-claude-lead.md` to `../../../../docs/knowledge/headless-claude-lead.md` (these
+  notes). Outside the folder, the links from `ROADMAP.md`, the headless lead page and the trials log now name the
+  archive path. None left unresolved.
 
 - Session `862fc53f-d614-46cf-b04e-5c299a48ab8a` (to the group 1 checkpoint): $5.64 recorded (its cost-state, through
   `team-usage`), filling the earlier "cost to add".
@@ -296,6 +345,14 @@ Usage: missing: this session's dollar figure is written when it ends (cost to ad
 - Lead (2027-01-01): rated **Complex** (changes the schema template, how roles hand off, two layers), so the Architect's
   first review and design run on Opus. The proposal review and the design are one Architect run, to save a run; both
   are still done. Data and Backend are not used (profile).
+
+- Archive session, later, same order: main session 32 / 10,677 / 1,020,407 / 74,990 (part way); final check
+  (Architect, 0.9 min) 24 / 8,330 / 682,702 / 76,316; leak readers 8 / 1,068 / 88,059 / 55,602 and 14 / 2,125 / 286,547
+  / 59,565.
+- Lead (2027-01-01), **checkpoint before merge:** the archive pull request is open for the Director to read; it is not
+  merged. Before the push: `npm test` 463 tests, 461 pass, 0 fail, 2 skipped; `team:check` and `team:gate` (against
+  main) passed; two leak passes, no personal or private information. Security not needed: no production code. No tag
+  and no release.
 
 ## Owner decisions
 
@@ -323,10 +380,8 @@ Each line is a short paraphrase.
   test, the vision wording, `Knowledge: none, why` on every session, apprentice items applied, roadmap row R52 first on
   the ready list, all items, the "Keeping it small" group), then archiving the two finished changes, building this one,
   and the Director change after it.
-- 2027-01-01 (15), answer to Q27: the Director put its three options and recommended (b), scoped: the two leads may
-  write product source files under `layers/` through the shell for this change and `add-director-sessions`, since the
-  permission mode refuses edits to any path under a `.claude/` folder and that catches the product's own source; the text
-  still stops at a checkpoint for the Director to read before any merge. Allowed, adding that security and other red tape
-  should be eased to get these changes in.
+- 2027-01-01 (15), answer to Q27: the Director put its three options and recommended (b), scoped to product source under
+  `layers/` for this change and `add-director-sessions`, the text still read by the Director before any merge. Allowed,
+  for these two changes only.
 
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1

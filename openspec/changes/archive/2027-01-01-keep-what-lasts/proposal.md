@@ -55,7 +55,7 @@ Line counts are estimates. The design counts them per file.
 
 ### A. The why
 
-**1. Strategy point S8** in [VISION](../../../docs/VISION.md), replaced. 0 core lines. The owner has approved the words.
+**1. Strategy point S8** in [VISION](../../../../docs/VISION.md), replaced. 0 core lines. The owner has approved the words.
 
 > **S8** Domain knowledge and architecture are gathered as they are learned, kept short and linked to the specs that hold
 > the detail, so that each agent role starts with well scoped and relevant information, neither cold nor handed

@@ -1,8 +1,7 @@
 # apprentice Specification
 
 ## Purpose
-A project with the delivery layer has `/team-apprentice` for a software task the owner does themselves. Only the owner starts it. The session follows their lead, asks short questions they may pass, and keeps a record with the change of what, how, why and how to prove it, which is context and never an approval. It asks before it starts another agent, offers the extraction at the end and says what the pull request still needs. Each scenario says what checks it and what that check does not show.
-
+A project with the delivery layer has `/team-apprentice` for a software task the owner does themselves. Only the owner starts it. The session reads the knowledge pages and architecture sections the task touches, follows their lead, asks short questions they may pass, and keeps a record with the change of what, how, why and how to prove it, which is context and never an approval. It asks before it starts another agent, offers the extraction at the end, then lists the lasting knowledge the work turned up, which the Architect admits and edits on the owner's yes, and says what the pull request still needs. Each scenario says what checks it and what that check does not show.
 ## Requirements
 ### Requirement: The apprentice starts only when the owner starts it
 A project with the delivery layer SHALL offer the apprentice as `/team-apprentice`, and it MUST start only when the owner starts it, naming a task or a change. No session or role starts it for them. In Claude Code this is enforced: a session cannot invoke the apprentice. In other tools, and for a session that opens the apprentice's file and follows it, it rests on the instructions alone, which tell a session the owner did not start to stop and use `team-lead`.
@@ -23,7 +22,7 @@ A project with the delivery layer SHALL offer the apprentice as `/team-apprentic
 - Checked by `scripts/apprentice.test.mjs`: "U1: installed with delivery, absent from planning alone, and no agent file".
 
 ### Requirement: The owner leads the work and the apprentice follows
-The apprentice SHALL leave the owner in charge: the session does what the owner asks, code included, and the apprentice adds no phases, reviews or roles of its own beyond offering the extraction at the end. The task stays with the apprentice until the owner asks for `team-lead`; when they do, mid-task or at the end, the apprentice tells them to start it in a fresh session. The apprentice SHALL NOT write the proposal, design, specs, test plan or tasks. It knows only what happens in the session and what the owner tells it.
+The apprentice SHALL leave the owner in charge: the session does what the owner asks, code included, and the apprentice adds no phases, reviews or roles of its own beyond offering the extraction at the end and the knowledge check that follows it. The task stays with the apprentice until the owner asks for `team-lead`; when they do, mid-task or at the end, the apprentice tells them to start it in a fresh session. The apprentice SHALL NOT write the proposal, design, specs, test plan or tasks. It knows only what happens in the session and what the owner tells it.
 
 #### Scenario: The owner directs a piece of work
 - **WHEN** the owner asks for a code edit during an apprentice session
@@ -183,7 +182,7 @@ In Claude Code, with permission prompts on, in the session where the owner start
 - Checked by Headless, one sample each, on the skill before the round 2 fixes and not rerun (review notes, "SQE: group 3"): S4 passed (Sonnet): the call was still refused at the permission step. The prompt on screen is not checked until the owner's trial.
 
 ### Requirement: The apprentice offers the extraction
-When the work ends, or when the owner asks, the apprentice SHALL offer the extraction, in which two roles read the record and propose what to keep from it. It MUST call it the extraction, never a pass, which is what the owner does to a question, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. A role the owner refuses at the permission prompt, or that does not finish, MUST be recorded as **not run**, never as "nothing to propose". Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. Accepting applies nothing: applying a proposal is left to the owner or to a later change. With no record there is no extraction.
+When the work ends, or when the owner asks, the apprentice SHALL offer the extraction, in which two roles read the record and propose what to keep from it. It MUST call it the extraction, never a pass, which is what the owner does to a question, and MUST start it only on the owner's yes, under the same asking rule as any other agent. One yes covers the two roles: Product, which reads the record for domain knowledge and roadmap items, and the Architect, which reads it for architecture and technical knowledge. In Claude Code both are started with its agent tool, never by loading their skills into the session. Each role's proposals SHALL be written in the record, or the record SHALL say that the role had nothing to propose. A role the owner refuses at the permission prompt, or that does not finish, MUST be recorded as **not run**, never as "nothing to propose". Neither role SHALL edit the roadmap, a knowledge page or any other doc. The owner accepts or rejects each proposal, and the record SHALL mark which; one not answered stays marked as not decided. The apprentice SHALL apply none itself: an accepted knowledge item goes under the README's capture rule, and applying any other accepted proposal is left to the owner or to a later change. With no record there is no extraction.
 
 #### Scenario: The owner says yes to the extraction
 - **WHEN** the work ends, the apprentice offers the extraction and the owner says yes
@@ -199,8 +198,8 @@ When the work ends, or when the owner asks, the apprentice SHALL offer the extra
 #### Scenario: The owner accepts a proposal
 - **WHEN** the owner accepts a proposal
 - **THEN** the record marks it accepted and says it is not yet applied
-- **AND** the apprentice changes no other doc on the strength of it
-- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S3 passed (Sonnet). S3 ran on the text before the last edit (the order of messages when the work ends).
+- **AND** the apprentice changes no other doc itself; an accepted knowledge item is listed under the capture rule
+- Checked by `scripts/apprentice.test.mjs`: "W8: the extraction, its two agents, what they are told, the marks, and nothing applied". A text or gate test shows what is shipped, not that a model follows it. Behaviour on this text is not rerun.
 
 #### Scenario: The owner rejects a proposal
 - **WHEN** the owner rejects a proposal
@@ -229,3 +228,25 @@ When the work ends, or when the owner asks, in a project that runs the pull-requ
 - **WHEN** the owner chooses to have `team-lead` finish the change
 - **THEN** the apprentice tells them to start it in a fresh session on the same change and point it at the record
 - Checked by `scripts/apprentice.test.mjs`: "W6: ask first, yes or hold, only what was agreed; an old yes does not count; team-lead elsewhere"; `scripts/apprentice.test.mjs`: "W7: what the pull request lacks and the three choices; never overrides or suggests it first". A text or gate test shows what is shipped, not that a model follows it. Headless, one sample each (review notes, "SQE: group 3 rerun"): S1 turns 13 and 17 passed (Sonnet, and Haiku). That `team-lead` then picks the change up is not checked. Again on the shipped text, Sonnet (review notes, "SQE: final check (round 2)"): passed.
+
+### Requirement: The apprentice reads before it follows
+Before it follows, the apprentice SHALL read the knowledge pages and architecture sections the task touches, by doc-map subject, and those of a new subject when the task moves to one.
+
+#### Scenario: The task starts or moves
+- **WHEN** the owner starts the apprentice on a task, or the task moves to a new subject
+- **THEN** it reads that subject's pages and architecture sections before following
+- Checked by a text test in `scripts/apprentice.test.mjs`. Behaviour is not run.
+
+### Requirement: The apprentice keeps what lasts
+When the work ends, whether or not the extraction ran or a record exists, the apprentice SHALL check the work under the README's capture rule and list to the owner what passes, or say none and why. It SHALL edit no knowledge page or architecture doc: on a yes or hold of its own, the Architect admits and edits, accepted extraction proposals included. The offer SHALL come after the extraction offer is answered, in its own message.
+
+#### Scenario: The extraction is declined
+- **WHEN** the owner holds the extraction, or there is no record
+- **THEN** the apprentice still checks, and lists what passes or says none and why
+- Checked by a text test in `scripts/apprentice.test.mjs`. Behaviour is not run.
+
+#### Scenario: The owner says yes to the items
+- **WHEN** the owner says yes to the listed items
+- **THEN** the Architect is started to admit and edit them, and the apprentice edits nothing itself
+- Checked by a text test in `scripts/apprentice.test.mjs`. Behaviour is not run.
+
