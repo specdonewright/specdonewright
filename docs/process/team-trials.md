@@ -4,6 +4,28 @@ One entry per change SpecDoneWright's own team runs, scored on the [profile's ru
 about developing SpecDoneWright stay here; lessons about the team itself become [findings](../findings/README.md). Open
 owner scores are in the [owner queue](owner-queue.md).
 
+## 2027-01-02 one-home-for-ideas
+
+R55: what outlasts a Director session is kept in the roadmap; "park" and the next-session list are gone, and the roadmap
+review goes through each idea.
+
+| Item | Score |
+|------|-------|
+| Works | 1: tests and the gate passed; both samples failed on the small model, one pass each on the larger one; the wrap-up write-up never run end to end |
+| Matches the intent *(owner)* | |
+| Rework | 1: the proposal took a second round, then a revision to the owner's answers; the code review found no blocker |
+| Reviews found real problems *(owner)* | |
+| Escalations and manual prompts *(owner)* | |
+| Worth the cost *(owner)* | |
+
+Recorded: $7.46 for the three sessions up to the merge (the archive session's cost to add); tokens per role in the
+[notes](../../openspec/changes/archive/2027-01-02-one-home-for-ideas/review-notes.md#lead-notes). Opus for the
+Architect's first review and design, Sonnet otherwise. Rounds: proposal 2, specs 1, tasks 1, code 1. Skipped roles:
+Data, Backend, Security (no production code). Owner questions: Q1, Q2, Q5, Q6 and Q24; manual steps: the patch's yes
+and the Director's pull request reads. Baseline: parked lines that no rule read again; no figure was measured. Judge at
+the first real Director session on a release that holds it. Reopens if the question does not offer all three choices or a
+left-over held item is not finished before new work, on the model in use. Escapes: none known yet.
+
 ## 2027-01-02 cover-other-tools
 
 R54: a director install's `AGENTS.md` block points to the session rules, the block's limit became soft (10, up to 12

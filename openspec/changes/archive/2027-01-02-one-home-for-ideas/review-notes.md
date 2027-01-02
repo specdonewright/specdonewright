@@ -5,10 +5,13 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 - **Planning is done** (proposal, design, specs, test plan, tasks; all reviews without blockers). Q5 and Q6 are
   answered (2027-01-02, Owner decisions), which settles task 0.1.
-- **Now (waiting for the owner):** build and review are done (groups 1 and 2; SQE review without blockers in `layers/`
-  or `scripts/`). At the checkpoint: the Director reads the pull request, and the owner answers **Q24** (ship with the
-  Haiku sample failures recorded, which the Engineer and the lead recommend, or reword the rules, which goes back to the
-  Architect and the owner). Merge only after "merge" and CI; then the archive with its own checkpoint.
+- **Now (archive):** the build is merged (pull request 72; main at `ce82077`) and **Q24** is answered: ship as it is. The
+  Director compared the three files under `layers/` with the approved patch line for line (identical), ran the gate
+  (passed, groups 0, 1, 2) and `npm test` (510 passed, 0 failed, 2 skipped); the GitHub check passed.
+- **Archive:** done (Lead notes, Archive). Left: the leak passes, the archive pull request, then stop at the checkpoint.
+  No tag, no release.
+- **For the changelog and the trials entry (Q24), say the same in both:** both samples failed on the small model; one
+  pass each on the larger one; the wrap-up write-up never run end to end. Claim nothing beyond that.
 - **Before building:** bring the branch up to main (`cc47120`) and rerun `git apply --check`. Since the branch was cut,
   main took `cover-other-tools`, build and archive (the director layer's `AGENTS.md` block source with one pointer line,
   the soft block limit, README, row R54, an `Unreleased` changelog section, a trials entry), and four roadmap ideas under
@@ -328,7 +331,7 @@ the feature belongs to no roadmap row. It therefore differs from the Haiku sampl
 - Cost: $0.053 (sample 1), $0.074 (sample 2), $0.127 in all; about 7 s and 17 s.
 - One pass each on one model. It does not show that the text is reliable there, and Haiku's failures stand.
 
-Q24 stays open for the owner.
+Q24 was put to the owner; the answer is in its row below.
 
 Not checked: any model but these two; a Haiku run with a feature that belongs to no row; a second prompt or seed; the wrap-up write-up (Product run, worktree, reading, pull
 request); an unmerged `Sent` pull request; interactive or spoken sessions; a tool that cannot start agents; Copilot;
@@ -336,7 +339,7 @@ whether the same prompts pass or fail on the rules as they were before this chan
 
 | # | Raised by | Artifact | Question | Triage | Resolution |
 |---|-----------|----------|----------|--------|------------|
-| Q24 | Engineer | tasks, design | Both samples failed twice on Haiku: the three-way question, and finishing a left-over held item before new work. Open the pull request as it is, sample further, or revise the rules text? | blocks this change | For the owner. The recommended Sonnet pair was run: both passed, once each (above). The choice left is whether to ship with the Haiku failures recorded (recommended) or reword for the smaller model. A rewording changes the patch the owner approved (Q5) and goes back to the Architect and the owner. |
+| Q24 | Engineer | tasks, design | Both samples failed twice on Haiku: the three-way question, and finishing a left-over held item before new work. Open the pull request as it is, sample further, or revise the rules text? | blocks this change | **ANSWERED** (owner, 2027-01-02): ship as it is, with the Haiku sample failures recorded; no rewording. As the Director recommended: Director sessions run on the larger models, where the pair passed once each; the first real session on a release holding this is the test. Watch there for two things (the question offers all three choices; a left-over held item is finished before new work) and reword only if either fails on the model in use. |
 
 ## SQE, review round 1 (tasks 3.1 and 3.2)
 
@@ -351,6 +354,35 @@ whether the same prompts pass or fail on the rules as they were before this chan
 - The text tests show that the rules ship, not that a model follows them. Unverified: what the test plan lists under
   "Not checked"; on Haiku, the two samples failed.
 - Group 3's boxes are left unticked, as the round 1 tasks entry says.
+
+### Architect, pre-archive review
+
+Round 1. Beyond the planned roadmap row, changelog bullets, trials entry and spec sync. No gap needs code; no new
+question. Knowledge to promote: "none" stands, so no knowledge page changes.
+
+- `README.md`, "Adding the director layer" (docs-only): add that from the release after v0.1.9 there is no parking or
+  next-session list; what outlasts a session goes to the roadmap (idea, item marked next, or note under a row), written
+  at wrap-up in one pull request; old parked lines are sorted once with the owner.
+- `docs/ideas/director-role.md`, "Planning" (docs-only): it still sends what the owner says to a "planning inbox" and
+  changes no roadmap row. Say that what is to outlast a session is held in the session record and written to the roadmap
+  by Product at wrap-up, with no inbox; keep the planning-lead launch for placing and patterns.
+- `docs/ideas/director-role.md`, "Docs" (docs-only): drop "the planning inbox" from what the Director edits.
+- `docs/ideas/team-routines.md`, "Builds on" (docs-only): replace "goes to a planning inbox" with "is held and written to
+  the roadmap at wrap-up".
+- `docs/process/owner-queue.md`, "Manual steps waiting" (docs-only): the Q24 watch has no home outside this change. Add:
+  in the first real Director session on a release holding this, report whether the question offers all three choices and
+  whether a left-over held item is finished before new work; reword only if either fails (link these notes, Q24).
+- `ROADMAP.md`, "Items", row R43 (docs-only, optional): a few words that its start-of-day briefing builds on the new
+  row's session start (see "Architect, proposal round 1"). No reorder.
+- `CHANGELOG.md`, "Unreleased" (docs-only, with the planned bullets): the existing "To get it" and "Profile change needed:
+  none" bullets must also cover this change. Say "park" is gone (breaking), a profile's parked-file setting now only
+  names the old file to sort, and the Ideas step in the roadmap review is planning layer, so planning-only installs get
+  it too.
+- `docs/process/team-trials.md`, the planned entry (docs-only): this alters how work is run, so `delivery.md` step 11 also
+  wants the baseline, when to judge, the reopen figure and an escapes line.
+- Checked, no edit: vision, principles, profile (and `templates/`), knowledge pages, run status, findings README, the other
+  idea docs; `layers/` holds no stale park or next-session rule; `director-layer` still rightly leaves an old parked file
+  alone.
 
 ## Lead notes
 
@@ -410,6 +442,27 @@ whether the same prompts pass or fail on the rules as they were before this chan
 | Leak pass 1 | Sonnet | 16 / 3,769 | 490,268 / 145,729 | 0.4 min |
 | Leak pass 2 | Sonnet | 18 / 4,379 | 608,209 / 107,415 | 0.5 min |
 
+### Archive (session `22ad7e9a-786f-4f89-80ae-adb14fa95e3c`)
+
+- SQE's archive step has nothing to do: the profile has no living test plan and no help docs, so no agent was run.
+- Pre-archive review (Sonnet): docs-only gaps, applied by the lead to README, the two idea docs, the owner queue,
+  CHANGELOG and the trials log. Its optional note on row R43 was left out. Knowledge to promote: none.
+- Archived with `openspec archive`; specs synced; the roadmap row is R55. No `../` link in the archived folder, so none
+  repointed. Group 3's boxes ticked here; the Director's read of the archive pull request (3.4, second half) is the
+  checkpoint still open.
+- Final check (a fresh Architect, Sonnet): fixed proof lines and Purpose sections in the two specs and a link in the
+  owner queue; it reports `openspec validate --specs --strict`, the two changed areas' tests and `team:check` passing.
+- Costs now recorded from `cost-state`, replacing "cost to add" below: session `3602e282` $3.39, `3507e5b7` $2.64.
+  The cost of `cover-other-tools`' archive session was not filled: it is not among the sessions listed from here.
+- Usage, this session before the leak passes, from `team-usage` (summed from the session records). Dollar figure:
+  missing (cost to add).
+
+| Who | Model | in / out | cache read / write | Time |
+|---|---|---|---|---|
+| Main session | Sonnet | 26 / 10,139 | 845,333 / 79,632 | not given |
+| Architect, pre-archive review | Sonnet | 12 / 6,117 | 236,357 / 74,893 | 0.7 min |
+| Architect, final check | Sonnet | 16 / 7,232 | 333,918 / 71,324 | 0.8 min |
+
 ## Owner decisions
 
 - 2027-01-02: close the gap where parked lines are never read again.
@@ -423,6 +476,8 @@ whether the same prompts pass or fail on the rules as they were before this chan
 - 2027-01-02 (Q5): approved as a whole: the patch in `design.md`, the 75-line rules file, +16 net lines for this change,
   and the lead applying the patch through the shell, for this change only.
 - 2027-01-02 (Q6): add the roadmap row at archive, under Unscheduled, with the next free number, worded to match Q1.
+- 2027-01-02 (Q24): ship as it is, Haiku sample failures recorded, no rewording; test it in the first real session on a
+  release holding this, and reword only if either watched behaviour fails on the model in use.
 
 Usage: recorded (tokens; dollar figure missing), figures under Lead notes
 Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 1 · code 1
