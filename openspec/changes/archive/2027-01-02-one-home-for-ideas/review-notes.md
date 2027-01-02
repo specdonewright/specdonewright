@@ -462,6 +462,13 @@ question. Knowledge to promote: "none" stands, so no knowledge page changes.
 | Main session | Sonnet | 26 / 10,139 | 845,333 / 79,632 | not given |
 | Architect, pre-archive review | Sonnet | 12 / 6,117 | 236,357 / 74,893 | 0.7 min |
 | Architect, final check | Sonnet | 16 / 7,232 | 333,918 / 71,324 | 0.8 min |
+| Leak pass 1 | Sonnet | 6 / 1,013 | 50,710 / 48,654 | 0.1 min |
+| Leak pass 2 | Sonnet | 8 / 2,581 | 126,552 / 81,790 | 0.3 min |
+
+- Leak passes on the archive, two fresh Sonnet readers one after the other, over the archive commit, its diff and the
+  pull request text: both clean. Pass 2 also read every file in the archived folder. Only this record and the usage rows
+  (the main session's by then: 40 / 14,202, cache 1,539,147 / 88,065) were committed after them.
+- `npm test` 510 pass, 0 fail, 2 skipped; `team:check` and `team:gate -- origin/main` passed, run by the lead.
 
 ## Owner decisions
 
