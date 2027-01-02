@@ -394,6 +394,22 @@ whether the same prompts pass or fail on the rules as they were before this chan
 | Architect, review | Opus | 12 / 8,071 | 183,003 / 57,771 | 1.2 min |
 | Architect, confirm | Sonnet | 12 / 4,585 | 119,370 / 25,639 | 0.5 min |
 
+- Leak passes before the first push, two fresh Sonnet readers one after the other, over every commit and message on the
+  branch and the pull request text: pass 1 clean (all 16 commits' patches and the text); pass 2 clean (the branch
+  log; it did not read the two earliest design commits' patches on their own, which pass 1 covered, and was given the
+  pull request text as a summary). Only this record and the usage figures were committed after them.
+- Usage, session `3507e5b7-72b2-4d19-8513-877765c47a96` up to the checkpoint, from the `team-usage` skill (summed from
+  the session records). Dollar figure: missing (cost to add).
+
+| Who | Model | in / out | cache read / write | Time |
+|---|---|---|---|---|
+| Main session | Sonnet | 44 / 11,420 | 1,436,449 / 80,234 | not given |
+| Engineer, tests before patch | Sonnet | 14 / 9,190 | 285,833 / 68,571 | 0.9 min |
+| Engineer, headless samples | Sonnet | 50 / 20,658 | 1,543,302 / 83,966 | 3.4 min, first to last record |
+| SQE, review | Sonnet | 14 / 6,393 | 289,466 / 61,339 | 1.1 min |
+| Leak pass 1 | Sonnet | 16 / 3,769 | 490,268 / 145,729 | 0.4 min |
+| Leak pass 2 | Sonnet | 18 / 4,379 | 608,209 / 107,415 | 0.5 min |
+
 ## Owner decisions
 
 - 2027-01-02: close the gap where parked lines are never read again.
