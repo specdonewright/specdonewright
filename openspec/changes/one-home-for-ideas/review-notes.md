@@ -3,8 +3,21 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 ## Next, for the lead
 
-- **Waiting for the owner:** Q1, then Q2 (with Q10's when-to-write choice), then Q6; the yes also closes Q3. The
-  proposal passed review (round 2). Then design (Architect, Opus), which also settles Q5's patch.
+- **Q1 and Q2 answered (2027-01-02): revise the proposal to them**, working through the points below. A revision that
+  follows the answers needs no second approval; stop for the owner only on something new. The proposal as reviewed
+  (round 2) predates them. Then design (Architect, Opus), which also settles Q5's patch.
+- **Still open with the owner:** Q6 (a roadmap row for this change); Q5 (the rules-file patch with its line count, before
+  build).
+- **To work through:**
+  - "Marked next" under the planning rules, where a roadmap has a Ready or Next list and an order the owner approves: the
+    owner agreeing "next session" in a Director session is that approval; say so.
+  - Roadmap edits are Product's, in one run at wrap-up, arriving as one pull request the Director reads.
+  - What a spoken session, and a tool that cannot start agents, do at wrap-up.
+  - A one-time pass for projects that already hold parked lines: every line sorted with the owner into idea, next or
+    dropped; the file then removed or left empty; a profile that moved the parked file still works.
+  - The rules-file patch and its line count (Q5).
+  - Earlier entries that assume a next-session list or an idea-only write-up (Q4, Q8, Q11, Q13, Q15, D1): read them
+    against Q1 and Q2, which win where they differ.
 - **Order (owner):** this change comes after `cover-other-tools`. Planning may overlap; build and merge come after it,
   rebased onto main.
 - **Show the owner the simplest option first.**
@@ -77,8 +90,8 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 | # | Raised by | Artifact | Question | Triage | Resolution |
 |---|-----------|----------|----------|--------|------------|
-| Q1 | Owner, Product | proposal | One layer or two: does park become "push to ideas", or do parked (session) and ideas (project) both stay? What becomes of the parked file, and where do next-session items live? What tells a next-session item (agreed work) from an idea (no agreed place), and where is it kept so the next session reads it? | blocks this change | **ESCALATED.** Recommend: park goes; next-session items (agreed) in the session record, ideas (no agreed time or place) in the roadmap, with the review going through them (Q9). Facts: next-session items are the one exception to "all in the roadmap", on one computer, not backed up or shared, kept short by Q13's limit; moving ideas alone would not get them looked at, so the yes includes Q9's clause. Other options: proposal, "Other options". |
-| Q2 | Product | proposal | The exact question the Director asks, and when: at park time, at wrap-up, or both? It must route an idea to the roadmap, not to parked or next session. | blocks this change | **ESCALATED.** Recommend, once when raised: "That is outside today's goal. Swap it in, save it as a roadmap idea, or keep it for the next session?" plus a recommendation. Wrap-up asks only about unfinished work with no home. Differs from the brief's suggested follow-up question. Choosing "next session" is itself the agreement to do it then; work that belongs to a row or open change is said so, not offered as an idea. Separate choice (Q10): write ideas up at wrap-up (recommended: one agent run, same arrival in the shared roadmap) or right then, as the brief suggested (a run per idea, and an unmerged branch the next session must raise). |
+| Q1 | Owner, Product | proposal | One layer or two: does park become "push to ideas", or do parked (session) and ideas (project) both stay? What becomes of the parked file, and where do next-session items live? What tells a next-session item (agreed work) from an idea (no agreed place), and where is it kept so the next session reads it? | blocks this change | **ANSWERED** (owner, 2027-01-02), not as recommended: one home, the roadmap. Everything that outlasts a session goes there: an idea as a roadmap idea, work agreed for next time as a roadmap item marked next; a small follow-up hangs under the row it belongs to. No parked file. The session record keeps no next-session list, only the wrap-up's single "First" step, so the next session knows where to begin (that part the Director's suggestion, accepted in the answer). Why: a session opens by reading the roadmap and proposing a goal from it, so items marked next become the recommended goals; and the roadmap is committed, so nothing sits on one computer only. |
+| Q2 | Product | proposal | The exact question the Director asks, and when: at park time, at wrap-up, or both? It must route an idea to the roadmap, not to parked or next session. | blocks this change | **ANSWERED** (owner, 2027-01-02). (a) Asked once, when something outside the goal comes up, with a recommendation; the proposed wording accepted except its ending, which the owner set. The question: "That is outside today's goal. Swap it in, save it as a roadmap idea or add as next roadmap item?" (b) The roadmap is written at wrap-up, once, not mid-session: room to think the items through rather than editing it in the middle of changes. This replaces the brief's "right then". Accepted with it, the Director's condition: from the owner's answer each item is held in the session record; the Director does not say it is saved until it is written there; a session that ends without a wrap-up leaves the items in the record, and the next session finishes the job first. |
 | Q3 | Product | proposal, design | The hand-off to Product: what is passed, what is written, and how the roadmap edit reaches main (a parked line is left uncommitted; the roadmap is a shared doc under branch rules). What do a spoken session and a tool without agents do? Which parts of the new behaviour (such as starting an agent for Product) cannot work in a tool that cannot start agents, and what does it do instead? | blocks this change | Proposed (proposal, What Changes): Product writes at once; one pull request at wrap-up; without agents the item waits in the record. Closes with the owner's yes to the proposal. Design: branch and worktree, and whether Product's skill already allows writing the idea doc. |
 | Q4 | Product | proposal, specs | How are existing parked lines, in the default or a profile's own file, brought over? | assumed | A one-time pass with the owner at the next session; a line is removed only once saved elsewhere or dropped by the owner; a profile's named file is read (D4, D5). Stated in the proposal. |
 | Q5 | Product | design, tasks | The edit under `.claude/`: who writes it, and what is the line count against the 60-line test and principle 9? | blocks this change | Open; blocks build, not the proposal. Exact patch and count first, then ESCALATED to the owner (D6). |
@@ -149,6 +162,10 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 - 2027-01-02: what lasts longer than a session should end up in the roadmap; two layers, split by lifetime, are
   acceptable. The mechanics in the brief are a suggestion, and one layer or two is still open (Q1).
 - 2027-01-02: this change comes after `cover-other-tools`.
+- 2027-01-02 (Q1): one home, the roadmap, for all that outlasts a session (ideas, and agreed work marked next); no parked
+  file; the record keeps only the wrap-up's "First" step.
+- 2027-01-02 (Q2): one question, ending "roadmap idea or add as next roadmap item"; the roadmap is written once, at
+  wrap-up, each item held in the session record until then.
 
 Usage: recorded (tokens; dollar figure missing), figures under Lead notes
 Rounds: proposal 2 · design 0 · specs 0 · test-plan 0 · tasks 0
