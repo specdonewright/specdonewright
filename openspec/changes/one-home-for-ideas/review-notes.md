@@ -222,6 +222,14 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
 | Q22 | SQE | tasks | The Engineering notes' order applies the patch before the tests are edited, so the new checks in `director-session.test.mjs` would never be seen failing. | assumed | Tasks put the test edits and a failing run first, then the patch (test plan, "Seen failing"). |
 | Q23 | SQE | specs | "A held item is sent" says the held line is left as it was; the patch protects only older blocks, and in today's block relies on "Then `Sent:`" adding a line. | assumed | Read as an added line; the test holds both phrases and the patch stays as it is. |
 
+### Architect, tasks (round 0)
+
+- `tasks.md` drafted: group 0 is the owner's yes (Q5, with Q6 in the same prompt); test edits and a failing run come
+  before the patch (Q22). No new questions.
+- Q23 settled: "Then `Sent:`" is a further line, as the spec says; the test holds it and "never rewrite older blocks".
+  The patch is unchanged (the rules file has no spare line at 75).
+- Q19 holds in the tasks' specs: a `Sent` line is not "in the roadmap" until the pull request merges.
+
 ## Knowledge to promote
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
