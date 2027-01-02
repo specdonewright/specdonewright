@@ -285,6 +285,12 @@ when read), shown as input / output / cache read / cache write:
 - Lead: F1 closed by a small fix, Rework now 1. The two lower items stay: the first resolves when 66 merges, the second
   is a line for the next roadmap review.
 
+**Checkpoint before the group 3 merge.**
+- Run after the final check's fixes: `npm test` 496 tests, 494 passed, 0 failed, 2 skipped; `team:check` passed (34
+  files); `team:gate` passed against `origin/main`; strict validate of the specs, 28 passed. No production code
+  changed, so no Security read. Two fresh leak passes found nothing blocking or medium.
+- **Waiting on the Director** to read the archive pull request. Not merged. No tag and no release.
+
 ## Owner decisions
 
 - 2027-01-01: the release should ship with a Director that works well.
