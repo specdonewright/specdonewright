@@ -1,0 +1,131 @@
+# Review notes: cover-other-tools
+Triage values and the round cap: the questions section of `.claude/team/README.md`.
+
+## Next, for the lead
+
+- **Start at the proposal.** These notes hold the owner's brief; no proposal, design, spec or task exists yet. Run the
+  change through the roles with the normal round caps.
+- **Read first,** by doc-map subject: `README.md` (the four commands that pass `--layers`, "Adding the director layer",
+  "GitHub Copilot"); the block sources under `layers/delivery/blocks/` and `layers/director/blocks/`;
+  `layers/director/.claude/team/director-session.md`; `scripts/install.mjs` (the block join and markers); the tests that
+  pin the blocks (`scripts/block.test.mjs`, `scripts/installed-tree.test.mjs`, `scripts/install.test.mjs`); the
+  `director-layer` spec; `layers/planning/.claude/team/README.md`; ROADMAP row R36;
+  [the headless lead page](../../../docs/knowledge/headless-claude-lead.md); CHANGELOG `## v0.1.9`.
+- **Stop at a checkpoint before every merge:** the Director reads each diff first. No tag and no release by agents.
+- **This repository is public:** two leak passes by fresh readers before any push or pull request, recorded here.
+- **Security** reads any production code changed under `scripts/` (the profile's security scope also holds).
+- **Files under `.claude/`:** a headless lead is refused edits there, product source under `layers/*/.claude/` included.
+  If this change needs such an edit, stop and escalate with a ready patch.
+- **Line limits:** principle 9 (10 net lines a change), the block's tested limit and the rules file's 60. Line cost has
+  been accepted case by case before: if one is exceeded, ask; do not assume.
+- **Copilot:** nothing here has been run under it. Claim nothing, and say so in the changelog entry.
+- **Release:** a further version would follow this change; the owner decides when.
+
+## The owner's brief
+
+Decisions of 2027-01-02, paraphrased (also under Owner decisions):
+
+1. **The Director session rules reach tools other than Claude Code:** the installed `AGENTS.md` block gets a line that
+   points to the session rules file. Today the file loads only through a `CLAUDE.md` import, which only Claude Code
+   follows.
+2. **The README's copy-paste install commands show how to install with the director layer.** Today the three-layer form
+   is only in prose, so a copied command gives no session rules.
+3. **SpecDoneWright states how a change serves both Claude Code and Copilot wherever possible.** The owner's suggested
+   test, if it is that simple: does this have to live in `CLAUDE.md`, and is it specific to Claude? If either answer is
+   no, it goes in `AGENTS.md` or the fitting tool-neutral file.
+
+**The Director's readings** (not the owner's words; the roles confirm or correct them):
+
+- Item 1: the line belongs to the director layer's own block source (a new `layers/director/blocks/AGENTS.md`, joined as
+  the `CLAUDE.md` sources are), so an install without the layer gets no new line. The rules file already says who ignores
+  it. Whether the `CLAUDE.md` import is then redundant (`CLAUDE.md` imports `AGENTS.md`) and goes, so that a Claude Code
+  session does not load the pointer and the file twice, is a design question.
+- Item 3: guidance for whoever changes SpecDoneWright (its principles or process text), and possibly a line a project's
+  roles follow too. It should fit on a line or two, as the owner's test does. Product and the Architect propose where.
+- **Say plainly what cannot be tool-neutral:** the launcher starts headless Claude Code sessions, and Copilot's role
+  agent files are R36, not built.
+
+## Found while opening these notes
+
+Read only; no test or tool was run.
+
+- **The block limit is full.** `layers/delivery/blocks/AGENTS.md` is 10 lines and `scripts/block.test.mjs` allows 10.
+  The test reads that one source, so a line from a director source would pass it while the installed block grew to 11.
+  That is not a pass on the limit (Q2).
+- **Item 1 changes behaviour a spec and a test pin:** the `director-layer` scenario says the `AGENTS.md` block is the
+  same with or without the layer, and `scripts/installed-tree.test.mjs` compares the two. Removing the import would also
+  change the spec's requirement for the `CLAUDE.md` block line. Both need a spec delta.
+- **A pointer is not an import.** A line naming the file asks a model to read it; the import loads it. Dropping the
+  import for a plain pointer would weaken Claude Code. Whether an `@` line in `AGENTS.md` would serve both is untried.
+- **The rules assume a tool that can start a lead or role** (Q5).
+- **The README states Copilot loading more firmly than the specs do:** it says Copilot's agent mode reads the
+  `AGENTS.md` block; the `any-session-rules` spec says that is not checked (R36). For the Architect: do not build new
+  wording on the README's sentence.
+- **Text that becomes untrue with item 1:** the README's "Only Claude Code follows the import, so other tools get no
+  session rules", and the `director-layer` Purpose.
+- **A possible real check, needing someone with Copilot** (proposed, not run): in a throwaway three-layer install, ask
+  Copilot's agent mode for the two wrap-up marks, and to say "not loaded" if it has no such rules. It would show one
+  sample of the pointer being followed or not, no more.
+
+## Questions
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q1 | Director | design | Where does the pointer line live, and does the `CLAUDE.md` import stay? | assumed | A director block source; the import stays unless the design shows the pointer or its replacement loads the file in Claude Code as surely. Owner: Architect. |
+| Q2 | Director | proposal | Does the pointer fit the block's 10-line limit, or does the limit and its test change? | assumed | It does not fit as things stand: the delivery text is at 10. The proposal gives the count and the options. If the installed block passes 10 or the number moves, ESCALATE to the owner before build; do not trim the delivery rules to make room. |
+| Q3 | Director | proposal | Where does the both-tools guidance live, and what are its exact words? | assumed | Product and the Architect propose a line or two. A home under `.claude/` meets the edit refusal; a change to the principles or vision is the owner's to approve. |
+| Q4 | Director | proposal | Which README commands change: all four, or an added three-layer form? | assumed | An added form or note, so the planning-only and two-layer paths stay right; upgrading keeps "use the layers the project already has". |
+| Q5 | Product | proposal | In a tool that cannot start agents, the session is told to run `team-lead`'s steps itself, while the session rules tell a Director to hand work over and a team-lead to ignore them. Which applies? | assumed | The proposal says which rules such a session follows and states what is unproven. If that needs an edit to the rules file (at its 60-line limit, under `.claude/`), ESCALATE. |
+| Q6 | Product | roadmap | No roadmap row covers this; R36 is the role agent files. Add one? | assumed | The owner asked for this change now, which does not add a row. The lead recommends a row at archive and asks, since a new item is the owner's; R36 and the order stay as they are. |
+| Q7 | Product | proposal | **ESCALATED** (Q2's condition is met): with the pointer the installed three-layer `AGENTS.md` block is 11 lines against a tested limit of 10. Allow it? | blocks this change | Owner, before build. Options in the proposal: A allow 11 with the director layer and test the installed block; B fold into a delivery line (names a file plain installs lack); C cut a delivery rule. Recommend A. |
+| Q8 | Product | proposal | Q3, Q4 and Q5 as drafted | assumed | Two lines in the repository's own `AGENTS.md`, outside the markers, with no line for installed projects; one added README command plus short notes; a session that cannot start agents takes each role itself and no rules-file edit is needed (unproven). The proposal states each. |
+| Q9 | Product | proposal | The README's "GitHub Copilot" section says Copilot reads the block, which no spec has checked | defer to roadmap | R36, owner: team. Not changed here. |
+| Q10 | Architect | proposal | Round 1 review: no blocker in the proposal itself; one change, testable, no principle or strategy conflict. Q7 alone blocks, and it blocks build, not design or specs | non-issue | The design assumes A and says what changes under B. |
+| Q11 | Architect | design | Q1: pointer source and import | assumed | A new one-line `layers/director/blocks/AGENTS.md`; the import stays, since a pointer does not load the file (design, Decisions 1 and 2). |
+| Q12 | Architect | design | Q5: does it need another sentence or a rules-file edit? | assumed | Neither. The pointer says "not acting as a lead or role" where the proposal suggested "not started as", so it covers a session that takes roles in turn (Decision 4). Unproven in any tool. |
+| Q13 | Architect | specs | For Product: the `director-layer` requirement titled "three files and one block line" is now a line in each block; the "Dropping the layer" requirement names only `CLAUDE.md` | assumed | The delta renames and modifies the first, modifies the second, and quotes the new test names. `any-session-rules` needs no delta under A. Purpose is updated at archive. |
+| Q14 | Architect | proposal | The README's three-layer command at the current tag installs rules but no pointer | assumed | The README says the pointer comes with the release after v0.1.9 (Decision 6). |
+| Q15 | Product | specs | The delta quotes two test names that do not exist yet | assumed | Tasks and build use them: "Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md adds the one pointer line" (rename) and "Director: dropping the layer from a real install leaves both blocks as a plain install's" (new). The delta states the 11-line limit of option A, so it changes if Q7 is answered B. |
+| Q16 | Product | specs | The Purpose says one `CLAUDE.md` block line, and the delta format has no place for a Purpose | assumed | Changed at archive: "ships three files and one block line" becomes "ships three files, one `CLAUDE.md` block line and one `AGENTS.md` block line". |
+| Q17 | Architect | specs | Round 1 review: no blocker. The delta matches the design, is testable and passes `openspec validate --strict`; test names are Q15's | non-issue | Tasks written (draft). |
+| Q18 | Architect | specs | `any-session-rules` says a Copilot session's `AGENTS.md` holds the same rules a Claude Code session gets; with the director layer the session rules are imported in one and only pointed to in the other | non-issue | That scenario is about the delivery block; the gap predates this change, which narrows it. |
+| Q19 | Architect | tasks | Written before the test-plan, which comes next from SQE | assumed | SQE checks that each test-plan scenario maps to a task; tasks change if one does not. |
+| Q20 | SQE | tasks | Round 1 check: every scenario has a task (1.2, 1.3, 1.4). No blocker | non-issue | Closes Q19. Q15's two names are used as quoted in tasks 1.2 and 1.4. |
+| Q21 | SQE | tasks | Task 1.6's three breakages do not make 1.3's assertion or the 1.4 test fail | assumed | The test plan adds a fourth: the pointer line also in the delivery source, with 1.4 asserting the file is no longer named. Engineer follows the test plan. |
+| Q22 | SQE | tasks | Task 1.7 names `npm test` but not `npm run team:check`, the profile's other check | assumed | Engineer runs it with 1.7; the test plan lists it. |
+
+## Knowledge to promote
+
+Knowledge: none from opening these notes; what was found is about this change, and specs and tests hold it.
+Knowledge (Architect, specs review and tasks): none, nothing found beyond what the spec and design hold.
+
+## Lead notes
+
+- Rated **complex**: it changes what the installer writes (profile, Models): Opus for the Architect's first review and
+  design, Sonnet otherwise. Run as a small change (delivery.md). Data and Backend not used (profile).
+- The lead commits Product's edits as written (no shell in that role).
+- Q7 is escalated; planning goes on, and the run stops before build for the owner.
+- Lead fix: tasks 1.6 and 1.7 now carry Q21's fourth breakage and Q22's `team:check`.
+- **Stopped 2027-01-02, waiting on Q7.** Planning is complete and `openspec validate --strict` passed at specs. Next,
+  once answered: apply groups 1 and 2, review, two leak passes by fresh readers, then stop at the checkpoint before
+  merge. Nothing is pushed; no leak pass has run yet. Under B, redo the spec delta, design tests and tasks first.
+- Usage, first run (session `d476c501-5531-4706-807d-8edfe732356a`, summed from session records, up to the stop;
+  cost missing, to add). Tokens as in / out / cache read / cache write:
+  - main (sonnet): 24 / 6212 / 561129 / 48911
+  - Product, proposal (sonnet): 14 / 11037 / 205410 / 55065
+  - Architect, review and design (opus): 14 / 10957 / 249633 / 63957
+  - Product, specs (sonnet): 8 / 4759 / 71860 / 30191
+  - Architect, specs review and tasks (sonnet): 20 / 6066 / 261521 / 41684
+  - SQE, test plan (sonnet): 10 / 4646 / 92457 / 30163
+
+## Owner decisions
+
+- 2027-01-02: the installed `AGENTS.md` block is to point to the session rules file, so the Director rules reach tools
+  other than Claude Code. Do it now, not parked: the change is small and the owner wants this covered.
+- 2027-01-02: the README's copy-paste install commands are to show how to install with the director layer.
+- 2027-01-02: SpecDoneWright needs stated guidance for applying a change to both Claude Code and Copilot whenever
+  possible. Suggested test, if that simple: where something need not live in `CLAUDE.md`, or is not specific to Claude,
+  it goes in `AGENTS.md` or the fitting tool-neutral file.
+
+Usage: recorded (tokens; dollar cost missing)
+Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
