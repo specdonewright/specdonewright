@@ -3,23 +3,12 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 ## Next, for the lead
 
-- **Proposal approved; Q7 answered** (Owner decisions). First revise the proposal, design, specs, tasks and tests for
-  the block's soft limit, with a short review round; then build; then stop at the checkpoint. The revision follows the
-  owner's answer to Q7, so it needs no second approval.
-  - State the rule where the block's limit is stated today, in the form and words of the docs-file limits and their
-    over-limit rule as far as they fit: soft limit 10; up to 2 lines more (12) after a review of whether anything can
-    be removed or compressed without losing valuable information; beyond that, ask the owner.
-  - The installed-block test fails only past the reviewed ceiling of 12.
-  - The change's notes hold the review itself: each of the 10 delivery lines looked at for removal or compression, with
-    the result. The pointer line (11) is allowed once that is recorded.
-  - If stating the rule needs an edit under a `.claude/` folder, or pushes core text past what principle 9 allows, stop
-    and escalate with a ready patch and the count.
-- **Read first,** by doc-map subject: `README.md` (the four commands that pass `--layers`, "Adding the director layer",
-  "GitHub Copilot"); the block sources under `layers/delivery/blocks/` and `layers/director/blocks/`;
-  `layers/director/.claude/team/director-session.md`; `scripts/install.mjs` (the block join and markers); the tests that
-  pin the blocks (`scripts/block.test.mjs`, `scripts/installed-tree.test.mjs`, `scripts/install.test.mjs`); the
-  `director-layer` spec; `layers/planning/.claude/team/README.md`; ROADMAP row R36;
-  [the headless lead page](../../../docs/knowledge/headless-claude-lead.md); CHANGELOG `## v0.1.9`.
+- **The build is merged** (pull request 69; Lead notes). What is left is the archive.
+- **First, bring the branch up to main** (`a34c764`, which has also taken pull request 70: four roadmap ideas added to
+  the Ideas section and `docs/ideas/`). The archive's roadmap edit must keep those four idea lines.
+- **Archive:** sync the specs (with Q16's Purpose change); add the roadmap row (Q6); the changelog entry stays under
+  Unreleased; add the trials entry with the owner's scores left blank; do the knowledge step.
+- **Then** two leak passes by fresh readers, recorded here; open the archive pull request; stop at the checkpoint.
 - **Stop at a checkpoint before every merge:** the Director reads each diff first. No tag and no release by agents.
 - **This repository is public:** two leak passes by fresh readers before any push or pull request, recorded here.
 - **Security** reads any production code changed under `scripts/` (the profile's security scope also holds).
@@ -85,7 +74,7 @@ Read only; no test or tool was run.
 | Q3 | Director | proposal | Where does the both-tools guidance live, and what are its exact words? | assumed | Product and the Architect propose a line or two. A home under `.claude/` meets the edit refusal; a change to the principles or vision is the owner's to approve. |
 | Q4 | Director | proposal | Which README commands change: all four, or an added three-layer form? | assumed | An added form or note, so the planning-only and two-layer paths stay right; upgrading keeps "use the layers the project already has". |
 | Q5 | Product | proposal | In a tool that cannot start agents, the session is told to run `team-lead`'s steps itself, while the session rules tell a Director to hand work over and a team-lead to ignore them. Which applies? | assumed | The proposal says which rules such a session follows and states what is unproven. If that needs an edit to the rules file (at its 60-line limit, under `.claude/`), ESCALATE. |
-| Q6 | Product | roadmap | No roadmap row covers this; R36 is the role agent files. Add one? | assumed | The owner asked for this change now, which does not add a row. The lead recommends a row at archive and asks, since a new item is the owner's; R36 and the order stay as they are. |
+| Q6 | Product | roadmap | No roadmap row covers this; R36 is the role agent files. Add one? | non-issue | Closed, answered by the owner 2027-01-02 (Owner decisions): add a row at archive, as the lead recommended. R36 and the order stay as they are. |
 | Q7 | Product | proposal | **ESCALATED** (Q2's condition is met): with the pointer the installed three-layer `AGENTS.md` block is 11 lines against a tested limit of 10. Allow it? | non-issue | Closed, answered by the owner 2027-01-02 (Owner decisions): the limit is soft at 10, with up to 12 after a recorded review, and beyond that the owner is asked. Replaces options A to C. |
 | Q8 | Product | proposal | Q3, Q4 and Q5 as drafted | assumed | Two lines in the repository's own `AGENTS.md`, outside the markers, with no line for installed projects; one added README command plus short notes; a session that cannot start agents takes each role itself and no rules-file edit is needed (unproven). The proposal states each. |
 | Q9 | Product | proposal | The README's "GitHub Copilot" section says Copilot reads the block, which no spec has checked | defer to roadmap | R36, owner: team. Not changed here. |
@@ -107,7 +96,7 @@ Read only; no test or tool was run.
 | Q25 | Architect | specs | Round 2 review of the revised proposal and deltas: no blocker. They match the owner's answer, the proposal's count (11, or 10 without the layer) is what the installer's join gives, and no living spec or project doc states another limit | non-issue | Design and tasks revised. Specs were not edited, so `validate` was not rerun. |
 | Q26 | Architect | specs | `any-session-rules` says "the tests hold only its ceiling"; the ceiling's test also carries the rule's words in a comment | assumed | The comment restates the rule and names the spec, which stays its home; no spec edit. |
 | Q27 | Architect | tasks | Q24: what do the delivery-source assertions allow? | assumed | 12, through one constant with the rule beside it; the soft limit of 10 is not asserted (design, Decision 3). |
-| Q28 | Architect | design | The block line review found one line removable with no information lost: the blank line 2. Cut it? | assumed | Not cut, and the change is not widened: it is layout, saves about one token, and would change every delivery project's block and the approved proposal. Cutting it would put the three-layer block at 10. The owner can ask for it at the checkpoint. |
+| Q28 | Architect | design | The block line review found one line removable with no information lost: the blank line 2. Cut it? | assumed | Not cut, and the change is not widened: it is layout, saves about one token, and would change every delivery project's block and the approved proposal. Cutting it would put the three-layer block at 10. The owner can ask for it at the checkpoint. 2027-01-02: the lead's default is kept, not an owner decision. The Director told the owner it is being left unless the owner says otherwise; no cut was asked for. |
 | Q29 | Architect | test-plan | For SQE: the test plan still says A, 11 and "limit of 10 unchanged", and its "an 11th delivery line" no longer fails anything | assumed | SQE revises to the breakages in task 1.6. |
 | Q30 | SQE | tasks | Round 2 check of both deltas: every scenario has a task except `any-session-rules` "A block past the soft limit", checked by reading the notes. No blocker; closes Q29 | assumed | The record it asks for exists ("Block line review"), so no build task is needed; the task group's reviewer reads it and that the delivery source is unchanged (test plan). |
 | Q31 | SQE | tasks | Task 1.6's last breakage expects 1.4's "no longer names the file" to fail, but task 1.4 does not ask for that assertion, and its block equality passes that breakage | assumed | Engineer follows the test plan: 1.4 also asserts `AGENTS.md` does not contain `director-session.md`. |
@@ -196,6 +185,8 @@ Knowledge (Engineer, code review): none, what was checked is recorded above.
 - **Checkpoint: stopped before merge.** The Director reads the pull request's diff. Open for the owner there: Q28 (cut
   the block's blank line, making the three-layer block 10 lines; recommendation: leave it) and Q6 (a roadmap row for
   this work at archive; recommendation: add one). Then merge, and archive (phase flow steps 7 to 10).
+- 2027-01-02: pull request 69 (the build) was read in full by the Director. On it the gate passed, `npm test` gave 495
+  passed, 0 failed, 2 skipped (run by the Director) and the GitHub check passed. **Merged.**
 - Usage, second run to the checkpoint (session `c608f7cd-a443-4cf8-a0be-a1b0cffc9fb7`, `team-usage`, tokens summed from
   session records; cost missing, to add). Tokens as in / out / cache read / cache write, all sonnet:
   - main: 38 / 13550 / 1467554 / 95318
@@ -229,6 +220,7 @@ Knowledge (Engineer, code review): none, what was checked is recorded above.
   compressed without losing valuable information; if still more is needed, the owner is asked.
 - 2027-01-02: unchanged: nothing is claimed as working under Copilot; two leak passes by fresh readers before any push
   or pull request; a checkpoint before each merge, where the Director reads each diff; no tag, no release.
+- 2027-01-02 (Q6): add a roadmap row for this change at archive, as the lead recommended.
 
 Usage: recorded (tokens; dollar cost missing)
 Rounds: proposal 2 · design 0 · specs 2 · test-plan 0 · tasks 2
