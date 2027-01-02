@@ -3,8 +3,17 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 ## Next, for the lead
 
-- **Start at the proposal.** These notes hold the owner's brief; no proposal, design, spec or task exists yet. Run the
-  change through the roles with the normal round caps.
+- **Proposal approved; Q7 answered** (Owner decisions). First revise the proposal, design, specs, tasks and tests for
+  the block's soft limit, with a short review round; then build; then stop at the checkpoint. The revision follows the
+  owner's answer to Q7, so it needs no second approval.
+  - State the rule where the block's limit is stated today, in the form and words of the docs-file limits and their
+    over-limit rule as far as they fit: soft limit 10; up to 2 lines more (12) after a review of whether anything can
+    be removed or compressed without losing valuable information; beyond that, ask the owner.
+  - The installed-block test fails only past the reviewed ceiling of 12.
+  - The change's notes hold the review itself: each of the 10 delivery lines looked at for removal or compression, with
+    the result. The pointer line (11) is allowed once that is recorded.
+  - If stating the rule needs an edit under a `.claude/` folder, or pushes core text past what principle 9 allows, stop
+    and escalate with a ready patch and the count.
 - **Read first,** by doc-map subject: `README.md` (the four commands that pass `--layers`, "Adding the director layer",
   "GitHub Copilot"); the block sources under `layers/delivery/blocks/` and `layers/director/blocks/`;
   `layers/director/.claude/team/director-session.md`; `scripts/install.mjs` (the block join and markers); the tests that
@@ -77,7 +86,7 @@ Read only; no test or tool was run.
 | Q4 | Director | proposal | Which README commands change: all four, or an added three-layer form? | assumed | An added form or note, so the planning-only and two-layer paths stay right; upgrading keeps "use the layers the project already has". |
 | Q5 | Product | proposal | In a tool that cannot start agents, the session is told to run `team-lead`'s steps itself, while the session rules tell a Director to hand work over and a team-lead to ignore them. Which applies? | assumed | The proposal says which rules such a session follows and states what is unproven. If that needs an edit to the rules file (at its 60-line limit, under `.claude/`), ESCALATE. |
 | Q6 | Product | roadmap | No roadmap row covers this; R36 is the role agent files. Add one? | assumed | The owner asked for this change now, which does not add a row. The lead recommends a row at archive and asks, since a new item is the owner's; R36 and the order stay as they are. |
-| Q7 | Product | proposal | **ESCALATED** (Q2's condition is met): with the pointer the installed three-layer `AGENTS.md` block is 11 lines against a tested limit of 10. Allow it? | blocks this change | Owner, before build. Options in the proposal: A allow 11 with the director layer and test the installed block; B fold into a delivery line (names a file plain installs lack); C cut a delivery rule. Recommend A. |
+| Q7 | Product | proposal | **ESCALATED** (Q2's condition is met): with the pointer the installed three-layer `AGENTS.md` block is 11 lines against a tested limit of 10. Allow it? | non-issue | Closed, answered by the owner 2027-01-02 (Owner decisions): the limit is soft at 10, with up to 12 after a recorded review, and beyond that the owner is asked. Replaces options A to C. |
 | Q8 | Product | proposal | Q3, Q4 and Q5 as drafted | assumed | Two lines in the repository's own `AGENTS.md`, outside the markers, with no line for installed projects; one added README command plus short notes; a session that cannot start agents takes each role itself and no rules-file edit is needed (unproven). The proposal states each. |
 | Q9 | Product | proposal | The README's "GitHub Copilot" section says Copilot reads the block, which no spec has checked | defer to roadmap | R36, owner: team. Not changed here. |
 | Q10 | Architect | proposal | Round 1 review: no blocker in the proposal itself; one change, testable, no principle or strategy conflict. Q7 alone blocks, and it blocks build, not design or specs | non-issue | The design assumes A and says what changes under B. |
@@ -126,6 +135,12 @@ Knowledge (Architect, specs review and tasks): none, nothing found beyond what t
 - 2027-01-02: SpecDoneWright needs stated guidance for applying a change to both Claude Code and Copilot whenever
   possible. Suggested test, if that simple: where something need not live in `CLAUDE.md`, or is not specific to Claude,
   it goes in `AGENTS.md` or the fitting tool-neutral file.
+- 2027-01-02: the `cover-other-tools` proposal is approved.
+- 2027-01-02 (Q7): the `AGENTS.md` block's limit follows the same kind of rule as the docs files, so valuable additions
+  are not lost to a number: a soft limit; up to 2 lines over it after a review of whether anything can be removed or
+  compressed without losing valuable information; if still more is needed, the owner is asked.
+- 2027-01-02: unchanged: nothing is claimed as working under Copilot; two leak passes by fresh readers before any push
+  or pull request; a checkpoint before each merge, where the Director reads each diff; no tag, no release.
 
 Usage: recorded (tokens; dollar cost missing)
 Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
