@@ -63,8 +63,8 @@ diff --git a/layers/director/.claude/team/director-session.md b/layers/director/
 -- Park: one dated line in `docs/ideas/parked.md`, left uncommitted. Say "parked" only once it is saved; if it was not,
 -  say so.
 +- Something outside the goal: before any work on it, ask once, with your recommendation: "That is outside today's goal.
-+  Swap it in, save it as a roadmap idea or add as next roadmap item?" If it belongs to an open row or change, say which
-+  and recommend noting it under that row. "Park it" means a roadmap idea.
++  Swap it in, save it as a roadmap idea or add as next roadmap item?" If it belongs to an open row or its change, say
++  which and recommend noting it under that row. Else the item names the work. "Park it" means a roadmap idea.
 +- Swap: say what goes in and what comes out, and record the changed plan. Kept for later: write a `Held` line in the
 +  record at once; the roadmap waits for wrap-up. Say "held", not "saved", once it is written; if it was not, say so.
 +- "Next roadmap item" is the owner's yes to that item, marked next, with its place on a Ready or Next list, and to
@@ -88,7 +88,7 @@ diff --git a/layers/director/.claude/team/director-session.md b/layers/director/
 -- Start nothing new; new work is parked or taken to the next session. Say what is done and not. Park or drop the rest
 -  with the owner. Running leads may continue; name them in the opening lines.
 +- Start nothing new; hold what comes up. Say what is done and not. Sort unfinished or swapped-out work that is not in
-+  the roadmap with the owner: next item, idea, under its row, or dropped. Running leads may go on, named in `Open`.
++  the roadmap with the owner: next item, idea, under its open row, or dropped. Running leads may go on, named in `Open`.
 +- Then one `team-product` agent writes every held item into the roadmap, in one run, in a worktree you make. An idea:
 +  a line under Ideas and a short doc. A next item: a row marked next, proposed at the top of a Ready or Next list. One
 +  under its row: a few words in the row, or in a doc the row links if it runs long. If you cannot start agents, read

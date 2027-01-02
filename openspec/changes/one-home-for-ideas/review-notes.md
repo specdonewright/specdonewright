@@ -201,6 +201,17 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
 |---|-----------|----------|----------|--------|------------|
 | Q21 | Product | specs, design | The patch says "If it belongs to an open row or change, ... recommend noting it under that row". A change with no row has no "that row", and Q18 makes it an idea or next item. The patch also does not say what a `done` row's follow-up becomes; only "open" excludes it. | assumed | Specs state Q18. The patch's words do not contradict it, so they are left; the Architect may tighten them before the owner's yes (Q5) if lines allow. |
 
+### Architect, specs round 1
+
+- **Verdict:** no blockers. Both deltas state behaviour and are testable; `openspec validate --strict` passes. Text
+  tests do not show that a model follows the rules, and the deltas say so.
+- **Q21 settled:** the patch needed the change, as the scenario "A follow-up with no open row" had no words behind it.
+  It now says "an open row or its change" and "Else the item names the work", and the wrap-up sort says "under its
+  open row". Counts unchanged (rules file +27 −12, 75 lines; change +16); Engineering notes unaffected;
+  `git apply --check` passes. Q5's yes covers this wording.
+- Slip, undone: a check run with `--apply` applied the patch to the three `layers/` files; reversed with
+  `git apply -R`, and `git status` then showed only `design.md`.
+
 ## Knowledge to promote
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
@@ -233,4 +244,4 @@ none: the design settles wording and hand-offs, which the specs and the rules fi
   wrap-up, each item held in the session record until then.
 
 Usage: recorded (tokens; dollar figure missing), figures under Lead notes
-Rounds: proposal 2 · design 0 · specs 0 · test-plan 0 · tasks 0
+Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 0
