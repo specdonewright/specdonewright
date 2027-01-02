@@ -109,6 +109,8 @@ Read only; no test or tool was run.
 | Q27 | Architect | tasks | Q24: what do the delivery-source assertions allow? | assumed | 12, through one constant with the rule beside it; the soft limit of 10 is not asserted (design, Decision 3). |
 | Q28 | Architect | design | The block line review found one line removable with no information lost: the blank line 2. Cut it? | assumed | Not cut, and the change is not widened: it is layout, saves about one token, and would change every delivery project's block and the approved proposal. Cutting it would put the three-layer block at 10. The owner can ask for it at the checkpoint. |
 | Q29 | Architect | test-plan | For SQE: the test plan still says A, 11 and "limit of 10 unchanged", and its "an 11th delivery line" no longer fails anything | assumed | SQE revises to the breakages in task 1.6. |
+| Q30 | SQE | tasks | Round 2 check of both deltas: every scenario has a task except `any-session-rules` "A block past the soft limit", checked by reading the notes. No blocker; closes Q29 | assumed | The record it asks for exists ("Block line review"), so no build task is needed; the task group's reviewer reads it and that the delivery source is unchanged (test plan). |
+| Q31 | SQE | tasks | Task 1.6's last breakage expects 1.4's "no longer names the file" to fail, but task 1.4 does not ask for that assertion, and its block equality passes that breakage | assumed | Engineer follows the test plan: 1.4 also asserts `AGENTS.md` does not contain `director-session.md`. |
 
 ## Block line review
 
@@ -146,6 +148,8 @@ Knowledge (Architect, specs review and tasks): none, nothing found beyond what t
 - **Stopped 2027-01-02, waiting on Q7.** Planning is complete and `openspec validate --strict` passed at specs. Next,
   once answered: apply groups 1 and 2, review, two leak passes by fresh readers, then stop at the checkpoint before
   merge. Nothing is pushed; no leak pass has run yet. Under B, redo the spec delta, design tests and tasks first.
+- Resumed 2027-01-02 (session `c608f7cd-a443-4cf8-a0be-a1b0cffc9fb7`): planning revised for Q7, round 2, no
+  blocker. The Architect's design revision was not reviewed again. Lead fix: task 1.4 now asks for Q31's assertion.
 - Usage, first run (session `d476c501-5531-4706-807d-8edfe732356a`, summed from session records, up to the stop;
   cost missing, to add). Tokens as in / out / cache read / cache write:
   - main (sonnet): 24 / 6212 / 561129 / 48911
@@ -171,4 +175,4 @@ Knowledge (Architect, specs review and tasks): none, nothing found beyond what t
   or pull request; a checkpoint before each merge, where the Director reads each diff; no tag, no release.
 
 Usage: recorded (tokens; dollar cost missing)
-Rounds: proposal 1 · design 0 · specs 1 · test-plan 0 · tasks 1
+Rounds: proposal 2 · design 0 · specs 2 · test-plan 0 · tasks 2
