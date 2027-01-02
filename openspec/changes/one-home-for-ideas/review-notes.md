@@ -3,12 +3,13 @@ Triage values and the round cap: the questions section of `.claude/team/README.m
 
 ## Next, for the lead
 
-- **Q1 and Q2 answered (2027-01-02): revise the proposal to them**, working through the points below. A revision that
-  follows the answers needs no second approval; stop for the owner only on something new. The proposal as reviewed
-  (round 2) predates them. Then design (Architect, Opus), which also settles Q5's patch.
-- **Still open with the owner:** Q6 (a roadmap row for this change); Q5 (the rules-file patch with its line count, before
-  build).
-- **To work through:**
+- **Planning is done** (proposal, design, specs, test plan, tasks; all reviews without blockers). **Waiting for the
+  owner:** Q5 (yes or no to the patch in `design.md`, the 75-line rules file, +16 net lines, and who applies it) and Q6
+  (roadmap row R54 under Unscheduled). Task 0.1 holds both.
+- **After the yes:** task group 1. The patch is applied by the owner or in an attended session, never unattended. Rebase
+  onto `origin/main` first and rerun `git apply --check`. Group 3's boxes stay unticked in the change's pull request and
+  are ticked in the archive pull request.
+- **Worked through in the revision, kept for reference:**
   - "Marked next" under the planning rules, where a roadmap has a Ready or Next list and an order the owner approves: the
     owner agreeing "next session" in a Director session is that approval; say so.
   - Roadmap edits are Product's, in one run at wrap-up, arriving as one pull request the Director reads.
@@ -230,6 +231,14 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
   The patch is unchanged (the rules file has no spare line at 75).
 - Q19 holds in the tasks' specs: a `Sent` line is not "in the roadmap" until the pull request merges.
 
+### SQE, tasks round 1
+
+- No blockers. Every test-plan scenario has a task (1.2 to 1.4; samples 2.2 and 2.3), and the order works: the failing
+  run comes before the patch, and the commit before the tests that install from `HEAD`. `git apply --check` passes;
+  no test or sample was run.
+- For the lead: group 3 ends after the merge, so leave all its boxes unticked in the change's pull request (the gate
+  rejects a partly ticked group) and tick them in the archive pull request.
+
 ## Knowledge to promote
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
@@ -240,8 +249,28 @@ none: the design settles wording and hand-offs, which the specs and the rules fi
   review and design.
 - Product (Sonnet) drafted the proposal; it has no shell, so the lead committed its edits as written.
 - Skipped: Data and Backend (no stored data, no server; not enabled).
-- Usage, session `cfcc6ad2-2ae9-4e42-b908-13bf2af636ca` up to this stop, summed from the session records. Dollar figure:
-  missing (no `cost-state` yet; cost to add).
+- This run (session `3602e282-a313-4479-89b3-ce399c7a564d`): branch rebased onto main after `cover-other-tools` merged
+  (it was never pushed). No further proposal review: at the round cap, and the revision follows the owner's answers.
+  Architect on Sonnet for the specs review and tasks, Opus for the design.
+- An Architect run applied the patch to `layers/` by mistake (`git apply --check --stat --apply`) and reversed it;
+  `git status` then showed only change files.
+- Usage, session `3602e282-a313-4479-89b3-ce399c7a564d` up to this stop, summed from the session records. Dollar figure:
+  missing (cost to add).
+
+| Who | Model | in / out | cache read / write | Time |
+|---|---|---|---|---|
+| Main session | Sonnet | 38 / 9,370 | 1,141,119 / 64,490 | not given |
+| Product, revise proposal | Sonnet | 12 / 11,895 | 150,352 / 50,917 | 1.3 min |
+| Architect, design | Opus | 12 / 25,405 | 271,410 / 90,305 | 3.4 min |
+| Engineer, design notes | Sonnet | 12 / 8,104 | 183,572 / 52,248 | 0.9 min |
+| Product, specs | Sonnet | 12 / 13,534 | 154,495 / 51,520 | 1.3 min |
+| Architect, specs review | Sonnet | 20 / 10,117 | 390,542 / 51,318 | 1.1 min |
+| SQE, test plan | Sonnet | 14 / 14,131 | 270,837 / 72,636 | 1.5 min |
+| Architect, tasks | Sonnet | 12 / 8,817 | 185,836 / 54,498 | 0.9 min |
+| SQE, tasks review | Sonnet | 12 / 4,146 | 142,271 / 37,045 | 0.5 min |
+
+- Usage, session `cfcc6ad2-2ae9-4e42-b908-13bf2af636ca` (the run before), summed from the session records. Dollar figure:
+  $1.43, recorded from its `cost-state`.
 
 | Who | Model | in / out | cache read / write | Time |
 |---|---|---|---|---|
@@ -262,4 +291,4 @@ none: the design settles wording and hand-offs, which the specs and the rules fi
   wrap-up, each item held in the session record until then.
 
 Usage: recorded (tokens; dollar figure missing), figures under Lead notes
-Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 0
+Rounds: proposal 2 · design 0 · specs 1 · test-plan 0 · tasks 1
