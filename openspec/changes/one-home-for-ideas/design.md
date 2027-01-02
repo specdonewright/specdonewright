@@ -205,3 +205,31 @@ sorted at its next session. Rollback is reverting the pull request; lines alread
 - Q6: the roadmap row, with the owner.
 
 ## Engineering notes
+
+The patch passes `git apply --check` on this branch; it was not applied, and no test was run.
+
+**Tests to change**
+- `scripts/director-session.test.mjs`
+  - `MAX_LINES` 75 (the patch gives exactly 75, so any added line fails).
+  - The patch breaks the phrases of four entries: "Something outside the goal", "Parked", "Taken to a new session" and
+    "A wrap-up" (all its phrases, including running leads and "never committed"). By reading, the other entries still
+    match.
+  - "A changed default" would still pass unchanged, so it checks nothing new. Add `or the file the profile names`.
+  - Entry names follow the spec scenarios, so edit these after the specs.
+- `scripts/roadmap-review.test.mjs`
+  - `checkScope` takes the new write-list sentence. Its planted copy (`first knowledge page`) still works.
+  - Add `Each idea: place, keep or drop, for the owner to decide` to the `checkPlanning` phrases, and a row to `planted`.
+    The existing `words()` helper allows for the line break after "Each".
+- `scripts/installed-tree.test.mjs`: keep `parked.md` in `PROJECT_OR_LATER`, as the rules still name it. Only its
+  comment goes stale: the Director no longer writes that file.
+- `scripts/install.test.mjs`: no change. Its parked file shows that a reinstall leaves it alone, which still holds.
+
+**Files:** the three in the patch and the three test files above. No production code.
+
+**Order:** owner's yes (Q5), apply the patch, edit the tests, commit, then `npm test`. `roadmap-review.test.mjs` installs
+from `HEAD`, so before the commit it reads the old `planning.md` and Product skill. The headless samples also need a
+project installed from the commit.
+
+**Risks**
+- `git apply` reads this file, so notes added here must hold no diff lines; rerun the check after any edit to it.
+- The text tests match phrases, so rewording the patch after the specs means changing both.

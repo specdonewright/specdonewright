@@ -182,6 +182,14 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
 | Q18 | Architect | design, specs | The proposal notes a follow-up under an existing row or open change. What if the row is `done`, or the open change has no row? | assumed | A `done` row is not reread and another change's notes are on its lead's branch, so it becomes an idea or a next item that names the work (D2). Specs say so. |
 | Q19 | Architect | design, specs | Is an item "saved" once its pull request is open, or once merged? | assumed | Not until merged. The record says `Sent` when it opens, and an unmerged one is raised at the next new day; an old parked line is deleted only after the merge (D3). |
 
+### Engineer, design notes (round 0)
+
+- Notes are in the design's `## Engineering notes`. The patch passes `git apply --check`; not applied, no test run.
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q20 | Engineer | design | The design's risk says lines deleted from a committed parked file go in the next roadmap pull request. The rules text in the patch does not say so. | assumed | No rule is added: the deletion may stay uncommitted, which loses nothing. The patch stays as it is. |
+
 ## Knowledge to promote
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
