@@ -52,7 +52,8 @@ const filesSaidOf = (text) => [...text.matchAll(/`([\w./-]+\.(?:md|mjs|yaml|json
 const TEAM_DIR = '.claude/team';
 
 // Files that a skill or the README names that are written later, or live in the project: not part of the tree.
-const PROJECT_OR_LATER = new Set(['manifest.json', 'package.json', 'config.yaml', 'review-notes.md', 'tasks.md', 'apprentice-notes.md']);
+const PROJECT_OR_LATER = new Set(['manifest.json', 'package.json', 'config.yaml', 'review-notes.md', 'tasks.md', 'apprentice-notes.md',
+  'handoff.md', 'parked.md']); // the Director writes these two in the project, later
 
 function unresolved(project, layers) {
   const bad = [];
@@ -260,9 +261,12 @@ test('No core script holds a control character in a regular expression', () => {
 });
 
 // The director layer (director-launch): the real layer installs with delivery, and the check passes.
-test('Director: the real layer installs its two files with planning and delivery and the check passes', () => {
+const DIRECTOR_FILES = ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md', '.claude/team/director-session.md'];
+const blockOf = (project, name) => innerBetweenMarkers(readFileSync(join(project, name), 'utf8').replace(/\r\n/g, '\n'));
+
+test('Director: the real layer installs its three files with planning and delivery and the check passes', () => {
   const project = installReal('planning,delivery,director');
-  for (const p of ['.claude/team/director.mjs', '.claude/skills/team-director/SKILL.md']) {
+  for (const p of DIRECTOR_FILES) {
     assert.ok(existsSync(join(project, p)), p);
     assert.ok(p in rootManifest(project).files, p);
   }
@@ -272,8 +276,21 @@ test('Director: the real layer installs its two files with planning and delivery
   assert.deepEqual(staleSkillNames(project), []);
 });
 
-test('Director: a plain planning,delivery install of the real layers has no director file', () => {
+test('Director: the real CLAUDE.md block is the two imports, each file exists, and AGENTS.md is as with delivery', () => {
+  const project = installReal('planning,delivery,director');
+  const block = blockOf(project, 'CLAUDE.md');
+  assert.equal(block, '@AGENTS.md\n@.claude/team/director-session.md\n');
+  for (const line of block.trim().split('\n')) assert.ok(existsSync(join(project, line.slice(1))), line);
+  assert.equal(blockOf(project, 'AGENTS.md'), blockOf(installReal('planning,delivery'), 'AGENTS.md'));
+});
+
+test('Director: every relative link and every file a skill or README says to read resolves with all three layers', () => {
+  assert.deepEqual(unresolved(installReal('planning,delivery,director'), 'planning,delivery,director'), []);
+});
+
+test('Director: a plain planning,delivery install of the real layers has no director file and a one-line block', () => {
   const project = installReal('planning,delivery');
-  assert.ok(!existsSync(join(project, '.claude/team/director.mjs')));
+  for (const p of DIRECTOR_FILES) assert.ok(!existsSync(join(project, p)), p);
   assert.ok(!existsSync(join(project, '.claude/skills/team-director')));
+  assert.equal(blockOf(project, 'CLAUDE.md'), '@AGENTS.md\n');
 });
