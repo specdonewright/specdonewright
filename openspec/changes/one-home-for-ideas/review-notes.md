@@ -190,6 +190,17 @@ Nothing new needs the owner. Q5 and Q6 remain open with them.
 |---|-----------|----------|----------|--------|------------|
 | Q20 | Engineer | design | The design's risk says lines deleted from a committed parked file go in the next roadmap pull request. The rules text in the patch does not say so. | assumed | No rule is added: the deletion may stay uncommitted, which loses nothing. The patch stays as it is. |
 
+### Product, specs (round 0)
+
+- Deltas written for `director-session` and `roadmap-review-mode`. "Parked" and "Taken to a new session" are dropped
+  inside their MODIFIED requirement; "A changed default" changed (Q15); follow-ups follow Q18. New scenarios name test
+  entries in `scripts/director-session.test.mjs` that do not exist yet.
+- The "A new day" headless sample was run on the earlier text, and the delta says so.
+
+| # | Raised by | Artifact | Question | Triage | Resolution |
+|---|-----------|----------|----------|--------|------------|
+| Q21 | Product | specs, design | The patch says "If it belongs to an open row or change, ... recommend noting it under that row". A change with no row has no "that row", and Q18 makes it an idea or next item. The patch also does not say what a `done` row's follow-up becomes; only "open" excludes it. | assumed | Specs state Q18. The patch's words do not contradict it, so they are left; the Architect may tighten them before the owner's yes (Q5) if lines allow. |
+
 ## Knowledge to promote
 
 none: the design settles wording and hand-offs, which the specs and the rules file will hold.
