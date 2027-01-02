@@ -3,7 +3,7 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
-## Unreleased
+## v0.1.9
 
 - **Keep what lasts (R52):** every role now lists the lasting domain and architecture knowledge its work turns up, or
   says `Knowledge: none, <why>`, and reads the knowledge pages and architecture sections its work touches, found by
@@ -27,6 +27,7 @@ The supported range is the `openspec` field in `package.json`.
 - **Profile change needed:** none. To change a default or turn the rules off, add a `## Director session` section to your
   profile (new profiles get it as a comment; an existing profile is not rewritten). If you move the session record there,
   have Git ignore the new path yourself.
+- **Supported OpenSpec:** `^1.3.0`.
 - **Not run as written** in earlier use: reading the pages before proposing or launching work; listing your lasting facts
   at wrap-up; what a brief to a role holds; quoting you and labelling the Director's own reading; telling you before
   something it has not read merges; one question at a time with a recommendation; short updates; and the rule on posting

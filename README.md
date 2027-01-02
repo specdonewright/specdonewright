@@ -63,7 +63,7 @@ range does. `openspec init` asks which tools to set up. The install does not run
 from the project's folder:
 
 ```
-npx github:specdonewright/specdonewright#v0.1.8 install --layers planning
+npx github:specdonewright/specdonewright#v0.1.9 install --layers planning
 ```
 
 The install copies the files, writes `.claude/team/manifest.json`, creates `docs/team-profile.md` if there is none,
@@ -93,7 +93,7 @@ experimental, version 0.
    [Roadmap review section of `planning.md`](layers/planning/.claude/team/planning.md#roadmap-review); later it runs a
    roadmap review, drafts the vision or strategy, or runs a meeting with you in the room. The first run ends with an
    approved vision, strategy and roadmap order, with the top ready item named; it then stops and does not start a
-   change. From the next release it also drafts a short architecture doc and first knowledge page for you to approve.
+   change. From v0.1.9 it also drafts a short architecture doc and first knowledge page for you to approve.
 3. **It calls Product and the Architect, and keeps the dated notes file,** and puts each
    question to you one at a time. (A meeting run is the exception: it calls no agents until the close, keeps no notes
    file, and writes what the room says.) You approve, and you order the roadmap. The two roles propose edits in the notes
@@ -109,7 +109,7 @@ per launch, and ends a lead only by its recorded pid after checking it. Run `/te
 A launch takes a mode: `default` (fixed list), `allow-all` (any command; owner's risk) or `manual` (a window; no cap).
 The deny list for forced and delete pushes is partial: protect the remote's branches before launching.
 
-From the next release the layer also adds `.claude/team/director-session.md`, rules for the session you talk to: agree
+From v0.1.9 the layer also adds `.claude/team/director-session.md`, rules for the session you talk to: agree
 one goal and a plan for the day, ask one question about anything new, hand the work over, and wrap up so that the next
 session has a start. One line in the installed `CLAUDE.md` block imports the file, so every session not started as a
 lead or a role is told to follow it, with `/team-director` or without; leads and roles load it too and are told to skip it. To
@@ -122,7 +122,7 @@ nothing checks that a session followed them.
 Run the same install again with both layers:
 
 ```
-npx github:specdonewright/specdonewright#v0.1.8 install --layers planning,delivery
+npx github:specdonewright/specdonewright#v0.1.9 install --layers planning,delivery
 ```
 
 It adds `delivery.md`, `team-lead`, the other roles and the schema. It does not change the schema itself, because that
@@ -180,7 +180,7 @@ a pull request.
 To install the exact tag from a local clone, without `npx`:
 
 ```
-node <specdonewright>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.1.8
+node <specdonewright>/scripts/install.mjs install --layers planning,delivery --target <project> --ref v0.1.9
 ```
 
 It reads each file from that tag with `git show`, so uncommitted and later work in the clone is not installed. In a

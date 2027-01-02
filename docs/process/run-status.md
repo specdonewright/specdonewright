@@ -6,7 +6,7 @@ ran; this file carries what a new session needs.
 ## Where things stand
 
 - The team is installed here from `v0.1.7`, with the `planning`, `delivery` and `director` layers
-  ([profile](team-profile.md)). Restart Claude Code in this folder to load it. The latest release is `v0.1.8`
+  ([profile](team-profile.md)). Restart Claude Code in this folder to load it. The latest release is `v0.1.9`
   ([changelog](../../CHANGELOG.md)): the owner queue's `add-apprentice` trial needs a reinstall from it; the other
   after-reinstall checks there can be run now.
 - **Next:** the roadmap's [Ready list](../../ROADMAP.md#ready-list), first row first. Run `git pull --ff-only` first.
