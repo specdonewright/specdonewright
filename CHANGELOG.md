@@ -3,6 +3,20 @@
 Each version says what it contains, whether a project's profile must change, and which OpenSpec versions it supports.
 The supported range is the `openspec` field in `package.json`.
 
+## Unreleased
+
+- **A pointer to the session rules:** the director layer adds one line to the installed `AGENTS.md` block, naming
+  `.claude/team/director-session.md` and telling a session that talks with you, and is not acting as a lead or role, to
+  follow it and to read it if it is not loaded. The `CLAUDE.md` import stays. A pointer asks a model to read the file;
+  it does not load it.
+- **To get it,** reinstall with `planning,delivery,director`, then restart open sessions. From an older clone, check out
+  the new tag first: an installer older than v0.1.9 stops, before writing anything, at
+  `Two layers both provide blocks/AGENTS.md.` Installs without the director layer get no new block line.
+- **Profile change needed:** none.
+- **Supported OpenSpec:** `^1.3.0`.
+- **Not run under Copilot:** nothing here shows that it loads the block, follows the pointer or follows the rules, and
+  no other tool was tried either.
+
 ## v0.1.9
 
 - **Keep what lasts (R52):** every role now lists the lasting domain and architecture knowledge its work turns up, or

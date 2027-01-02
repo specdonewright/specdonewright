@@ -102,9 +102,14 @@ experimental, version 0.
 
 ## Adding the director layer
 
-Opt in with all three layers: `install --layers planning,delivery,director` (it is refused without delivery). It adds
-`.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.director/`, which a
-reinstall leaves alone. The launcher runs no shell, from fixed arguments and a fixed allow-list, with a spend cap
+Opt in with all three layers (it is refused without delivery):
+
+```
+npx github:specdonewright/specdonewright#v0.1.9 install --layers planning,delivery,director
+```
+
+It adds `.claude/team/director.mjs` and the `team-director` skill, and writes its run data to `.director/`,
+which a reinstall leaves alone. The launcher runs no shell, from fixed arguments and a fixed allow-list, with a spend cap
 per launch, and ends a lead only by its recorded pid after checking it. Run `/team-director` to use it.
 A launch takes a mode: `default` (fixed list), `allow-all` (any command; owner's risk) or `manual` (a window; no cap).
 The deny list for forced and delete pushes is partial: protect the remote's branches before launching.
@@ -114,7 +119,8 @@ one goal and a plan for the day, ask one question about anything new, hand the w
 session has a start. One line in the installed `CLAUDE.md` block imports the file, so every session not started as a
 lead or a role is told to follow it, with `/team-director` or without; leads and roles load it too and are told to skip it. To
 change a default, write it under `Director session` in your profile; `Director session: not used` there turns the rules
-off. Only Claude Code follows the import, so other tools get no session rules. The rules are instructions to a model:
+off. Only Claude Code follows the import. From the release after v0.1.9, one line in the `AGENTS.md` block also points
+other tools to the file; that any tool follows the pointer is not proven. The rules are instructions to a model:
 nothing checks that a session followed them.
 
 ## Adding the delivery layer
@@ -124,6 +130,8 @@ Run the same install again with both layers:
 ```
 npx github:specdonewright/specdonewright#v0.1.9 install --layers planning,delivery
 ```
+
+Add `,director` to `--layers` if you want or already have [the director layer](#adding-the-director-layer).
 
 It adds `delivery.md`, `team-lead`, the other roles and the schema. It does not change the schema itself, because that
 changes how the project's changes are written. It also writes a marked block into `AGENTS.md` and `CLAUDE.md`,
@@ -168,12 +176,12 @@ Run the install again with the new tag, in a branch of its own:
 npx github:specdonewright/specdonewright#<new-tag> install --layers planning,delivery
 ```
 
-Use the layers the project already has. Read the new version's entry in `CHANGELOG.md` first: it says whether the
-profile must change and which OpenSpec range is supported. The install replaces the core files, removes ones the new
-version dropped, and updates the manifest. If someone edited an installed core file, it stops and lists the files. Use
-`--force` only to overwrite those edits on purpose. The blocks are replaced; an edited block stops the install like an
-edited file. An install without delivery removes them, keeping the files. Review the result with `git diff`, and open
-a pull request.
+Use the layers the project already has: add `,director` if it has the director layer, or you want it. Read the new
+version's entry in `CHANGELOG.md` first: it says whether the profile must change and which OpenSpec range is
+supported. The install replaces the core files, removes ones the new version dropped, and updates the manifest. If
+someone edited an installed core file, it stops and lists the files. Use `--force` only to overwrite those edits on
+purpose. The blocks are replaced; an edited block stops the install like an edited file. An install without delivery
+removes them, keeping the files. Review the result with `git diff`, and open a pull request.
 
 ## The developer form
 
@@ -184,7 +192,7 @@ node <specdonewright>/scripts/install.mjs install --layers planning,delivery --t
 ```
 
 It reads each file from that tag with `git show`, so uncommitted and later work in the clone is not installed. In a
-clone, it refuses to run without `--ref`.
+clone, it refuses to run without `--ref`. Add `,director` to `--layers` if you want or already have the director layer.
 
 ## Sending findings
 

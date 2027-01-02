@@ -133,10 +133,32 @@ The review `any-session-rules` requires before the block passes 10 lines. Archit
 Result: no cut to information. The pointer makes the installed three-layer block 11 lines, inside the 2 the rule allows
 after this review.
 
+## Engineer: task groups 1 and 2
+
+Task 1.6, 2027-01-02: each breakage was a temporary commit on `6f653ea`, then removed with `git reset --keep`; nothing
+was pushed. Run: `node --test` on `scripts/block.test.mjs` and `scripts/installed-tree.test.mjs`. "Pointer test" is the
+renamed 1.2 test.
+
+| Breakage | Failed | Passed |
+|----------|--------|--------|
+| Second line in the director source | Pointer test, on equality | All others, size assertions included |
+| Director source removed | Pointer test, on equality | All others |
+| One delivery line added (installed 12) | Nothing | All |
+| Two delivery lines added (installed 13) | Pointer test, on the ceiling (13 lines) | All others, both `block.test.mjs` size assertions included |
+| Three delivery lines added (delivery 13, installed 14) | "The block sizes hold to Decision 12", U5, and the pointer test on the ceiling | All others |
+| Pointer line also in the delivery source | 1.3's test, the dropping test (both: `AGENTS.md` names the file), and "Every backticked path in the block exists in the delivery install tree" (expected) | All others, the pointer test included |
+
+Task 1.7 on `6f653ea`: `npm test` 497 tests, 495 pass, 0 fail, 2 skipped; `npm run team:check` passed;
+`openspec validate cover-other-tools --strict` passed.
+
+Not verified: that any tool loads the block or follows the pointer; the changelog's older-installer message (read in
+v0.1.8's `install.mjs`, not run); the new README command (not run).
+
 ## Knowledge to promote
 
 Knowledge: none from opening these notes; what was found is about this change, and specs and tests hold it.
 Knowledge (Architect, specs review and tasks): none, nothing found beyond what the spec and design hold.
+Knowledge (Engineer, groups 1 and 2): none, the tests and specs hold what was found.
 
 ## Lead notes
 

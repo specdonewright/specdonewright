@@ -10,3 +10,8 @@ Every change to this project goes through OpenSpec and its agent team, whichever
 - Every pull request must pass `npm run team:gate`. Do not edit `.claude/team/` or weaken the step that runs the gate.
 - When a piece of work wraps up or the user says they are done, apply Capturing knowledge (`.claude/team/README.md`).
 <!-- specdonewright:end -->
+
+# Changing SpecDoneWright itself
+
+When you change SpecDoneWright, make it serve Claude Code and Copilot alike wherever possible: put an instruction in
+`AGENTS.md` or the fitting tool-neutral file, and in `CLAUDE.md` only if it must live there and is specific to Claude.
